@@ -1,0 +1,2831 @@
+{
+  "day": 7,
+  "day_title": "Siyah Kule: Kaderin Son Atışı",
+  "entry_scene_id": "d7_s01_siyah_kule_ic",
+  "scenes": [
+    {
+      "id": "d7_s01_siyah_kule_ic",
+      "day": 7,
+      "title": "Siyah Kule'nin İçi",
+      "background_id": "siyah_kule_ic",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kule'nin içi zamanın büküldüğü bir sarmal: merdivenler kendi üstüne kıvrılıyor, pencereler başka çağların gökyüzünü gösteriyor. Duvarlarda sıra sıra taş maskeler: önceki otuz beş yolcunun donmuş yüzleri. Hepsi gözlerini kapatmış; hepsi aynı yöne bakıyor."
+        },
+        {
+          "speaker": "Mira",
+          "text": "Burada her adım bir hatıra. Bakma, ama unutma. Üç oda bizi bekliyor; her biri kendi yolculuğumuzun yankısı."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c01_yuru",
+          "text": "Merdivenlerden yukarı çık.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s02_kul_yankisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s02_kul_yankisi",
+      "day": 7,
+      "title": "Kül Köyü Yankısı",
+      "background_id": "yanki_odasi_koy",
+      "character_id": null,
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "İlk oda bir köy meydanı: yanmış çatılar, külden insanlar. Kendi sesin ağlayan bir kadından geliyor: 'Gittin. Gittin ve bir şey yapmadın.' Ya da: 'Gittin ve kurtardın.' Yankı senin kararlarını ölçüyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c02_koy_tilda",
+          "text": "Tilda'ya uzattığın ekmeği hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "fate_tokens": 1
+          },
+          "next_scene_id": "d7_s03_batak_yankisi",
+          "required_flags": [
+            "tilda_ya_yardim_edildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_koy_merhamet"
+          ]
+        },
+        {
+          "id": "c02_koy_garrik",
+          "text": "Garrik'i köprüden kurtarışını hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "fate_tokens": 1
+          },
+          "next_scene_id": "d7_s03_batak_yankisi",
+          "required_flags": [
+            "garrik_kurtuldu"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_koy_merhamet"
+          ],
+          "forbidden_flags": [
+            "tilda_ya_yardim_edildi"
+          ]
+        },
+        {
+          "id": "c02_koy_terk",
+          "text": "Garrik'i kaderine terk edişini hatırla; sesi dinle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": -8
+          },
+          "next_scene_id": "d7_s03_batak_yankisi",
+          "required_flags": [
+            "garrik_kaderine_terk_edildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_koy_gaddar"
+          ]
+        },
+        {
+          "id": "c02_koy_tilda_terk",
+          "text": "Tilda'yı görmezden gelişini hatırla; sesi dinle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": -8
+          },
+          "next_scene_id": "d7_s03_batak_yankisi",
+          "required_flags": [
+            "tilda_gormezden_gelindi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_koy_gaddar"
+          ],
+          "forbidden_flags": [
+            "garrik_kaderine_terk_edildi"
+          ]
+        },
+        {
+          "id": "c02_merhamet",
+          "text": "Konvoydaki insanları hatırla; vicdanın rahat.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "fate_tokens": 1
+          },
+          "next_scene_id": "d7_s03_batak_yankisi",
+          "required_flags": [
+            "merhamet_6"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_merhamet_gecti"
+          ]
+        },
+        {
+          "id": "c02_gaddar",
+          "text": "Konvoyu terk ettiğini hatırla; sesi dinle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": -8
+          },
+          "next_scene_id": "d7_s03_batak_yankisi",
+          "required_flags": [
+            "gaddar_secim_koru"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_gaddar_duyuldu"
+          ]
+        },
+        {
+          "id": "c02_gec",
+          "text": "Yankıya cevap vermeden yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s03_batak_yankisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s03_batak_yankisi",
+      "day": 7,
+      "title": "Bataklık Yankısı",
+      "background_id": "yanki_odasi_batak",
+      "character_id": null,
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "İkinci oda bataklık sisi. Sevra'nın ve Vesk'in sesleri birbirine karışıyor: biri yalvarıyor, öbürü soruyor. Yanan çocuk çığlığı bir yerlerden geliyor; sen bir yöne yürüyorsun."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c03_sevra",
+          "text": "Sevra'nın kapıyı tuttuğunu hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "fate_tokens": 1
+          },
+          "next_scene_id": "d7_s04_sehir_yankisi",
+          "required_flags": [
+            "sevra_fedakarlik"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_sevra_dinlendi"
+          ]
+        },
+        {
+          "id": "c03_vesk",
+          "text": "Vesk'in uzattığı anahtarı hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": 3
+          },
+          "next_scene_id": "d7_s04_sehir_yankisi",
+          "required_flags": [
+            "vesk_yardim_etti"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_vesk_dinlendi"
+          ]
+        },
+        {
+          "id": "c03_gec",
+          "text": "Sislerin içinden geç.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s04_sehir_yankisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s04_sehir_yankisi",
+      "day": 7,
+      "title": "Şehir Yankısı",
+      "background_id": "yanki_odasi_sehir",
+      "character_id": null,
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Üçüncü oda altın ve gürültü: Kervan Kavşağı'nın pazar sesleri, Vael'in kahkahası, yoldaşlarının fısıltıları. Seçimlerin burada tartılıyor: Lonca'yla kurduğun anlaşma, yoldaşına olan sadakatin, kimi korudun, kimi sattın."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c04_sadik",
+          "text": "Yoldaşının sadakatini hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "fate_tokens": 1
+          },
+          "next_scene_id": "d7_s05_tas_muhafizi",
+          "required_flags": [
+            "yoldas_sadik"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_sadakat_duyuldu"
+          ]
+        },
+        {
+          "id": "c04_vael",
+          "text": "Vael'e karşı çıkışını hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": 3
+          },
+          "next_scene_id": "d7_s05_tas_muhafizi",
+          "required_flags": [
+            "vael_karsi_cikildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "yanki_vael_karsi"
+          ]
+        },
+        {
+          "id": "c04_gec",
+          "text": "Yankıdan sessizce geç.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s05_tas_muhafizi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s05_tas_muhafizi",
+      "day": 7,
+      "title": "Taş Muhafızı",
+      "background_id": "kule_zirve_oncesi",
+      "character_id": "tas_muhafizi",
+      "audio_id": "amb_kapi_gong",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Merdivenin son sahanlığında yol kesiliyor: iki kat boyunda taş bir beden, gözleri kapalı ama başı seni izliyor. Başrahip'in Taş'a bağlı bedeni; her adımda zemin çatırdıyor."
+        },
+        {
+          "speaker": "Taş Muhafızı",
+          "text": "Otuz altıncı. Geri dön. Çatlak yüz kapanmalı."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c05_atil",
+          "text": "Muhafız'ın kolunun altından kayarak sahanlığın ortasına atıl.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Taş kol seni duvara çarpıyor; nefesin kesilip yarı baygın sürükleniyorsun.",
+              "stat_changes": {
+                "health": -24
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": [
+                "muhafiz_agir_yara"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Muhafız bacağına vuruyor; yerde yuvarlanıp geri kalkıyorsun.",
+              "stat_changes": {
+                "health": -12
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Muhafız'ın ağırlığı yavaşlığı; ortasına kayıp çıkıyorsun.",
+              "stat_changes": {
+                "health": -3
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Muhafız'ın başını kaldırdığı anda altından temiz geçiyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Muhafız'ın kolu boşluğa sallanıyor; taş gövdesi taşı çatlatıyor ve Başrahip'in sesi bir an kesiliyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": [
+                "muhafiz_sarsildi"
+              ]
+            }
+          },
+          "dice_tag": "combat",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c05_sinsi",
+          "text": "Merdiven korkuluğuna tırmanıp Muhafız'ın arkasından süzül.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Korkuluk ayağının altında çatlıyor; boşluğa sarkıp ağır yaralanıyorsun.",
+              "stat_changes": {
+                "health": -20
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": [
+                "muhafiz_agir_yara"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Taşlar kayıyor; omzunu yaralayarak sahanlığa çıkıyorsun.",
+              "stat_changes": {
+                "health": -9
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Korkulukta dengeni bulup Muhafız'ın arkasına geçiyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Taşın gıcırtısı Muhafız'ın uğultusunda kayboluyor; sessizce geçiyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Korkuluktan Muhafız'ın göğsündeki levhayı görüp adını gizlice ezberliyorsun.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": [
+                "muhafiz_levha_gorulmus"
+              ]
+            }
+          },
+          "dice_tag": "stealth",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s06_basrahip_yolu",
+      "day": 7,
+      "title": "Başrahip ile Son Çarpışma",
+      "background_id": "kule_zirve_oncesi",
+      "character_id": "tas_muhafizi",
+      "audio_id": "amb_pusu_sessizlik",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Muhafız seni durduramıyor; Başrahip'in sesi taş gövdesinden geliyor. Üç yol var: gücü kırmak, gücünü boşaltmak ya da adını söyleyip iradesini kırmak."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c06_kilic",
+          "text": "Zırhını kırmak için doğrudan saldır.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s07_kilic_yolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c06_golge",
+          "text": "Kemik zincirlerini kesip gücünü boşalt.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s08_golge_yolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c06_ad",
+          "text": "Gerçek adını okuyarak iradesini kır.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s09_ad_yolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s07_kilic_yolu",
+      "day": 7,
+      "title": "Kılıç Yolu",
+      "background_id": "kule_zirve_oncesi",
+      "character_id": "tas_muhafizi",
+      "audio_id": "amb_pusu_sessizlik",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Taş zırh kılıcının altında kıvılcım saçıyor. Her darbe seni kendi taş yumruğuna yaklaştırıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c07_zirh",
+          "text": "Zırhın çatlağına tüm gücünle vur.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Taş yumruk seni duvara fırlatıyor; kaburgaların çatırdıyor. Yarı baygınken Mira'nın fırlattığı taş parçası Muhafız'ın göğsündeki çatlağa denk geliyor ve gövde çekirdeğinden çatlamaya başlıyor.",
+              "stat_changes": {
+                "health": -32
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_agir_yara"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Muhafız seni geri itiyor; derin bir yarayla yeniden dalıyorsun ve yaralı son darbenle göğsündeki çekirdeği çatlatıyorsun.",
+              "stat_changes": {
+                "health": -16
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Zırh çatlıyor; yaralı ama ayaktasın.",
+              "stat_changes": {
+                "health": -8
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_zirhi_catladi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Kılıcın çatlağa giriyor; zırh parçalanıyor.",
+              "stat_changes": {
+                "health": -2
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_zirhi_kirildi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Kılıcın Muhafız'ın göğsündeki kemik zarı yarıyor; Başrahip'in sesi çığlığa dönüşüyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_zirhi_kirildi",
+                "basrahip_yenildi"
+              ]
+            }
+          },
+          "dice_tag": "combat",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c07_darya",
+          "text": "Darya'nın kılıç dersini hatırla ve karşılık ver.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s10_basrahip_son_nefes",
+          "required_flags": [
+            "yoldas_darya",
+            "darya_affedildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "basrahip_darya_yolu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d7_s08_golge_yolu",
+      "day": 7,
+      "title": "Gölge Yolu",
+      "background_id": "kule_zirve_oncesi",
+      "character_id": "tas_muhafizi",
+      "audio_id": "amb_pusu_sessizlik",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Muhafız'ın gövdesine bağlı kemik zincirler tavandan sunağa doğru uzanıyor. Her biri Taş'tan Başrahip'e güç taşıyor. Kesersen güç boşalır."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c08_zincir",
+          "text": "Kemik zincirlerini gölgede kesmeye çalış.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Bir zincir tepeni sıyırıyor; kafatasın sızlıyor. Yere düşerken eline geçen son zinciri kesiyorsun ve Muhafız'ın çekirdeği çatırdayarak çözülüyor.",
+              "stat_changes": {
+                "health": -26
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_agir_yara"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Zincirleri keserken gövdeye çarpıyorsun; son hamlede Mira'nın attığı kemik parçası çekirdeği çatlatıyor.",
+              "stat_changes": {
+                "health": -12
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Zincirlerin yarısı kesiliyor.",
+              "stat_changes": {
+                "health": -4
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_zayifladi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Zincirler sessizce çözülüyor.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_zayifladi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Son zincir kesildiğinde Muhafız diz çöküyor; Başrahip'in gücü dağılıyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_zayifladi",
+                "basrahip_yenildi"
+              ]
+            }
+          },
+          "dice_tag": "stealth",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c08_pip",
+          "text": "Pip'in kilit ustalığını kullanıp zincir mührünü aç.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s10_basrahip_son_nefes",
+          "required_flags": [
+            "yoldas_pip",
+            "pip_borcu_kapandi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "basrahip_pip_yolu"
+          ]
+        },
+        {
+          "id": "c08_maymuncuk",
+          "text": "Maymuncuk Yadigârı'yla zincir kilidini çöz.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s10_basrahip_son_nefes",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "basrahip_kilit_acildi"
+          ],
+          "required_unlocks": [
+            "lockpick"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d7_s09_ad_yolu",
+      "day": 7,
+      "title": "Ad Yolu",
+      "background_id": "kule_zirve_oncesi",
+      "character_id": "tas_muhafizi",
+      "audio_id": "amb_arsiv_sessizlik",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Muhafız'ın göğsündeki taş levhada çok eski bir ad kazılı. Başrahip'in gerçek adı: birinci Yolcu'nun adı. Okursan iradesi kırılır."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c09_ad",
+          "text": "Levhadaki adı yüksek sesle oku.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Ad ağzında yanıyor; Muhafız'ın yumruğu sana iniyor. Yere düşerken adın son hecesini fısıldıyorsun ve çekirdek çatlayıp çözülüyor.",
+              "stat_changes": {
+                "health": -24,
+                "fate_tokens": -1
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_agir_yara"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Adı yarım okuyorsun; Muhafız sarsılıyor ama devam ediyor, ta ki Mira kalan hecesini haykırana kadar; çekirdek çatlıyor.",
+              "stat_changes": {
+                "health": -10
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Adı okuyorsun; Muhafız bir an duraklıyor.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_duraksadi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Adı tam okuyorsun; taş gözler titriyor.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_duraksadi",
+                "basrahip_adi_okundu"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Adı Başrahip'in kendi sesiyle söylüyorsun; Muhafız yere diz çöküyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s10_basrahip_son_nefes",
+              "set_flags": [
+                "basrahip_adi_okundu",
+                "basrahip_yenildi"
+              ]
+            }
+          },
+          "dice_tag": "lore",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c09_marn",
+          "text": "Marn'ın tabletlerden öğrendiği adı hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s10_basrahip_son_nefes",
+          "required_flags": [
+            "yoldas_marn",
+            "marn_guvenildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "basrahip_marn_yolu",
+            "basrahip_adi_okundu"
+          ]
+        },
+        {
+          "id": "c09_sevra",
+          "text": "Sevra'nın fısıldadığı Birinci Yolcu'nun adını oku.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s10_basrahip_son_nefes",
+          "required_flags": [
+            "sevra_muttefik",
+            "basrahip_adi_ogrenildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "basrahip_sevra_yolu",
+            "basrahip_adi_okundu"
+          ]
+        },
+        {
+          "id": "c09_run",
+          "text": "Rünleri çözerek adı oku.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s10_basrahip_son_nefes",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "basrahip_run_yolu",
+            "basrahip_adi_okundu"
+          ],
+          "required_skills": [
+            "irfan_run_okuyucu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d7_s10_basrahip_son_nefes",
+      "day": 7,
+      "title": "Başrahip'in Son Sözleri",
+      "background_id": "kule_zirve_oncesi",
+      "character_id": "basrahip_sesi",
+      "audio_id": "amb_kapi_gong",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Muhafız dağılıyor; taş parçaları merdivene saçılıyor. Kör Başrahip'in bedeni yere uzanıyor, yüzü gökyüzüne dönük."
+        },
+        {
+          "speaker": "Başrahip",
+          "text": "Taş susarsa Drakmor'u tutan hiçbir şey kalmaz. Ya dışarıdaki Mimarlar gelir, ya da bu diyar kendi ağırlığıyla çöker. Seçimini yap, Otuz Altıncı!"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c10_dinle",
+          "text": "Başrahip'e bir şey sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s10_basrahip_son_nefes",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "basrahip_dinlendi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Başrahip",
+              "text": "Ben ilkiydim. Taş'a ilk yemin eden. Seninle aynı yüzü taşıyorum; ama yüzümü kırmadım, sakladım."
+            },
+            {
+              "speaker": "Başrahip",
+              "text": "Yüz kırılırsa kafes çatlar. Bunu bilmek yetmez; yapmak da gerekir."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c10_gec",
+          "text": "Başrahip'i bırakıp zirveye çık.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s11_zirve_merdiveni",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s11_zirve_merdiveni",
+      "day": 7,
+      "title": "Zirve Merdiveni",
+      "background_id": "zirve_merdiveni",
+      "character_id": "mira",
+      "audio_id": "amb_ates_citirtisi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zirveye çıkan son merdivenin ortasında bir sahanlık. Mira arkana yaslanmış, yorgun; yaralarını sarıyor. Bir mum yanıyor. Burası son nefes alacağın yer."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c11_su",
+          "text": "Mira'ya su matarasını uzat.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s11_zirve_merdiveni",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "mira_su_verdi"
+          ],
+          "required_items": [
+            "su_matarasi"
+          ],
+          "consume_items": [
+            "su_matarasi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Teşekkür ederim. Uzun zamandır kimse bana su vermedi."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c11_merhem",
+          "text": "Yaralarını Şifa Merhemi ile sar.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": 20
+          },
+          "next_scene_id": "d7_s11_zirve_merdiveni",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "mira_yarasi_sarildi"
+          ],
+          "required_items": [
+            "sifa_merhemi"
+          ],
+          "consume_items": [
+            "sifa_merhemi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Bu merhemi sende görünce şaşırmadım. Hep bir şeyleri bölüşürdün."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c11_ekmek",
+          "text": "Mira'yla kalan ekmeği ve suyu paylaş.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": 14,
+            "thirst": 12
+          },
+          "next_scene_id": "d7_s11_zirve_merdiveni",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "mira_son_ekmek"
+          ],
+          "forbidden_flags": [
+            "mira_son_ekmek"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Son bölüşme. Bundan sonra pay yok, yalnızca karar var."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c11_yara",
+          "text": "Mira'nın yaralarını sarmasına izin ver.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": 16
+          },
+          "next_scene_id": "d7_s11_zirve_merdiveni",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "mira_son_sarma"
+          ],
+          "forbidden_flags": [
+            "mira_son_sarma"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Son sarma. Bundan sonra yaraların kuleye ait."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c11_cik",
+          "text": "Zirveye yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s11b_merdiven_cokusu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s11b_merdiven_cokusu",
+      "day": 7,
+      "title": "Merdivenin Çöküşü",
+      "background_id": "zirve_merdiveni",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zirveye çıkan son merdiven kendi ağırlığına dayanamıyor: basamaklar önünde parça parça kopup boşluğa dökülüyor. Kule titriyor; sanki Taş, geldiğini hissetmiş ve seni içine çekmek yerine dışarı atmak istiyor."
+        },
+        {
+          "speaker": "Mira",
+          "text": "Atla! Basamağı bekleme, basamak seni beklemiyor!"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c11b_atla",
+          "text": "Kopan basamaklardan yukarıdakine atla.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Basamak ayağının altından kayıyor; kenara tutunup asılı kalıyor, güçlükle çıkıyorsun.",
+              "stat_changes": {
+                "health": -21
+              },
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": [
+                "merdiven_dustu"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Atlayışın kısa kalıyor; dirseğini taşa çarpıp yukarı sürünüyorsun.",
+              "stat_changes": {
+                "health": -9
+              },
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Atlayışın yeterli; yukarıdaki sağlam basamağa ulaşıyorsun.",
+              "stat_changes": {
+                "health": -2
+              },
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Basamaktan basamağa temiz atlıyorsun; Mira da arkandan geliyor.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Zar avucunda parlıyor; basamaklar sanki seni taşıyor, son adımı havada atıyorsun.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": [
+                "merdiven_zar_parladi"
+              ]
+            }
+          },
+          "dice_tag": "survival",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c11b_halat",
+          "text": "Duvardaki eski zincire tutunup yukarı çek.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Zincir kopuyor; düşerken diğer zincire asılıp omuzunu çıkarıyorsun.",
+              "stat_changes": {
+                "health": -19
+              },
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": [
+                "merdiven_dustu"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Zincir uzun ve soğuk; yorularak yukarı varıyorsun.",
+              "stat_changes": {
+                "health": -7,
+                "thirst": -4
+              },
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Zinciri omuzluyor, birkaç hamlede yukarı varıyorsun.",
+              "stat_changes": {
+                "thirst": -2
+              },
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Zincirin ritmini yakalayıp kolayca yukarı çıkıyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Zincirin ucunda bir işaret: otuz altı halka. Zar halkaları saydıkça kuleye kuvvet veriyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s12_hukum_salonu",
+              "set_flags": [
+                "merdiven_zinciri_okundu"
+              ]
+            }
+          },
+          "dice_tag": "trap",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s12_hukum_salonu",
+      "day": 7,
+      "title": "Hüküm Salonu",
+      "background_id": "hukum_salonu",
+      "character_id": "hukum_tasi",
+      "audio_id": "amb_zar_masasi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kule'nin tepesi gökyüzüne açık devasa bir kubbe. Ortada dönen obsidyen bir küre: Otuz Altı Yüzlü Hüküm. Otuz beş yüzü soluk altınla yanıyor; otuz altıncısı paramparça bir boşluk, siyah bir yara."
+        },
+        {
+          "speaker": null,
+          "text": "Küre döndükçe salonun duvarlarında yüzlerce gölge dans ediyor; her gölge bir yolcu, her yolcu bir bedel."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c12_yaklas",
+          "text": "Kürenin karşısına geç.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s13_tas_konusur",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s13_tas_konusur",
+      "day": 7,
+      "title": "Taş Konuşur",
+      "background_id": "hukum_salonu",
+      "character_id": "hukum_tasi",
+      "audio_id": "amb_zar_masasi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": "Hüküm",
+          "text": "Bir yüz eksik. Bedeli öde, sis çekilsin, diyar yaşasın."
+        },
+        {
+          "speaker": null,
+          "text": "Ses senin ve Mira'nın seslerinin karışımı: biri yalvarıyor, öbürü emrediyor. Küre bir ayna tutuyor; aynada yedi kez yaşadığın yedi gün üst üste biniyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c13_dinle",
+          "text": "Taş'a cevap ver: bedelin ne olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s13_tas_konusur",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "tas_bedeli_soruldu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Hüküm",
+              "text": "Bir yüz, bir ömür. Kefenin iki ucunu tutan otuz altı kişi. Biri eksik; o biri sen olabilirsin, o biri Mira olabilir."
+            },
+            {
+              "speaker": "Hüküm",
+              "text": "Ya da bir başkası: tanıdık, sevdiğin, ama senin yerine."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c13_dir",
+          "text": "Taş'ın sesine karşı başını dik tut ve Mira'nın yanına geç.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Ses kafatasını eziyor; dizlerin çözülüp ağır yaralı Mira'nın yanına varıyorsun.",
+              "stat_changes": {
+                "health": -22,
+                "fate_tokens": -1
+              },
+              "next_scene_id": "d7_s14_miranin_son_sozu",
+              "set_flags": [
+                "tas_sesi_ezdi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Ses bir an baskın; burnundan kan akıyor ama yürüyebiliyorsun.",
+              "stat_changes": {
+                "health": -9
+              },
+              "next_scene_id": "d7_s14_miranin_son_sozu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Sesi duyuyorsun ama yürümeye devam ediyorsun.",
+              "stat_changes": {
+                "hunger": -3
+              },
+              "next_scene_id": "d7_s14_miranin_son_sozu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Taş'ın sesi bir an için kendi sesine dönüyor; direniyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s14_miranin_son_sozu",
+              "set_flags": [
+                "tas_sesi_direnildi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Taş'ın iki sesi birbirine dolanırken Mira'nın sesini ayıklayıp ona doğru yürüyorsun; küre bir an susuyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s14_miranin_son_sozu",
+              "set_flags": [
+                "tas_sesi_direnildi",
+                "tas_sustu_bir_an"
+              ]
+            }
+          },
+          "dice_tag": "social",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s14_miranin_son_sozu",
+      "day": 7,
+      "title": "Mira'nın Son Sözü",
+      "background_id": "hukum_salonu",
+      "character_id": "mira",
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Mira bir adım öne çıkıyor, elini çatlak yanağına koyuyor. Gözleri sana kaldırmadan konuşuyor."
+        },
+        {
+          "speaker": "Mira",
+          "text": "Ne yaparsan yap, seni suçlamayacağım. Yedi kez denedim; sekizinci olmayacak. Ya biter, ya biz bitiriliriz."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c14_dinle",
+          "text": "Mira'nın son sözlerini dinle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s14_miranin_son_sozu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "mira_son_soz_dinlendi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Beni kurtarmak zorunda değilsin. Ama dünyayı bırakma. Dünya senden daha çok şey borçlu."
+            },
+            {
+              "speaker": "Mira",
+              "text": "Ve eğer kemikler birleşirse... denemek gerekir."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c14_yoldas_darya",
+          "text": "Darya'a dön.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s15_yoldasin_son_sozu",
+          "required_flags": [
+            "yoldas_darya"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c14_yoldas_pip",
+          "text": "Pip'a dön.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s15_yoldasin_son_sozu",
+          "required_flags": [
+            "yoldas_pip"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c14_yoldas_marn",
+          "text": "Marn'a dön.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s15_yoldasin_son_sozu",
+          "required_flags": [
+            "yoldas_marn"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c14_sunaga",
+          "text": "Sunağa yaklaş.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s16_sunak_tepkisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "yoldas_darya",
+            "yoldas_pip",
+            "yoldas_marn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d7_s15_yoldasin_son_sozu",
+      "day": 7,
+      "title": "Yoldaşın Son Sözü",
+      "background_id": "hukum_salonu",
+      "character_id": null,
+      "audio_id": "amb_ates_citirtisi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kürenin altında, yorgun yüzlerle, sağ kalanlar duruyor. Hepsinin gözlerinde aynı şey: ne olursa olsun, buradayım."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c15_darya",
+          "text": "Darya'ya son sözünü sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s15_yoldasin_son_sozu",
+          "required_flags": [
+            "yoldas_darya"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "darya_son_soz"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Darya",
+              "text": "Kılıcım senin; ama bir yerde bitiyor. Eğer bu son yerse, yanındayım."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c15_pip",
+          "text": "Pip'e son sözünü sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s15_yoldasin_son_sozu",
+          "required_flags": [
+            "yoldas_pip"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "pip_son_soz"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Pip",
+              "text": "Fen'e söyle: kardeşi iyi biriydi. Ya da ben söylerim. Ben hep söylerim."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c15_marn",
+          "text": "Marn'a son sözünü sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s15_yoldasin_son_sozu",
+          "required_flags": [
+            "yoldas_marn"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "marn_son_soz"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Marn",
+              "text": "Her şeyi kaydettim. Hangi karar olursa olsun, yazılacak. Ama yazının nasıl biteceği senin elinde."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c15_ilerle",
+          "text": "Sunağa yaklaş.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s16_sunak_tepkisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s16_sunak_tepkisi",
+      "day": 7,
+      "title": "Sunağın Tepkisi",
+      "background_id": "hukum_salonu",
+      "character_id": "hukum_tasi",
+      "audio_id": "amb_zar_masasi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Sunağa yaklaştığında Kader Zarı avucunda delirmiş gibi atıyor. Varsa topladığın kemik parçaları soğuk bir nabız gibi atıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c16_zar",
+          "text": "Zar'ı sunağın kenarına tut.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s16_sunak_tepkisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "zar_sunakta_tepki"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Zarın otuz altı yüzü sırayla parlıyor; otuz altıncısı ışıldamıyor. Çatlağın içinde gökyüzünün başka bir rengi görünüyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c16_kemik_kaide",
+          "text": "Kaideden çıkan parçayla birlikte kemikleri sunağın taşına bırak.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s16_sunak_tepkisi",
+          "required_flags": [
+            "tespih_parcasi_alindi",
+            "murit_kemik_parcasi",
+            "kaide_kemik_parcasi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "kemikler_sunakta"
+          ],
+          "forbidden_flags": [
+            "cocugun_kemik_parcasi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Üç kemik, taşın üstünde kendiliğinden sıralanıyor; otuz altıncı yüzün şeklini oluşturuyor. Ama eksik bir yer var: bir ortadaki boşluk."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c16_kemik",
+          "text": "Kemik parçalarını sunağın taşına bırak.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s16_sunak_tepkisi",
+          "required_flags": [
+            "tespih_parcasi_alindi",
+            "murit_kemik_parcasi",
+            "cocugun_kemik_parcasi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "kemikler_sunakta"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Üç kemik, taşın üstünde kendiliğinden sıralanıyor; otuz altıncı yüzün şeklini oluşturuyor. Ama eksik bir yer var: bir ortadaki boşluk."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c16_ilerle",
+          "text": "Kararını vermeye hazırlan.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s17_son_karar",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s17_son_karar",
+      "day": 7,
+      "title": "Son Karar",
+      "background_id": "hukum_salonu",
+      "character_id": "hukum_tasi",
+      "audio_id": "amb_zar_masasi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Salon sessiz. Mira seni izliyor, yoldaşların seni izliyor, küre seni izliyor. Yedi gün, yedi karar, yedi sınav. Hepsinin toplamı bu an."
+        },
+        {
+          "speaker": "Kendi Sesin",
+          "text": "Dört yol. Bir tanesi sadece sana ait."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c17_dongu",
+          "text": "Kader Zarı'nı 36. yüzün boşluğuna yerleştir ve Taş'ın hükmünü kabul et.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19b_son_atis_yankisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "final_dongu"
+          ]
+        },
+        {
+          "id": "c17_feda",
+          "text": "Mira'nın yerine kendini sunağa kilitle; onun kaçması için bedeli öde.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19b_son_atis_yankisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "final_olum"
+          ]
+        },
+        {
+          "id": "c17_huzur",
+          "text": "Kader Zarı'nı sunağın kenarında parçala ve Hüküm'ü sonsuza dek sustur.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19_irade_sinavi",
+          "required_flags": [
+            "mira_iz_bulundu",
+            "kule_maskesi_bulundu",
+            "tespih_parcasi_alindi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "gaddar_secim_koru",
+            "gaddar_secim_vael"
+          ]
+        },
+        {
+          "id": "c17_huzur_gunluk",
+          "text": "Kader Zarı'nı sunağın kenarında parçala ve Hüküm'ü sonsuza dek sustur.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19_irade_sinavi",
+          "required_flags": [
+            "mira_iz_bulundu",
+            "kule_maskesi_bulundu",
+            "kule_gunlugu_bulundu"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "gaddar_secim_koru",
+            "gaddar_secim_vael",
+            "tespih_parcasi_alindi"
+          ]
+        },
+        {
+          "id": "c17_huzur_kemik",
+          "text": "Kader Zarı'nı sunağın kenarında parçala ve Hüküm'ü sonsuza dek sustur.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19_irade_sinavi",
+          "required_flags": [
+            "mira_iz_bulundu",
+            "kule_maskesi_bulundu",
+            "murit_kemik_parcasi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "gaddar_secim_koru",
+            "gaddar_secim_vael",
+            "tespih_parcasi_alindi",
+            "kule_gunlugu_bulundu"
+          ]
+        },
+        {
+          "id": "c17_huzur_cocuk",
+          "text": "Kader Zarı'nı sunağın kenarında parçala ve Hüküm'ü sonsuza dek sustur.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19_irade_sinavi",
+          "required_flags": [
+            "mira_iz_bulundu",
+            "kule_maskesi_bulundu",
+            "cocugun_kemik_parcasi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "gaddar_secim_koru",
+            "gaddar_secim_vael",
+            "tespih_parcasi_alindi",
+            "kule_gunlugu_bulundu",
+            "murit_kemik_parcasi"
+          ]
+        },
+        {
+          "id": "c17_huzur_parsomen",
+          "text": "Kader Zarı'nı sunağın kenarında parçala ve Hüküm'ü sonsuza dek sustur.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19_irade_sinavi",
+          "required_flags": [
+            "mira_iz_bulundu",
+            "kule_maskesi_bulundu",
+            "sapel_parsomeni_alindi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "gaddar_secim_koru",
+            "gaddar_secim_vael",
+            "tespih_parcasi_alindi",
+            "kule_gunlugu_bulundu",
+            "murit_kemik_parcasi",
+            "cocugun_kemik_parcasi"
+          ]
+        },
+        {
+          "id": "c17_huzur_arsiv",
+          "text": "Kader Zarı'nı sunağın kenarında parçala ve Hüküm'ü sonsuza dek sustur.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19_irade_sinavi",
+          "required_flags": [
+            "mira_iz_bulundu",
+            "kule_maskesi_bulundu",
+            "arsiv_gercegi_cozuldu"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "gaddar_secim_koru",
+            "gaddar_secim_vael",
+            "tespih_parcasi_alindi",
+            "kule_gunlugu_bulundu",
+            "murit_kemik_parcasi",
+            "cocugun_kemik_parcasi",
+            "sapel_parsomeni_alindi"
+          ]
+        },
+        {
+          "id": "c17_huzur_kaide",
+          "text": "Kader Zarı'nı sunağın kenarında parçala ve Hüküm'ü sonsuza dek sustur.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19_irade_sinavi",
+          "required_flags": [
+            "mira_iz_bulundu",
+            "kule_maskesi_bulundu",
+            "kaide_kemik_parcasi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "gaddar_secim_koru",
+            "gaddar_secim_vael",
+            "tespih_parcasi_alindi",
+            "kule_gunlugu_bulundu",
+            "murit_kemik_parcasi",
+            "cocugun_kemik_parcasi",
+            "sapel_parsomeni_alindi",
+            "arsiv_gercegi_cozuldu"
+          ]
+        },
+        {
+          "id": "c17_kafes_sadik",
+          "text": "Üç kemik parçasını Kader Zarı'yla birleştir; Drakmor'u çevreleyen dış kafesi kır.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s18_kafes_sinavi",
+          "required_flags": [
+            "gercek_final_kilidi_acildi",
+            "arsiv_gercegi_cozuldu",
+            "yoldas_sadik"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c17_kafes_run",
+          "text": "Rünleri oku, kemikleri birleştir ve kafesin kilidini çöz.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s18_kafes_sinavi",
+          "required_flags": [
+            "gercek_final_kilidi_acildi",
+            "arsiv_gercegi_cozuldu"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "required_skills": [
+            "irfan_run_okuyucu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d7_s18_kafes_sinavi",
+      "day": 7,
+      "title": "Kafesin Sınavı",
+      "background_id": "hukum_salonu",
+      "character_id": "hukum_tasi",
+      "audio_id": "amb_zar_masasi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kemikler Zar'ın etrafında dönüyor; küre titriyor. Bu son hamle: ya kafes çatlar ya sen. Zar avucunda erimeye başlıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c18_kafes",
+          "text": "Zar'ı son kez at; kafesi kırmaya çalış.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Küre geri tepiyor; ışık yüzünü yakıp seni duvara çarpıyor, nefesin kesiliyor.",
+              "stat_changes": {
+                "health": -40
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "kafes_geri_tepti",
+                "final_olum"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Taş geri tepiyor; Zar avucunda soğuyor. Gücün sana yetmiyor.",
+              "stat_changes": {
+                "health": -16
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "kafes_geri_tepti",
+                "final_dongu"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Kafes çatlıyor ama bedel ağır: yarı yaralı, bir şeyini feda ediyorsun.",
+              "stat_changes": {
+                "health": -22
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "bedelli_zafer",
+                "final_gercek"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Kafes çatlıyor, kemikler Zar'ın etrafında birleşiyor.",
+              "stat_changes": {
+                "health": -6
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "kafes_kirildi",
+                "final_gercek"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Kafes parçalanıyor; ışık kulenin her penceresinden dışarı taşıyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "kafes_kirildi",
+                "kritik_basari_kafes",
+                "final_gercek"
+              ]
+            }
+          },
+          "dice_tag": "lore",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s19_irade_sinavi",
+      "day": 7,
+      "title": "İradenin Sınavı",
+      "background_id": "hukum_salonu",
+      "character_id": "hukum_tasi",
+      "audio_id": "amb_zar_masasi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zar'ı sunağın kenarına vuruyorsun; kemik parçalara ayrılıyor, ama küre hâlâ dönüyor. Taş son bir kez direniyor: iradeni tartıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c19_irade",
+          "text": "Taş'ın sesine direnerek sunağı yık.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Taş'ın sesi kafatasını eziyor; dizlerin çöküyor, zar elinden düşüyor.",
+              "stat_changes": {
+                "health": -30
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "irade_yenildi",
+                "final_olum"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Taş direniyor; zar elinde sönüyor, yeniden denemek zorundasın.",
+              "stat_changes": {
+                "health": -12
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "irade_zayif",
+                "final_dongu"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Sunak çatlıyor; bedel ağır ama ayaktasın.",
+              "stat_changes": {
+                "health": -10
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "irade_bedelli",
+                "final_huzur"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Sunak gürültüyle yıkılıyor.",
+              "stat_changes": {
+                "health": -4
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "sunak_yikildi",
+                "final_huzur"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Sunak kendi iradesiyle çöküyor; Taş susuyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "sunak_yikildi",
+                "tas_sustu",
+                "final_huzur"
+              ]
+            }
+          },
+          "dice_tag": "social",
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d7_s20_ending_death",
+      "day": 7,
+      "title": "Final: Kurbanın Ölümü",
+      "background_id": "final_olum",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "death",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Taş bedelini alıyor; sunağın taşına bir taş yüz gibi kilitleniyorsun. Mira bir şey söylüyor ama sesi çok uzaktan geliyor. Zar avucunda sönüyor; ışık, bir anda, soluk bir altın gibi çekiliyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mira kuleden çıkıyor. Sisin içinde bir köylü kadın ona su uzatıyor; birinin adını fısıldıyor: senin adını. Kimse hatırlamıyor, ama ağaçlar hatırlıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kuleden tek bir yolcu çıkıyor ve senin adını kimse bilmiyor; yalnızca ağaçlar hatırlıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Sen son nefeste bir şey duyuyorsun: otuz altı yüzün otuz altıncısı, ilk kez sessizlikte. Bu bir son; ama bir fedakârlığın da sonu."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s21_ending_endless_loop",
+      "day": 7,
+      "title": "Final: Sonsuz Döngü",
+      "background_id": "final_dongu",
+      "character_id": null,
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": true,
+      "ending_type": "endless_loop",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Hüküm kapandı; zar boşluğa kilitleniyor. Küre yavaşça dönüyor, otuz altı yüz bir kez daha tamamlanıyor. Kule'nin sisi bir an çekiliyor; Drakmor'un üstünde güneş görünüyor, hatta bir kuş."
+        },
+        {
+          "speaker": null,
+          "text": "Sonra Taş senin adını siliyor. Gözlerini açtığında soğuk taş zemindesin; avucunda otuz altı yüzlü sıcak bir kemik zar. Yüzün yabancı, anıların boş."
+        },
+        {
+          "speaker": null,
+          "text": "Kimse yok; yalnızca soğuk taş ve kendi el yazın."
+        },
+        {
+          "speaker": null,
+          "text": "Cebinde bir sayfa: kendi el yazınla, yarın tarihli. 'İkinci kez aynı hatayı yapma.' Çan çalıyor. Bir sabah daha."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s22_ending_peaceful_return",
+      "day": 7,
+      "title": "Final: Huzurlu Dönüş",
+      "background_id": "final_huzur",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "peaceful_return",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zar sunağın kenarında parçalanıyor. Küre bir kez derin bir nefes alıyor, sonra susuyor; otuz beş yüz soluk altından küle dönüşüyor. Kule'nin duvarları çatırdıyor, çatlıyor, çöküyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mira'nın elinden tutuyorsun. Sağ kalanlarla birlikte külün ötesine yürüyorsunuz: kuru toprak yavaş yavaş yeşile dönüyor, hava ilk kez sisten arınıyor. Ufukta yeşil bir vadi."
+        },
+        {
+          "speaker": null,
+          "text": "Vadiye yalnız iniyorsun; ama arkandan Mira'nın adımları, önünden bir kuş sesi geliyor. Yalnızlık da artık bir seçim."
+        },
+        {
+          "speaker": null,
+          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Huzurlu, acı-tatlı, kesin bir kapanış."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s23_ending_true_story_begins",
+      "day": 7,
+      "title": "Final: Asıl Hikâye Başlıyor",
+      "background_id": "final_gercek",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "true_story_begins",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zar kırık kemiklerle birleşiyor; avucunda yepyeni bir nesne doğuyor: ne Taş'a bağlı ne ona karşı, kendi iradene. Kafes çatlıyor; Drakmor'u çevreleyen sınır sisi ilk kez dış dünyaya açılıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kule'nin tepesinden dışarı bakıyorsun: ufukta başka kulelerin ateşleri yanıyor. Drakmor yalnızca bir deney ocağıymış; Hüküm Mimarları büyük kıtada pek çok Taş yetiştirmiş."
+        },
+        {
+          "speaker": null,
+          "text": "Yalnız yürüyorsun ama yalnız değilsin; ufuktaki her ateş, aynı sözü veren başka bir yolcunun."
+        },
+        {
+          "speaker": null,
+          "text": "Mira yanında. İkiniz kuleden iniyorsunuz. Yeni bir yol, yeni bir savaş; ama bu kez kaderi sen atıyorsun."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s20d_ending_death",
+      "day": 7,
+      "title": "Final: Kurbanın Ölümü",
+      "background_id": "final_olum",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "death",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Taş bedelini alıyor; sunağın taşına bir taş yüz gibi kilitleniyorsun. Mira bir şey söylüyor ama sesi çok uzaktan geliyor. Zar avucunda sönüyor; ışık, bir anda, soluk bir altın gibi çekiliyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mira kuleden çıkıyor. Sisin içinde bir köylü kadın ona su uzatıyor; birinin adını fısıldıyor: senin adını. Kimse hatırlamıyor, ama ağaçlar hatırlıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Darya senden bir söz almıştı: 'Masumu yalnız bırakma.' Kılıcını kuleye gömüp Mira'yı sırtlıyor, ardına bakmadan sisin içine iniyor. Her yıl o yamaca bir kılıç saplayacak."
+        },
+        {
+          "speaker": null,
+          "text": "Sen son nefeste bir şey duyuyorsun: otuz altı yüzün otuz altıncısı, ilk kez sessizlikte. Bu bir son; ama bir fedakârlığın da sonu."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s20p_ending_death",
+      "day": 7,
+      "title": "Final: Kurbanın Ölümü",
+      "background_id": "final_olum",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "death",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Taş bedelini alıyor; sunağın taşına bir taş yüz gibi kilitleniyorsun. Mira bir şey söylüyor ama sesi çok uzaktan geliyor. Zar avucunda sönüyor; ışık, bir anda, soluk bir altın gibi çekiliyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mira kuleden çıkıyor. Sisin içinde bir köylü kadın ona su uzatıyor; birinin adını fısıldıyor: senin adını. Kimse hatırlamıyor, ama ağaçlar hatırlıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Pip kuleden en son çıkan oluyor, Fen'in adını yüksek sesle söylüyor ki sis duysun. Sonra senin adını da ekliyor: 'Unutturmam. Ben hep söylerim.'"
+        },
+        {
+          "speaker": null,
+          "text": "Sen son nefeste bir şey duyuyorsun: otuz altı yüzün otuz altıncısı, ilk kez sessizlikte. Bu bir son; ama bir fedakârlığın da sonu."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s20m_ending_death",
+      "day": 7,
+      "title": "Final: Kurbanın Ölümü",
+      "background_id": "final_olum",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "death",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Taş bedelini alıyor; sunağın taşına bir taş yüz gibi kilitleniyorsun. Mira bir şey söylüyor ama sesi çok uzaktan geliyor. Zar avucunda sönüyor; ışık, bir anda, soluk bir altın gibi çekiliyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mira kuleden çıkıyor. Sisin içinde bir köylü kadın ona su uzatıyor; birinin adını fısıldıyor: senin adını. Kimse hatırlamıyor, ama ağaçlar hatırlıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Marn defterine son satırı yazıyor: tarihsiz, imzasız, yalnızca senin adın ve bir fedakârlığın tanımı. Kitap kapanıyor ama kayıt silinmiyor."
+        },
+        {
+          "speaker": null,
+          "text": "Sen son nefeste bir şey duyuyorsun: otuz altı yüzün otuz altıncısı, ilk kez sessizlikte. Bu bir son; ama bir fedakârlığın da sonu."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s21d_ending_endless_loop",
+      "day": 7,
+      "title": "Final: Sonsuz Döngü",
+      "background_id": "final_dongu",
+      "character_id": null,
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": true,
+      "ending_type": "endless_loop",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Hüküm kapandı; zar boşluğa kilitleniyor. Küre yavaşça dönüyor, otuz altı yüz bir kez daha tamamlanıyor. Kule'nin sisi bir an çekiliyor; Drakmor'un üstünde güneş görünüyor, hatta bir kuş."
+        },
+        {
+          "speaker": null,
+          "text": "Sonra Taş senin adını siliyor. Gözlerini açtığında soğuk taş zemindesin; avucunda otuz altı yüzlü sıcak bir kemik zar. Yüzün yabancı, anıların boş."
+        },
+        {
+          "speaker": null,
+          "text": "Uyandığında yanında hiç kimse yok; ama kemerinde, tanımadığın bir paralı askerin tokası asılı. Üstüne tırnakla bir söz kazınmış: 'Beni bul.'"
+        },
+        {
+          "speaker": null,
+          "text": "Cebinde bir sayfa: kendi el yazınla, yarın tarihli. 'İkinci kez aynı hatayı yapma.' Çan çalıyor. Bir sabah daha."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s21p_ending_endless_loop",
+      "day": 7,
+      "title": "Final: Sonsuz Döngü",
+      "background_id": "final_dongu",
+      "character_id": null,
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": true,
+      "ending_type": "endless_loop",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Hüküm kapandı; zar boşluğa kilitleniyor. Küre yavaşça dönüyor, otuz altı yüz bir kez daha tamamlanıyor. Kule'nin sisi bir an çekiliyor; Drakmor'un üstünde güneş görünüyor, hatta bir kuş."
+        },
+        {
+          "speaker": null,
+          "text": "Sonra Taş senin adını siliyor. Gözlerini açtığında soğuk taş zemindesin; avucunda otuz altı yüzlü sıcak bir kemik zar. Yüzün yabancı, anıların boş."
+        },
+        {
+          "speaker": null,
+          "text": "Cebinde senin yazın olmayan bir not var, kıvrak bir elden: 'Bir şey çalmadım, yemin ederim. Yalnızca hatırlamanı istedim.'"
+        },
+        {
+          "speaker": null,
+          "text": "Cebinde bir sayfa: kendi el yazınla, yarın tarihli. 'İkinci kez aynı hatayı yapma.' Çan çalıyor. Bir sabah daha."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s21m_ending_endless_loop",
+      "day": 7,
+      "title": "Final: Sonsuz Döngü",
+      "background_id": "final_dongu",
+      "character_id": null,
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": true,
+      "ending_type": "endless_loop",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Hüküm kapandı; zar boşluğa kilitleniyor. Küre yavaşça dönüyor, otuz altı yüz bir kez daha tamamlanıyor. Kule'nin sisi bir an çekiliyor; Drakmor'un üstünde güneş görünüyor, hatta bir kuş."
+        },
+        {
+          "speaker": null,
+          "text": "Sonra Taş senin adını siliyor. Gözlerini açtığında soğuk taş zemindesin; avucunda otuz altı yüzlü sıcak bir kemik zar. Yüzün yabancı, anıların boş."
+        },
+        {
+          "speaker": null,
+          "text": "Defterin ilk sayfasında, tanımadığın bir hesapçının yazısıyla yedi satır var; sonuncusunun yanında kuru bir mürekkep damlası: bir veda."
+        },
+        {
+          "speaker": null,
+          "text": "Cebinde bir sayfa: kendi el yazınla, yarın tarihli. 'İkinci kez aynı hatayı yapma.' Çan çalıyor. Bir sabah daha."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s22d_ending_peaceful_return",
+      "day": 7,
+      "title": "Final: Huzurlu Dönüş",
+      "background_id": "final_huzur",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "peaceful_return",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zar sunağın kenarında parçalanıyor. Küre bir kez derin bir nefes alıyor, sonra susuyor; otuz beş yüz soluk altından küle dönüşüyor. Kule'nin duvarları çatırdıyor, çatlıyor, çöküyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mira'nın elinden tutuyorsun. Sağ kalanlarla birlikte külün ötesine yürüyorsunuz: kuru toprak yavaş yavaş yeşile dönüyor, hava ilk kez sisten arınıyor. Ufukta yeşil bir vadi."
+        },
+        {
+          "speaker": null,
+          "text": "Darya kılıcını yamaçtaki bir taşa dayıyor, eğilip Mira'nın elinden tutuyor. Uzun yıllar sonra ilk kez bir köyün adını yüksek sesle söylüyor ve kimse ona ceza vermiyor."
+        },
+        {
+          "speaker": null,
+          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Huzurlu, acı-tatlı, kesin bir kapanış."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s22p_ending_peaceful_return",
+      "day": 7,
+      "title": "Final: Huzurlu Dönüş",
+      "background_id": "final_huzur",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "peaceful_return",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zar sunağın kenarında parçalanıyor. Küre bir kez derin bir nefes alıyor, sonra susuyor; otuz beş yüz soluk altından küle dönüşüyor. Kule'nin duvarları çatırdıyor, çatlıyor, çöküyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mira'nın elinden tutuyorsun. Sağ kalanlarla birlikte külün ötesine yürüyorsunuz: kuru toprak yavaş yavaş yeşile dönüyor, hava ilk kez sisten arınıyor. Ufukta yeşil bir vadi."
+        },
+        {
+          "speaker": null,
+          "text": "Pip yeşil vadinin kıyısındaki ilk çeşmeden Fen için su dolduruyor. Kardeşi ayağa kalkacak; ama bunu bilen yalnız sensin, çünkü Pip bunu kimseye anlatmıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Huzurlu, acı-tatlı, kesin bir kapanış."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s22m_ending_peaceful_return",
+      "day": 7,
+      "title": "Final: Huzurlu Dönüş",
+      "background_id": "final_huzur",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "peaceful_return",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zar sunağın kenarında parçalanıyor. Küre bir kez derin bir nefes alıyor, sonra susuyor; otuz beş yüz soluk altından küle dönüşüyor. Kule'nin duvarları çatırdıyor, çatlıyor, çöküyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mira'nın elinden tutuyorsun. Sağ kalanlarla birlikte külün ötesine yürüyorsunuz: kuru toprak yavaş yavaş yeşile dönüyor, hava ilk kez sisten arınıyor. Ufukta yeşil bir vadi."
+        },
+        {
+          "speaker": null,
+          "text": "Marn defterini vadinin ilk otlağına, bir taşın altına gömüyor. 'Artık yazacak bir hesap kalmadı' diyor, ilk kez gülümseyerek."
+        },
+        {
+          "speaker": null,
+          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Huzurlu, acı-tatlı, kesin bir kapanış."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s23d_ending_true_story_begins",
+      "day": 7,
+      "title": "Final: Asıl Hikâye Başlıyor",
+      "background_id": "final_gercek",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "true_story_begins",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zar kırık kemiklerle birleşiyor; avucunda yepyeni bir nesne doğuyor: ne Taş'a bağlı ne ona karşı, kendi iradene. Kafes çatlıyor; Drakmor'u çevreleyen sınır sisi ilk kez dış dünyaya açılıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kule'nin tepesinden dışarı bakıyorsun: ufukta başka kulelerin ateşleri yanıyor. Drakmor yalnızca bir deney ocağıymış; Hüküm Mimarları büyük kıtada pek çok Taş yetiştirmiş."
+        },
+        {
+          "speaker": null,
+          "text": "Darya kılıcını yeni gökyüzüne kaldırıyor: ilk kez bir savaşı seçmek için, mecbur kaldığı için değil. 'Önde yürümeyeceğim' diyor, 'yanında.'"
+        },
+        {
+          "speaker": null,
+          "text": "Mira yanında, Darya arkanda. Üçünüz kuleden iniyorsunuz. Yeni bir yol, yeni bir savaş; ama bu kez kaderi sen atıyorsun."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s23p_ending_true_story_begins",
+      "day": 7,
+      "title": "Final: Asıl Hikâye Başlıyor",
+      "background_id": "final_gercek",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "true_story_begins",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zar kırık kemiklerle birleşiyor; avucunda yepyeni bir nesne doğuyor: ne Taş'a bağlı ne ona karşı, kendi iradene. Kafes çatlıyor; Drakmor'u çevreleyen sınır sisi ilk kez dış dünyaya açılıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kule'nin tepesinden dışarı bakıyorsun: ufukta başka kulelerin ateşleri yanıyor. Drakmor yalnızca bir deney ocağıymış; Hüküm Mimarları büyük kıtada pek çok Taş yetiştirmiş."
+        },
+        {
+          "speaker": null,
+          "text": "Pip ufuktaki ateşlere bakıp gülüyor: 'Her kilidin bir anahtarı vardır. Bu kez anahtarı sen çaldın.' Dört yanda başka kulelerin kapıları görünüyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mira yanında, Pip arkanda. Üçünüz kuleden iniyorsunuz. Yeni bir yol, yeni bir savaş; ama bu kez kaderi sen atıyorsun."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s23m_ending_true_story_begins",
+      "day": 7,
+      "title": "Final: Asıl Hikâye Başlıyor",
+      "background_id": "final_gercek",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": true,
+      "ending_type": "true_story_begins",
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Zar kırık kemiklerle birleşiyor; avucunda yepyeni bir nesne doğuyor: ne Taş'a bağlı ne ona karşı, kendi iradene. Kafes çatlıyor; Drakmor'u çevreleyen sınır sisi ilk kez dış dünyaya açılıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kule'nin tepesinden dışarı bakıyorsun: ufukta başka kulelerin ateşleri yanıyor. Drakmor yalnızca bir deney ocağıymış; Hüküm Mimarları büyük kıtada pek çok Taş yetiştirmiş."
+        },
+        {
+          "speaker": null,
+          "text": "Marn ufukta yanan kuleleri tek tek sayıyor, sonra yeni bir defter çıkarıyor. İlk sayfaya yazdığı tek kelime: 'Başlangıç.'"
+        },
+        {
+          "speaker": null,
+          "text": "Mira yanında, Marn arkanda. Üçünüz kuleden iniyorsunuz. Yeni bir yol, yeni bir savaş; ama bu kez kaderi sen atıyorsun."
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "d7_s19b_son_atis_yankisi",
+      "day": 7,
+      "title": "Son Atışın Yankısı",
+      "background_id": "hukum_salonu",
+      "character_id": "hukum_tasi",
+      "audio_id": "amb_zar_masasi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Karar verildi. Zar avucundan ayrılırken zaman bir an kendi üstüne katlanıyor: duvarlardaki yüz gölge nefesini tutuyor, Mira'nın eli elinde asılı kalıyor, küre dönmeyi bırakıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kule seni dinliyor. Yedi gün boyunca verdiğin her söz, her bıraktığın kişi, her taşıdığın yük bir anda tek bir sesin içinde birikiyor. O ses, bundan sonra olacak her şeyin kaynağı."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c19b_sevra_fedakar",
+          "text": "Manastır kapısını arkandan tutan Sevra'yı hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19b_son_atis_yankisi",
+          "required_flags": [
+            "sevra_fedakarlik"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Manastır'ın kapısını arkandan tutan Sevra, hâlâ orada; ellerindeki kemik tespih artık bir yük değil."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c19b_sevra_muttefik",
+          "text": "Sevra'nın verdiği şifreyi ve kız kardeşinin adını hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19b_son_atis_yankisi",
+          "required_flags": [
+            "sevra_muttefik"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "sevra_fedakarlik"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Sevra'nın verdiği şifre hâlâ dilinde; kız kardeşinin adını ilk kez yüksek sesle söylediğini hatırlıyorsun."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c19b_sevra_dusman",
+          "text": "Sevra'nın sana dönük bakışını hatırla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s19b_son_atis_yankisi",
+          "required_flags": [
+            "sevra_dusman"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "sevra_muttefik"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Sevra'nın sana dönük bakışı hiç yumuşamadı; Taş susarsa o ilk ağlayan olacak ve kimse nedenini anlamayacak."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c19b_final_olum_yalniz",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s20_ending_death",
+          "required_flags": [
+            "final_olum"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "yoldas_darya",
+            "yoldas_pip",
+            "yoldas_marn"
+          ]
+        },
+        {
+          "id": "c19b_final_olum_darya",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s20d_ending_death",
+          "required_flags": [
+            "final_olum",
+            "yoldas_darya"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_olum_pip",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s20p_ending_death",
+          "required_flags": [
+            "final_olum",
+            "yoldas_pip"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_olum_marn",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s20m_ending_death",
+          "required_flags": [
+            "final_olum",
+            "yoldas_marn"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_dongu_yalniz",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s21_ending_endless_loop",
+          "required_flags": [
+            "final_dongu"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "yoldas_darya",
+            "yoldas_pip",
+            "yoldas_marn"
+          ]
+        },
+        {
+          "id": "c19b_final_dongu_darya",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s21d_ending_endless_loop",
+          "required_flags": [
+            "final_dongu",
+            "yoldas_darya"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_dongu_pip",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s21p_ending_endless_loop",
+          "required_flags": [
+            "final_dongu",
+            "yoldas_pip"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_dongu_marn",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s21m_ending_endless_loop",
+          "required_flags": [
+            "final_dongu",
+            "yoldas_marn"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_huzur_yalniz",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s22_ending_peaceful_return",
+          "required_flags": [
+            "final_huzur"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "yoldas_darya",
+            "yoldas_pip",
+            "yoldas_marn"
+          ]
+        },
+        {
+          "id": "c19b_final_huzur_darya",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s22d_ending_peaceful_return",
+          "required_flags": [
+            "final_huzur",
+            "yoldas_darya"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_huzur_pip",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s22p_ending_peaceful_return",
+          "required_flags": [
+            "final_huzur",
+            "yoldas_pip"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_huzur_marn",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s22m_ending_peaceful_return",
+          "required_flags": [
+            "final_huzur",
+            "yoldas_marn"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_gercek_yalniz",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s23_ending_true_story_begins",
+          "required_flags": [
+            "final_gercek"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "yoldas_darya",
+            "yoldas_pip",
+            "yoldas_marn"
+          ]
+        },
+        {
+          "id": "c19b_final_gercek_darya",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s23d_ending_true_story_begins",
+          "required_flags": [
+            "final_gercek",
+            "yoldas_darya"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_gercek_pip",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s23p_ending_true_story_begins",
+          "required_flags": [
+            "final_gercek",
+            "yoldas_pip"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_final_gercek_marn",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s23m_ending_true_story_begins",
+          "required_flags": [
+            "final_gercek",
+            "yoldas_marn"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19b_yedek",
+          "text": "Son atışın yankısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d7_s20_ending_death",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "final_olum",
+            "final_dongu",
+            "final_huzur",
+            "final_gercek"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4512 @@
+{
+  "day": 1,
+  "day_title": "Uyanış ve Kül Köyü",
+  "entry_scene_id": "d1_s01_kan_ter_uyanis",
+  "scenes": [
+    {
+      "id": "d1_s01_kan_ter_uyanis",
+      "day": 1,
+      "title": "Kan Ter İçinde",
+      "background_id": "kulube_ici_gece",
+      "character_id": null,
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": true,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Gri bir ova. Ot yok, rüzgâr yok, gölge yok; ufuk, kül rengi bir perdenin ardında erimiş. Gökyüzünde, hiçbir şeye bağlı olmadan, otuz altı yüzlü devasa bir taş küre asılı duruyor. Yüzlerinden biri kırık, ve o boşluktan bakan karanlık seni görüyor."
+        },
+        {
+          "speaker": null,
+          "text": "Küre dönmüyor ama her yüzü başka bir yöne bakıyor: biri ağlıyor, biri gülüyor, biri sana işaret ediyor. Ayaklarının altındaki toprak nefes alıyor gibi; ayağını kaldırdığın her yerde bir ad belirip siliniyor."
+        },
+        {
+          "speaker": "Fısıltı",
+          "text": "Terazi şaştı, Yolcu. Günah da sevap da aynı kefede çürüyor. Ya o kırık taşı yerine koyarsın ya da herkesle birlikte karanlığın altında ezilirsin."
+        },
+        {
+          "speaker": null,
+          "text": "Gözlerini açtığında yorgan ter ve kanla ıslak. Boğazın taş gibi kuru, dilin damağına yapışmış. Bu, aynı rüyanın kaçıncı gecesi? Saymayı bırakalı çok oldu."
+        },
+        {
+          "speaker": null,
+          "text": "Kulübenin içi gri bir şafağın ilk ışığıyla soluk. Dışarıdan uzak bir çan sesi, ardından boğuk bir öksürük geliyor; Kül Köyü, hiç uyanmayan bir hastanın nefesi gibi."
+        },
+        {
+          "speaker": null,
+          "text": "Yastığının yanında, hiçbir hatıranın açıklamadığı bir şey duruyor: siyah kemikten oyulmuş, otuz altı yüzlü bir zar. Dokunmadan bile soğuğunu hissediyorsun. Zarın bir yüzü, rüyadaki küre gibi, hafifçe çatlak."
+        },
+        {
+          "speaker": null,
+          "text": "Onu sen getirmedin. Ama ona bakarken, sanki hep yanında taşımışsın gibi bir yabancılık duyuyorsun: elinin onu tanıdığını, aklının tanımadığını."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1_zari_avuca_al",
+          "text": "Kader Zarı'nı avucuna al.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s02_kulube_esigi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "kader_zari_alindi",
+            "ruya_fisiltisi_duyuldu"
+          ]
+        },
+        {
+          "id": "c1_zari_bezle_sar",
+          "text": "Zarı bir bez parçasına sarıp, çıplak elle dokunmadan kuşağına tıkıştır.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s02_kulube_esigi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "kader_zari_alindi",
+            "ruya_fisiltisi_duyuldu",
+            "zar_bezle_tasiniyor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s02_kulube_esigi",
+      "day": 1,
+      "title": "Kulübenin Eşiği",
+      "background_id": "kul_koyu_kulube_ici",
+      "character_id": null,
+      "audio_id": "amb_ruzgar_kul",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kulübe, sende kalmış bir yabancının evi gibi: bildiğin hiçbir şey yok, ama her şeyin yeri tanıdık. Tavan kirişinden kurumuş adaçayı demetleri sarkıyor, ocak soğumuş ve kül tutmuş, köşedeki sandığın kenarı kırık."
+        },
+        {
+          "speaker": null,
+          "text": "Kapı aralığından içeri sızan hava kül kokuyor. Köyün adı boşuna Kül Köyü değil; ama bu sabah kokunun içinde bir de tatlımsı, çürümüş bir koku var. Hastalığın kokusu."
+        },
+        {
+          "speaker": null,
+          "text": "Karnın guruldadı, boğazın yanıyor. Önünde uzun bir yol olduğunu, nereye gittiğini bilmeden bildiğin gibi, açlığın ne kadar süreceğini de biliyorsun."
+        },
+        {
+          "speaker": null,
+          "text": "Dışarı çıkmadan önce sandığı, ocağın dibini ve gevşek döşeme tahtalarını karıştırabilirsin. Bu kulübenin eski sahibi bir şey saklamış olabilir; ya da sadece bir şeyin tuzağını kurmuş."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c2_kulubeyi_ara",
+          "text": "Sandığı, ocağın dibini ve döşeme tahtalarını karıştır.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Sandığın çürük kapağı elinin üstüne kapanıyor; paslı menteşe etini yarıyor. Altında yalnızca fare pisliği ve küf var.",
+              "stat_changes": {
+                "health": -8
+              },
+              "next_scene_id": "d1_s03_isaretli_sokak",
+              "set_flags": [
+                "kulube_arama_yarasi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Sandık boş. Ocağın dibinde yalnızca soğuk kül ve kemirilmiş bir kabuk duruyor.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s03_isaretli_sokak",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Sandığın dibinde taş gibi sertleşmiş bir ekmek kabuğu buluyorsun. Dişlerini kırmadan yemek bir sanat.",
+              "stat_changes": {
+                "hunger": 8
+              },
+              "next_scene_id": "d1_s03_isaretli_sokak",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Sandığın altına tıkıştırılmış, yırtık pırtık ama sağlam bir pelerin buluyorsun. Gölgeye karışmak için iş görür; yanında sert bir peynir de var.",
+              "stat_changes": {
+                "hunger": 8
+              },
+              "next_scene_id": "d1_s03_isaretli_sokak",
+              "set_flags": [],
+              "grant_items": [
+                "yirtik_pelerin"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Bir döşeme tahtası kalkıyor. Altında kim bilir kimin sakladığı bir kese, sikkeler ve bezle sarılı paslı bir hançer duruyor. Kulübenin eski sahibi sandığa değil, yere güvenmiş.",
+              "stat_changes": {
+                "gold": 15,
+                "hunger": 8
+              },
+              "next_scene_id": "d1_s03_isaretli_sokak",
+              "set_flags": [
+                "kulube_gizli_zulasi"
+              ],
+              "grant_items": [
+                "pasli_hancer"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c2_hemen_cik",
+          "text": "Vakit kaybetmeden dışarı çık.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s03_isaretli_sokak",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d1_s03_isaretli_sokak",
+      "day": 1,
+      "title": "İşaretli Sokak",
+      "background_id": "kul_koyu_sokak",
+      "character_id": "cocuk_tilda",
+      "audio_id": "amb_karga_kul",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kül Köyü'nün tek sokağı, iki sıra çatlak kerpiç evin arasından bir yılan gibi sürünüyor. Kapıların yarısında tebeşirle çizilmiş beyaz haçlar var: içeridekiler hastalanmış, kimse girmesin, kimse çıkmasın."
+        },
+        {
+          "speaker": null,
+          "text": "Bir ahırın kapısında karga sürüsü bekleşiyor, gagalarında kül; kuyunun yanından geçen bir kadın, ağzını eşarbıyla örtüp başını çeviriyor. Köyün ciğerlerinde sessizlik, sessizliğin içinde de bir şey yavaşça kemiriyor."
+        },
+        {
+          "speaker": null,
+          "text": "Eteklerinin ucu çamurlu, yaşından büyük gözlü bir kız çocuğu, elini uzatıp seni durduruyor. Parmakları buz gibi; gözleri ise bir yetişkinin yorgunluğuyla bakıyor."
+        },
+        {
+          "speaker": "Tilda",
+          "text": "Yabancısın. Kuyuya gidiyorsan ipin son dört metresi çürük; kovayı salma, çek. Ben göstermesem boğulursun."
+        },
+        {
+          "speaker": "Tilda",
+          "text": "Annem ateşli, ekmek lazım. Üç altın yeter. Vermezsen de bir şey demem; herkes böyle yapıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c3_tilda_anne",
+          "text": "Tilda'ya annesinin ne zamandır hasta olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s04_kuyu_basi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Tilda",
+              "text": "Dokuz gün. Ateşi sabah düşüyor, akşam çıkıyor. Hald'ın otları bitti; doktor yok, doktor olacak kimse de yok."
+            },
+            {
+              "speaker": "Tilda",
+              "text": "Annem eskiden bu kuyunun suyunu içmezdi. 'Ölülerin sesi var,' derdi. Şimdi başka su da yok."
+            },
+            {
+              "speaker": null,
+              "text": "Kız eteğinin ucunu büküp bırakıyor; çocukluk, bir yerde gözlerinden önce ellerini terk etmiş."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c3_tilda_kuyu",
+          "text": "Kuyunun neden tehlikeli olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s04_kuyu_basi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Tilda",
+              "text": "Gece kuyudan ses gelir. Bir kadın, adımı çağırır gibi. Büyükler 'su yankılanıyor' der. Ama yankı kimseyi çağırmaz, değil mi?"
+            },
+            {
+              "speaker": "Tilda",
+              "text": "Sabahları su yine de tatlı. Ölüler bile bir şey bırakıyor, derdi annem."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c3_tilda_sis",
+          "text": "Sis, haçlar ve köydeki sessizlik hakkında ne bildiğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s04_kuyu_basi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Tilda",
+              "text": "Tebeşir haçları Kaptan'ın adamları çizdi. İçeridekileri çıkarırsan sen de işaretlenirsin. Ben gece dolaşırım; sis beni görmüyor."
+            },
+            {
+              "speaker": "Tilda",
+              "text": "Sisten önce herkes birbirinin adını bilirdi. Şimdi kapıdan 'kimsin' diye sormaya bile korkuyorlar. Bir tek Borga, ocağı sönmediği için konuşuyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c3_tildaya_yardim",
+          "text": "Tilda'ya 3 altın ver.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "gold": -3
+          },
+          "next_scene_id": "d1_s04_kuyu_basi",
+          "required_flags": [],
+          "required_gold": 3,
+          "set_flags": [
+            "tilda_ya_yardim_edildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Tilda",
+              "text": "Üç altın... Annem bu akşam ekmek yiyecek. Sana bir şey borçlu kalmam."
+            },
+            {
+              "speaker": null,
+              "text": "Kız avucundaki paraları sıkıca kapatıp bir kerpiç evin karanlığına kayboluyor; çocuk adımları neredeyse hiç ses çıkarmıyor."
+            }
+          ]
+        },
+        {
+          "id": "c3_gormezden_gel",
+          "text": "Başını çevirip yürü; veba kokan bir kapıya yaklaşmak istemiyorsun.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s04_kuyu_basi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "tilda_gormezden_gelindi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Arkandan küçük bir ses geliyor: 'Kuyuda ipi çek, salma.' Sonra bir kapının kapanma sesi."
+            },
+            {
+              "speaker": null,
+              "text": "Başını çevirmiş olsan da kızın sözü seninle birlikte yürüyor; vicdan, kerpiç duvarlardan daha ince."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s04_kuyu_basi",
+      "day": 1,
+      "title": "Kuyu Başı",
+      "background_id": "kul_koyu_kuyu",
+      "character_id": null,
+      "audio_id": "amb_kuyu_su",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Meydanın ortasındaki kuyu, taş halkasının üzerine yosun gibi sinmiş küllerle kaplı. Birkaç kişi sessizce sırada bekliyor; kimse göz göze gelmiyor, kimse konuşmuyor. Kuyuya yaklaşan herkes bir şey fısıldayıp geri çekiliyor, sanki içeri bir dilek ya da bir lanet bırakıyormuş gibi."
+        },
+        {
+          "speaker": null,
+          "text": "Karşı yamaçtan inen sis, kuyunun ağzında bir an için halka olup dağılıyor. Cebindeki zar ısınıyor, sonra yine soğuyor. Kuyunun dibinden gelen su sesi, bir insanın boğuk nefesine benziyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kova, yosunlu bir ipin ucunda sallanıyor. Suyun kokusu iyi değil; ama boğazın, bir günü daha taşıyamayacağını söylüyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c4_kuyudan_su_cek",
+          "text": "Kovayı çürük ipten çek.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Su yeşilimsi ve kokuyor. Başka çaren yok; birkaç yudum alıyorsun ve karnın bir yumruk gibi büzülüyor.",
+              "stat_changes": {
+                "health": -10,
+                "thirst": 5
+              },
+              "next_scene_id": "d1_s05_yanik_saban_hani",
+              "set_flags": [
+                "kuyu_suyu_bozuk"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Su acı ve tuzlu. Çok içemiyorsun ama boğazın biraz ıslanıyor.",
+              "stat_changes": {
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s05_yanik_saban_hani",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Su soğuk ve hafif topraklı ama içilebilir. Gövden yeniden toparlanıyor.",
+              "stat_changes": {
+                "thirst": 20
+              },
+              "next_scene_id": "d1_s05_yanik_saban_hani",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Kovayı çekmeden önce ipin çürük kısmını fark ediyor ve ağırlığı dengeliyorsun; kova dolu ve berrak çıkıyor.",
+              "stat_changes": {
+                "thirst": 30
+              },
+              "next_scene_id": "d1_s05_yanik_saban_hani",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Kovanın dibinde, çamura gömülü eski bir altın sikke parlıyor. Su tertemiz, buz gibi; bu kuyu bir zamanlar iyi bir kuyuymuş.",
+              "stat_changes": {
+                "thirst": 40,
+                "gold": 10
+              },
+              "next_scene_id": "d1_s05_yanik_saban_hani",
+              "set_flags": [
+                "kuyu_sikkesi_bulundu"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c4_tilda_ipucu",
+          "text": "Tilda'nın tarifini uygula: ipin çürük kısmını bil, kovayı yavaşça çek.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "thirst": 20
+          },
+          "next_scene_id": "d1_s05_yanik_saban_hani",
+          "required_flags": [
+            "tilda_ya_yardim_edildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "tilda_ipucuyla_su_cekildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kovayı çürük ipten uzak tutup yavaşça çekiyorsun; ip bir an inliyor ama dayanıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Su, Tilda'nın dediği gibi, taşın en serin köşesinden geliyor: berrak, buz gibi ve içinde hiçbir ölü yok."
+            }
+          ]
+        },
+        {
+          "id": "c4_susuzluga_katlan",
+          "text": "Suyu bırak, hana doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s05_yanik_saban_hani",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d1_s05_yanik_saban_hani",
+      "day": 1,
+      "title": "Yanık Saban Hanı",
+      "background_id": "yanik_saban_hani",
+      "character_id": "hanci_borga",
+      "audio_id": "amb_han_ocak",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Yanık Saban Hanı, adını bir yangında kavrulmuş saban demirinden alıyor; demir hâlâ kapının üstünde asılı, kararmış bir kaş gibi. İçerisi loş, ocak cılız. Dört beş yolcu masalara çökmüş, kimse birbirine bakmıyor; kâseler boş, bardaklar boş, gözler daha da boş."
+        },
+        {
+          "speaker": null,
+          "text": "Tezgâhın arkasında, kolları kömür kadar karardığı hâlde gözleri keskin, iri yapılı bir kadın seni baştan aşağı süzüyor. Süzüş bir tartı gibi: ağırlığını, değerini, ne kadar süreceğini ölçüyor."
+        },
+        {
+          "speaker": "Borga",
+          "text": "Yüzün yabancı değil. Nerede gördüm seni? Neyse. Çorba var, ekmek var; sorusu çok olana kulağım az."
+        },
+        {
+          "speaker": "Borga",
+          "text": "On altın. İster ye, ister kokla. Pazarlık edenin de olur, ama ben fiyatı bir kez söylerim."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c5_borga_han",
+          "text": "Borga'ya hanın adının hikâyesini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s06_hanci_borganin_anlattiklari",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Borga",
+              "text": "Saban demiri babamındı. Yangında tek o kaldı: tarla, ocak, babam gitti. Demiri kapıya astım ki gelen herkes yanmanın ne olduğunu hatırlasın."
+            },
+            {
+              "speaker": "Borga",
+              "text": "Adı ben koymadım, köy koydu. Köy her şeye ad koyar; kimseye cevap vermez."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c5_borga_yolcular",
+          "text": "Masalardaki yolcuların kim olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s06_hanci_borganin_anlattiklari",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Borga",
+              "text": "Karakoldan geri çevrilenler. Damgası olmayan, parası yetmeyen, yüzü yanlış bulunan. Kimi gerçekten hasta, kimi yalnızca bekliyor."
+            },
+            {
+              "speaker": "Borga",
+              "text": "Şu köşedeki yaşlı üç haftadır aynı çorbayı ısıtıp içmiyor. Bazen insan yemek için değil, sıcak bir masa için öder."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c5_corba_al",
+          "text": "Sıcak çorba ve ekmek al (10 altın).",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "gold": -10,
+            "hunger": 35,
+            "thirst": 15
+          },
+          "next_scene_id": "d1_s06_hanci_borganin_anlattiklari",
+          "required_flags": [],
+          "required_gold": 10,
+          "set_flags": [
+            "hanci_ile_konustu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Borga",
+              "text": "Ye. Konuşma. Çorba soğuyunca insan fazla düşünür."
+            },
+            {
+              "speaker": null,
+              "text": "Çorba acı otlarla kaynamış; ilk kaşıktan sonra ellerinin titremesi azalıyor, ama gözlerin bir an için ocağın közüne takılıp kalıyor."
+            }
+          ]
+        },
+        {
+          "id": "c5_pazarlik",
+          "text": "Borga'yla pazarlığa gir: fiyatı kıracak sözün gücünden emin olmalısın, yoksa kapı dışarı edilirsin.",
+          "requires_dice": true,
+          "dice_tag": "social",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Borga, cebindeki zarın hışırtısını duymuş gibi gözlerini kısıyor. Seni 'fala bakan sinsi' sayıp kovuyor; kapıda bir kese altını düşürüyorsun.",
+              "stat_changes": {
+                "gold": -5
+              },
+              "next_scene_id": "d1_s06_hanci_borganin_anlattiklari",
+              "set_flags": [
+                "hanci_ile_konustu",
+                "borga_sinirlendi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Borga pazarlıkta pes etmiyor; tam fiyatı ödüyorsun, çorba bile soğumuş.",
+              "stat_changes": {
+                "gold": -10,
+                "hunger": 25,
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s06_hanci_borganin_anlattiklari",
+              "set_flags": [
+                "hanci_ile_konustu"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Borga mırıldanıp kaşını kaldırıyor; altı altına ekmekle çorbayı alıyorsun.",
+              "stat_changes": {
+                "gold": -6,
+                "hunger": 35,
+                "thirst": 15
+              },
+              "next_scene_id": "d1_s06_hanci_borganin_anlattiklari",
+              "set_flags": [
+                "hanci_ile_konustu"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Borga'nın yüzü bir an yumuşuyor. Üç altına sıcak bir kâse ve içi dolu bir su tulumu kazanıyorsun.",
+              "stat_changes": {
+                "gold": -3,
+                "hunger": 35,
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s06_hanci_borganin_anlattiklari",
+              "set_flags": [
+                "hanci_ile_konustu"
+              ],
+              "grant_items": [
+                "su_matarasi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Borga sana uzun uzun bakıp sessizce başını sallıyor: 'Bu sabah senin gibi ürkek biri geldi mi, hatırlamıyorum. Otur.' Çorba bedava; ayrılırken eline beş altın sıkıştırıyor.",
+              "stat_changes": {
+                "hunger": 45,
+                "thirst": 20,
+                "gold": 5
+              },
+              "next_scene_id": "d1_s06_hanci_borganin_anlattiklari",
+              "set_flags": [
+                "hanci_ile_konustu",
+                "borga_dostu"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c5_sadece_soru",
+          "text": "Yemek isteme; yalnızca sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s06_hanci_borganin_anlattiklari",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "hanci_ile_konustu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Borga",
+              "text": "Soru bedava; cevap değil. Otur, kulağım müsait. Ama sesini alçalt: duvarlar bu köyde kulaksız değil."
+            },
+            {
+              "speaker": null,
+              "text": "Borga bardağı silerken gözlerini kısıyor; sorunun nereye varacağını, senden önce biliyor gibi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s06_hanci_borganin_anlattiklari",
+      "day": 1,
+      "title": "Borga'nın Anlattıkları",
+      "background_id": "yanik_saban_hani",
+      "character_id": "hanci_borga",
+      "audio_id": "amb_han_ocak",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Borga tezgâha kollarını dayıyor. Sesi, ocaktaki odunun çıtırtısından bile alçak; öyle ki yan masadaki yolcular ne dediğini duymasın diye başını bile eğmiyor, sözlerini dudağının kenarından süzüyor."
+        },
+        {
+          "speaker": "Borga",
+          "text": "Üç hafta önce nehirden bir sis geldi. Ardında hastalık kaldı. Kıtlık, veba, her gün bir tabut daha. Eski Taş Köprü'deki karakolun kaptanı Varn kapıyı kapadı: işaretli kimse geçemeyecek, işaretsiz kimse de kolay kolay çıkamayacak. Hepimiz içeride çürüyoruz."
+        },
+        {
+          "speaker": "Borga",
+          "text": "Bir yudum tükürüp devam ediyor: Ve bir şey daha. Köyde en az dokuz kişi aynı rüyayı görüyor. Gri ova, taş küre, o fısıltı. Kimi çıldırdı, kimi geceleri sokağa çıkıp uykusunda yürüyor."
+        },
+        {
+          "speaker": "Borga",
+          "text": "Yaşlı Hald onlarla konuşuyor. Kilisenin arkasında oturur, gözleri kör ama başka şeyleri görür. Git ona. Ve zarını sakla; bu köyde sırrını açık taşıyan, bir hafta yaşamaz."
+        },
+        {
+          "speaker": null,
+          "text": "Borga'nın bakışı bir an için senin belindeki kuşağa kayıyor, sonra çabucak çekiliyor. Bir şey biliyor. Bildiğini de saklıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c6_borga_ruya",
+          "text": "Rüyayı görenler hakkında daha fazlasını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s07_yasli_hald",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Borga",
+              "text": "Değirmenci kadının oğlu biri; gece 'taş küre' der, sabah elleri kül tutar. Bir başkası var, adını vermeyeyim."
+            },
+            {
+              "speaker": "Borga",
+              "text": "Hepsinin söylediği tek şey aynı: 'otuz altı.' Çocuk saymayı hep şaşırıyor, ama otuz altı hiç şaşmıyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c6_borga_varn",
+          "text": "Kaptan Varn'ın nasıl biri olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s07_yasli_hald",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Borga",
+              "text": "Varn kötü adam değil; kuralı seven adam. İkisi arasındaki fark, kıtlıkta bir ekmek kadar ince."
+            },
+            {
+              "speaker": "Borga",
+              "text": "Karısı geçen kış sıtmadan öldü. Kapıyı kapamasının nedeni bu mu, bilmem. Ama kapı kapandığından beri o hiç uyumadı."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c6_borga_zar_sor",
+          "text": "Kuşağına bakışını fark ettiğini söyleyip ne bildiğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s07_yasli_hald",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Borga",
+              "text": "Bildiğim bir şey yok. Bildiğini sanan çok."
+            },
+            {
+              "speaker": "Borga",
+              "text": "Bir gece biri kapımdan girdi; aynı kuşağı, aynı sıcaklığı taşıyordu. Sabah gitti. Adı yoktu, ben de sormadım."
+            },
+            {
+              "speaker": null,
+              "text": "Borga bardağı silmeye devam ediyor; ama bez, tek kelime etmeden aynı yeri iki kez geçiyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c6_borgayi_sorgula",
+          "text": "Borga'nın bildiğini ve söylemediğini zorla.",
+          "requires_dice": true,
+          "dice_tag": "social",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Borga'nın bakışı sertleşiyor. 'Sorgu için karakola git.' Bir tahta kaşık omzuna iniyor ve seni kapıya itiyor.",
+              "stat_changes": {
+                "health": -6
+              },
+              "next_scene_id": "d1_s07_yasli_hald",
+              "set_flags": [
+                "borga_sinirlendi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Borga omuz silkip susuyor; bir şey sakladığı belli ama ağzından bir kelime çıkmıyor.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s07_yasli_hald",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Borga, Hald'ın rüyayı gören köylüleri neden toplayıp not tuttuğunu anlatıyor.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s07_yasli_hald",
+              "set_flags": [
+                "hald_ruya_defteri"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Borga sesini düşürüyor: karakolda geceleri gri bir ışığın yandığını, nöbetçilerin bile rüya gördüğünü söylüyor.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s07_yasli_hald",
+              "set_flags": [
+                "karakol_gri_isik"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Borga, tezgâhın altından küçük bir bez kese uzatıyor: 'Annemin kemik zarlarından birini ben de gömdüm. Hald'a sor.' Keseyle birlikte bir tulum temiz su da bırakıyor.",
+              "stat_changes": {
+                "hunger": 10
+              },
+              "next_scene_id": "d1_s07_yasli_hald",
+              "set_flags": [
+                "borga_dostu",
+                "borga_kemik_zar_ipucu"
+              ],
+              "grant_items": [
+                "su_matarasi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c6_dinle_cik",
+          "text": "Dinle ve Hald'ı bulmak üzere kalk.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s07_yasli_hald",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Borga",
+              "text": "Hald'a git. Ve yolcu... Kapıdan çıkarken arkana bakma. Sisin bakışı bu köyde herkese yapışır."
+            },
+            {
+              "speaker": null,
+              "text": "Borga başını bir kez sallıyor ve tezgâhın altından bir bez çıkarıp, hiç olmamış gibi, silmeye başlıyor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s07_yasli_hald",
+      "day": 1,
+      "title": "Yaşlı Hald",
+      "background_id": "hald_kulubesi",
+      "character_id": "yasli_hald",
+      "audio_id": "amb_kilise_ruzgar",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Terk edilmiş küçük kilisenin arkasında, kenarına otlar yosun gibi sinmiş bir kulübe duruyor. Kapıyı çalmana gerek kalmıyor; ahşap kapı, sen elini kaldırdığında kendiliğinden aralanıyor."
+        },
+        {
+          "speaker": null,
+          "text": "İçeride, gözleri sütlü bir perde gibi beyazlamış ihtiyar bir adam, kemik düğmeli bir cüppeyle ocağın başında oturuyor. Yüzü sana dönük değil ama yönünü biliyor. Etrafta kurutulmuş otlar, kemik tespihler, sayfaları ter lekeli bir defter."
+        },
+        {
+          "speaker": "Hald",
+          "text": "Cebinde sıcaklığını hissediyorum, evlat. Dokunma, bana da gösterme. Önce sor, sonra karar ver."
+        },
+        {
+          "speaker": "Hald",
+          "text": "Bu köyde herkes bir şey arıyor: kimi ekmek, kimi şifa, kimi bir günah affı. Sen ise bir şeyi geri getirmeye geldin. Henüz ne olduğunu bilmiyorsun."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c7_hald_ruya",
+          "text": "Hald'a rüyalar hakkında sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s08_terazi_tasinin_hikayesi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Hald",
+              "text": "Rüya, taşın konuşma biçimi. Kimi ona kulak verir, kimi kulağını ateşte yakar."
+            },
+            {
+              "speaker": "Hald",
+              "text": "Dokuz kişi aynı yere bakıyor. Sen ise oraya bakmıyorsun evlat; sen oradan bakıyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "İhtiyar parmağını havada bir daire gibi gezdirip sessizce bırakıyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c7_hald_goz",
+          "text": "Hald'ın gözlerini ve nasıl 'gördüğünü' sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s08_terazi_tasinin_hikayesi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Hald",
+              "text": "Gözlerimi sisten yirmi yıl önce kaybettim. Karşılığında bir şey aldım: sesleri, sıcaklığı, ağırlığı."
+            },
+            {
+              "speaker": "Hald",
+              "text": "Senin zarın ağır, evlat. İki kişi taşıyor onu: biri sen, biri senden önce. İkincisinin adı yok."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c7_hald_kefe",
+          "text": "Hald'a Kefe Rahibeleri'ni bilip bilmediğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s08_terazi_tasinin_hikayesi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Hald",
+              "text": "Kefe... Yürüyen rahibeler; tespihleriyle, sayılarıyla. Biri yakında yolunun üstüne çıkar, bir ateşin başında. Güven, ama sayısını da say."
+            },
+            {
+              "speaker": "Hald",
+              "text": "Sözleri şudur: 'Bir kefe boşsa diğeri de boştur.' Ben henüz anlamadım. Anlayan genelde ölür."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c7_zari_goster",
+          "text": "Kader Zarı'nı Hald'a göster.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s08_terazi_tasinin_hikayesi",
+          "required_flags": [
+            "kader_zari_alindi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "hald_zari_gordu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Hald",
+              "text": "Hmm. Sıcak... çok sıcak. Bu zar ellerin değil, kırık yüzün ağırlığıyla yürüyor, evlat."
+            },
+            {
+              "speaker": "Hald",
+              "text": "Kimseye gösterme dediğim şeyi bana gösterdin. Demek ki bana güveniyorsun. Ya da güvenecek başkası yok."
+            },
+            {
+              "speaker": null,
+              "text": "İhtiyar parmaklarını havada gezdiriyor; zarın çatlağını, sanki gözleriyle görür gibi, tam yerinde durduruyor."
+            }
+          ]
+        },
+        {
+          "id": "c7_sakin_sor",
+          "text": "Zarı gizleyip sakin sorular sor; Hald'ın güvenini kazanmaya çalış.",
+          "requires_dice": true,
+          "dice_tag": "social",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Hald'ın sesi bir an kısılıyor; fazla bilmek isteyen bir yabancıya kapıyı kapamıyor ama çayını da ikram etmiyor.",
+              "stat_changes": {
+                "health": -4
+              },
+              "next_scene_id": "d1_s08_terazi_tasinin_hikayesi",
+              "set_flags": []
+            },
+            "7-15": {
+              "outcome_text": "Hald çayını sana vermeden önce duraksıyor; bilmece gibi konuşuyor ve çoğu şeyi anlamıyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s08_terazi_tasinin_hikayesi",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Hald sana kurutulmuş elma ve sıcak bir bitki çayı ikram ediyor.",
+              "stat_changes": {
+                "hunger": 8,
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s08_terazi_tasinin_hikayesi",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Hald, ocağın üstündeki kazandan sana sıcak bir kâse çorba ve bitki çayı veriyor.",
+              "stat_changes": {
+                "hunger": 12,
+                "thirst": 12
+              },
+              "next_scene_id": "d1_s08_terazi_tasinin_hikayesi",
+              "set_flags": [
+                "hald_guveni"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Hald uzun bir sessizlikten sonra gülüyor: 'Zarı kimseye göstermeyeceğine yemin et.' Sonra sana çorba, çay ve acı otlardan yoğurduğu bir merhem veriyor.",
+              "stat_changes": {
+                "hunger": 10,
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s08_terazi_tasinin_hikayesi",
+              "set_flags": [
+                "hald_guveni"
+              ],
+              "grant_items": [
+                "sifa_merhemi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d1_s08_terazi_tasinin_hikayesi",
+      "day": 1,
+      "title": "Terazi Taşı'nın Hikâyesi",
+      "background_id": "hald_kulubesi",
+      "character_id": "yasli_hald",
+      "audio_id": "amb_kilise_ruzgar",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Hald parmaklarını ocağa uzatıyor, ısınmak için değil; ateşin ne söylediğini dinlemek için. Alevler cılız bir sesle çıtırdıyor ve ihtiyarın yüzünde, kırışıklıkların arasında, kızıl bir harita beliriyor."
+        },
+        {
+          "speaker": "Hald",
+          "text": "Eskiden Drakmor'da otuz altı yüzlü bir taş vardı: Terazi Taşı. Her yüzü bir erdem ya da bir günahtı. Taş bütün oldukça kefeler dengedeydi. Bir yüzü kırıldı. Kimse nasıl olduğunu, kimin yaptığını bilmez."
+        },
+        {
+          "speaker": "Hald",
+          "text": "O günden beri ne iyilik karşılığını buluyor ne kötülük cezasını. Kıtlık, veba, sis: hepsi o çatlağın içinden sızıyor, evlat."
+        },
+        {
+          "speaker": "Hald",
+          "text": "Kader Zarı, kırık yüzün gölgesi gibidir. Atan ellerin kaderini değiştirmez; bir başkasınınkini değiştirir. Ve her seferinde taş bunu kaydeder. Bedelsiz kader olmaz."
+        },
+        {
+          "speaker": "Hald",
+          "text": "Köprüdeki karakola gidiyorsan, orada ilk kez seçmen gerekecek. Seçiminle bir canı ya kurtaracaksın ya da ezeceksin. Kimin olduğunu orada anlarsın."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c8_kirik_tasi_sor",
+          "text": "Kırık taşın yerini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s09_mezar_arabasi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "kirik_tas_ipucu",
+            "hald_terazi_bilgisi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Hald",
+              "text": "Kırık taşın yeri mi? Taş bir yerde değil, evlat; bir zamanda. Yedinci günde, karanlığın en incelendiği anda, iki kefenin ortasında bulunur."
+            },
+            {
+              "speaker": "Hald",
+              "text": "Ama ona ulaşmadan önce üç kapıdan geçersin: açlıktan, ihanetten, bir de kendi sesinden."
+            },
+            {
+              "speaker": null,
+              "text": "Ocağın alevi, 'kendi sesinden' derken bir an yana yatıyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c8_veda_et",
+          "text": "Veda et ve yoluna devam et.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s09_mezar_arabasi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "hald_terazi_bilgisi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Hald",
+              "text": "Git, evlat. Dönersen çay bende; dönmezsen ocağım seni hatırlar."
+            },
+            {
+              "speaker": null,
+              "text": "İhtiyar elini tekrar ateşe uzatıyor; kapı sen çıkarken kendiliğinden aralanıp arkandan kapanıyor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s09_mezar_arabasi",
+      "day": 1,
+      "title": "Mezar Arabası",
+      "background_id": "kul_koyu_mezarlik",
+      "character_id": "mezarci_oss",
+      "audio_id": "amb_toprak_kurek",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Köyün çıkışındaki yol, mezarlığın kıyısından geçiyor. Taze toprak yığınları arasında, kemik gibi beyaz saçlı, dişleri eksik bir adam, elindeki kürekle yeni bir çukur açıyor. Yanında üzeri bezle örtülü bir kızak var; bezin altında bir cesedin ayakları görünüyor."
+        },
+        {
+          "speaker": null,
+          "text": "Mezarcı Oss. Köyde kimse onunla konuşmuyor, kimse onun gömdüğü yere yaklaşmıyor. Ama ölüleri o taşıyor, ölülerin sırrını da onlarla birlikte."
+        },
+        {
+          "speaker": "Oss",
+          "text": "Yardım edersen hakkını öderim; edemezsen yolundan çekil. Şu kabrin başındaki adakları görüyor musun? Süt, ekmek, bal. Ölüler yemiyor. Ama canlıların dokunması günah."
+        },
+        {
+          "speaker": "Oss",
+          "text": "Bana bakma öyle. Bu köyde herkes bir gün buraya gelir; ben yalnızca yol gösteririm."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c9_oss_sustu",
+          "text": "Oss'a köyde neden kimsenin onunla konuşmadığını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s10_terk_degirmen",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Oss",
+              "text": "Çünkü gömdüklerimi benden önce sevmişlerdi. Ölüyü getiren ona dokunmak istemez; ama gömeni görmek de istemez."
+            },
+            {
+              "speaker": "Oss",
+              "text": "Alışılır. Toprak konuşmaz; ben de konuşmayı unuttum."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c9_oss_say",
+          "text": "Kaç kişi gömdüğünü sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s10_terk_degirmen",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Oss",
+              "text": "Üç haftada yüz on iki. Tabut bitti; kefen yok, bez parçası var. Dün bir çocuğu iki ceketle gömdüm, soğumasın diye."
+            },
+            {
+              "speaker": null,
+              "text": "Oss kürek sapını sıkıyor; eli bir an titriyor, sonra geçiyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c9_oss_degirmen",
+          "text": "Yolun ilerisindeki değirmeni sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s10_terk_degirmen",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "degirmen_uyarisi_alindi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Oss",
+              "text": "Değirmen eskiden babamındı. Üç gündür içinde biri var: karakoldan kaçan bir asker, gözü dönmüş. Bana değil, yola bakıyor."
+            },
+            {
+              "speaker": "Oss",
+              "text": "Pusuya karşı kendi pusunu kur: kapıyı tersten ört, ipi ilk basamağa bağla. Ölüler bile hesap öğretir."
+            },
+            {
+              "speaker": null,
+              "text": "Oss sözün bittiğini kürekle belli ediyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c9_adaklardan_al",
+          "text": "Mezar adaklarından gizlice erzak al.",
+          "requires_dice": true,
+          "dice_tag": "stealth",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Ekmek küflü, süt ekşi; yine de açlıkla yutuyorsun. Midene sancı saplanıyor, Oss seni görüp küreğini sallıyor.",
+              "stat_changes": {
+                "health": -12,
+                "hunger": 5
+              },
+              "next_scene_id": "d1_s10_terk_degirmen",
+              "set_flags": [
+                "mezar_adagi_calindi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Oss seni yakalıyor. Cesedin başında ne iş yapıyorsun sorusuna cevabın yok; bir miktar altın bırakıp çekiliyorsun.",
+              "stat_changes": {
+                "gold": -8
+              },
+              "next_scene_id": "d1_s10_terk_degirmen",
+              "set_flags": [
+                "mezar_adagi_calindi"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Bir ekmek ve bir kap süt kurtarıyorsun. Ölüler karşı çıkmıyor.",
+              "stat_changes": {
+                "hunger": 15,
+                "thirst": 5
+              },
+              "next_scene_id": "d1_s10_terk_degirmen",
+              "set_flags": [
+                "mezar_adagi_calindi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Taze bal ekmeği ve süt dolu bir testi alıyorsun; Oss başını çeviriyor, görmemiş gibi yapıyor.",
+              "stat_changes": {
+                "hunger": 25,
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s10_terk_degirmen",
+              "set_flags": [
+                "mezar_adagi_calindi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Adakların arasında, kimsenin dokunmadığı büyük bir kabın içinde bal, ceviz ve kuru incir; dibinde eski, ağır sikkeler. Oss'un gözleri seni izliyor ama küreği inmiyor.",
+              "stat_changes": {
+                "hunger": 25,
+                "thirst": 10,
+                "gold": 12
+              },
+              "next_scene_id": "d1_s10_terk_degirmen",
+              "set_flags": [
+                "mezar_adagi_calindi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c9_oss_a_yardim",
+          "text": "Oss'a cesedi kızağa yüklemesinde yardım et.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": -3,
+            "gold": 12
+          },
+          "next_scene_id": "d1_s10_terk_degirmen",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "oss_a_yardim_edildi"
+          ],
+          "grant_items": [
+            "sifa_merhemi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Oss",
+              "text": "Hmf. Elin çürüğe alışık değil ama sırtın dayanıyor. Al hakkını."
+            },
+            {
+              "speaker": null,
+              "text": "Oss avucuna ağır sikkeler ve acı otlarla yoğrulmuş küçük bir merhem bırakıyor. 'Yarın ihtiyacın olur,' diyor, sonra yeniden küreğine dönüyor."
+            }
+          ]
+        },
+        {
+          "id": "c9_gec_git",
+          "text": "Adaklara ve Oss'a bakmadan mezarlığın arka duvarını dolan: eski gömü çukurlarının arasından kimsenin kullanmadığı bir patika sazlara dalıyor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s10b_arka_patika",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "arka_patika_kullanildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Oss",
+              "text": "Patika mı? Gençken ben de kullanırdım; mezar taşıyanların yolu. Değirmeni atlar. Pusuyu da."
+            },
+            {
+              "speaker": null,
+              "text": "Oss başını bile kaldırmıyor, ama küreğiyle duvarın dibindeki yarığı gösteriyor. Sazlar, arkandan kapanıyor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s10_terk_degirmen",
+      "day": 1,
+      "title": "Terk Edilmiş Değirmen",
+      "background_id": "terk_edilmis_degirmen",
+      "character_id": null,
+      "audio_id": "amb_dere_degirmen",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Yol, çatısı çökmüş bir su değirmeninin yanından geçiyor. Çarkın yarısı çamura gömülü, diğer yarısı gökyüzüne bir iskelet eli gibi uzanıyor. Dere hâlâ akıyor ama gri, kenarlarda küf gibi bir köpük birikmiş; suyun üstünde hiçbir kuş yok."
+        },
+        {
+          "speaker": null,
+          "text": "İçeride un çuvallarının kalıntısı, kemirgen izleri, eski bir ateş yeri var. Birisi burada geceyi geçirmiş olmalı; ateşin külü hâlâ tamamen soğumamış."
+        },
+        {
+          "speaker": null,
+          "text": "Zar kuşağında bir an ısınıyor, sonra yine soğuyor. Üst kattan, tahtaların arasından, kısık bir nefes duyuyorsun: biri ya da bir şey, seni izliyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c10_tuzak_kur",
+          "text": "Oss'un uyarısını hatırla; kapıyı tersten ört ve ipi ilk basamağa bağla.",
+          "requires_dice": true,
+          "dice_tag": "trap",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "İp bir basamakta gıcırdıyor; firari sesi duyup önce davranıyor ve omzunu kıran bir tekmeyle seni duvara yapıştırıyor. Kendi tuzağına kendin takılıyorsun.",
+              "stat_changes": {
+                "health": -12
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "7-15": {
+              "outcome_text": "Tuzak kuruluyor ama firari kapıdan değil, pencereden kaçıyor. Geride soğumuş bir ateş yeri ve yarım bir korku kalıyor; eli boş çıkıyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "İp firarinin bileğini yakalıyor; bağırmaya fırsat bulamadan yere düşüyor. Cebinde kalan on iki altını bırakıp yalvarıyor, sen de yürüyorsun.",
+              "stat_changes": {
+                "gold": 12
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmen_haydudu_yenildi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Tuzak kusursuz işliyor: firari kendi kılıcının üstüne yığılıyor. Kuşağındaki su matarasını ve on sekiz altını alıyorsun; adam kovulmayı bile bir lütuf sayıyor.",
+              "stat_changes": {
+                "gold": 18
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmen_haydudu_yenildi"
+              ],
+              "grant_items": [
+                "su_matarasi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Firari tuzağı fark etmeden merdivenden yuvarlanıyor. Üst kattaki gizli bir küpte kuru et ve yirmi beş altın saklıymış; Oss'un öğüdü seni bir adım öne geçirdi.",
+              "stat_changes": {
+                "gold": 25
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmen_haydudu_yenildi"
+              ],
+              "grant_items": [
+                "kurutulmus_et"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [
+            "degirmen_uyarisi_alindi"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c10_dere_suyu",
+          "text": "Dere suyunu bezle süzüp tulumunu doldur.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Suyun dibinde ölü bir kemirgen var; fark etmeden içmişsin. Karnın kıvrılıyor.",
+              "stat_changes": {
+                "health": -10,
+                "thirst": 5
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "dere_suyu_bozuk"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Su bulanık ve ağır; içmek için çok zorlanıyorsun.",
+              "stat_changes": {
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Suyu birkaç kat bezden geçirdin; tadı kötü ama içilebilir.",
+              "stat_changes": {
+                "thirst": 20
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Çarkın yamacındaki bir pınardan temiz su çekiyorsun.",
+              "stat_changes": {
+                "thirst": 30
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Taş yatağın altında bir pınar gözü buluyorsun: berrak, soğuk ve tatlı. Tulumu doldurup iki avuç daha içiyorsun.",
+              "stat_changes": {
+                "thirst": 40
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmen_pinari_bilgisi"
+              ],
+              "grant_items": [
+                "su_matarasi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c10_yiyecek_ara",
+          "text": "Değirmenin içini yiyecek için ara ve kapan kur.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Un çuvalının arkasında yuvasını koruyan büyük bir sıçan elini ısırıyor.",
+              "stat_changes": {
+                "health": -10
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "sican_isirigi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Çuvallar boş, tavan akıyor; zamanını boşa harcadın.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Dibinde biraz un kalmış; ıslak un hamurunu pişirmeden yutuyorsun.",
+              "stat_changes": {
+                "hunger": 10
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Eski bir ateş yerinin altında gömülü kuru bir ekmek ve kurutulmuş balık buluyorsun.",
+              "stat_changes": {
+                "hunger": 20
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Kurduğun kapana yağlı bir tavşan düşmüş. Köz üstünde hızlıca pişiriyorsun; dumanı kimse görmeden. Artanını çantana atıyorsun.",
+              "stat_changes": {
+                "hunger": 25
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmende_av"
+              ],
+              "grant_items": [
+                "kurutulmus_et"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c10_haydut_yuzles",
+          "text": "Üst kattaki gölgeyle yüzleş.",
+          "requires_dice": true,
+          "dice_tag": "combat",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Gölge, paslı bir orakla önünü kesiyor. Kolundan derin bir yara alıyor ve merdivenden yuvarlanarak kaçıyorsun.",
+              "stat_changes": {
+                "health": -16
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmen_haydudu_yarali"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Firari seni itip merdivenden aşağı atıyor ve kaçıyor. Dizin çürüyor ama canın sağ.",
+              "stat_changes": {
+                "health": -6
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmen_haydudu_yarali"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Kısa bir boğuşmanın ardından firari, bir kese bırakıp çatı boşluğundan kaçıyor. İçinde birkaç sikke var.",
+              "stat_changes": {
+                "health": -3,
+                "gold": 10
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmen_haydudu_yenildi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Firariü yere deviriyorsun. Bıçağını elinden alıyorsun; kuşağında karakoldan çaldığı bir kese ve bir tulum su var.",
+              "stat_changes": {
+                "gold": 15,
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmen_haydudu_yenildi"
+              ],
+              "grant_items": [
+                "su_matarasi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Firari, zarı görünce dizleri üstüne çöküyor: 'Taşın yolcusu... ' Titreyen elleriyle zulasını uzatıyor: ağır bir kese ve karakoldan kaçırdığı sağlam bir hançer.",
+              "stat_changes": {
+                "gold": 25
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [
+                "degirmen_haydudu_yenildi"
+              ],
+              "grant_items": [
+                "pasli_hancer"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c10_yola_devam",
+          "text": "Değirmene girmeden yoluna devam et.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d1_s10b_arka_patika",
+      "day": 1,
+      "title": "Arka Patika",
+      "background_id": "sis_yolu",
+      "character_id": null,
+      "audio_id": null,
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Mezarlığın en uzak köşesinde, çürümüş bir adak direğinin ardında yalnızca ölülerin ve sıçanların bildiği bir patika sazlara dalıyor. Ayak izi yok; ama taşlar, defalarca basılmış gibi cilalı."
+        },
+        {
+          "speaker": null,
+          "text": "Değirmenin çarkı buradan görünüyor: uzakta, çatısız bir iskelet. Rüzgâr yön değiştirdiğinde oradan tahtaların gıcırtısı geliyor; sen ise bambaşka bir sessizliğin içinden yürüyorsun."
+        },
+        {
+          "speaker": null,
+          "text": "Cebindeki zar bu kez ısınmıyor. Sanki seni pusuya düşürmemeyi seçtiğin için biraz utanıyor, biraz da rahatlıyor. Patikanın ortasında çökmüş bir gömü çukuru var; kenarında kemikten bir çıngırak sallanıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c10b_izleri_incele",
+          "text": "Patikadaki çizme izlerini ve adak çıngırağını incele.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "İzler değirmene doğru gidiyor: üç gün önceki, ağır çizmelerin izi. Geri dönen iz yok."
+            },
+            {
+              "speaker": null,
+              "text": "Çıngırağın ipinde kurumuş bir kan lekesi var. Bu patikanın bilinmediğini düşünüyorsun; kimsenin sağ gelmediğini değil."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c10b_cukuru_yokla",
+          "text": "Patikanın ortasındaki çökmüş gömü çukurunu yokla.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Çukurun kenarı yosunlu toprak gibi çöküyor; ölülerin arasında dirseklerini parçalayarak doğruluyorsun.",
+              "stat_changes": {
+                "health": -10
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "7-15": {
+              "outcome_text": "Çamurlu bir çukur ve birkaç çürük kemikten başka bir şey yok.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Eski bir gömü hediyesi: kararmış bir yüzük. Köyde bozdurulur.",
+              "stat_changes": {
+                "gold": 8
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Çukurun dibinde mezarcıların unuttuğu bir çıkın: on beş altın ve bez sarılı bir merhem.",
+              "stat_changes": {
+                "gold": 15
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [],
+              "grant_items": [
+                "sifa_merhemi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Çürümüş bir tabutun yanında zengin bir gömü: yirmi beş altın ve ağzı mühürlü bir su tulumu.",
+              "stat_changes": {
+                "gold": 25
+              },
+              "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+              "set_flags": [],
+              "grant_items": [
+                "su_matarasi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c10b_devam",
+          "text": "Patikanın sonundaki sisli kavşağa yürü; Sis Yolu'nun kuyruğuna çık.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s11_sis_yolu_kuyrugu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d1_s11_sis_yolu_kuyrugu",
+      "day": 1,
+      "title": "Sis Yolu Kuyruğu",
+      "background_id": "sis_yolu",
+      "character_id": null,
+      "audio_id": "amb_sis_fisilti",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Yol bir noktada sisin içine dalıyor. Önünde, beş on kişilik bir sıra sessizce ilerliyor: sırtlarında çuvallar, kucaklarında çocuklar. Hepsinin gözü karakola dikili. Ayak sesleri tek bir ritimde; sanki hepsi aynı bedenin parçaları."
+        },
+        {
+          "speaker": null,
+          "text": "Hiçbirinin yüzünü net görmüyorsun. Sis, sanki onlarla seni birbirinizden ayırıyor. İçlerinden biri, belki de hepsi, arada fısıldıyor. Fısıltı hiçbir dile benzemiyor, ama bir an için anlıyorsun: 'Taş... taş...'"
+        },
+        {
+          "speaker": null,
+          "text": "Cebindeki zar sıcak. Çok sıcak. Sıradaki yaşlı bir kadın sana dönüp bakıyor ve gözlerinin içinde, bir an, otuz altı küçük yüz görüyorsun."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c11_sessizce_ilerle",
+          "text": "Sıraya gir ve sessizce ilerle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s12_kopru_karakolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c11_fisiltilari_dinle",
+          "text": "Fısıltıların kaynağına kulak ver.",
+          "requires_dice": true,
+          "dice_tag": "lore",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Fısıltılar bir anda yükseliyor; kulaklarında bir çığlığa dönüşüyor. Kuyruktaki yaşlı kadın seni kolundan tutup silkeliyor.",
+              "stat_changes": {
+                "health": -6,
+                "thirst": -5
+              },
+              "next_scene_id": "d1_s12_kopru_karakolu",
+              "set_flags": [
+                "sis_fisiltisini_dinledi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Fısıltılar anlaşılmıyor; yalnızca 'taş' kelimesini seçebiliyorsun.",
+              "stat_changes": {
+                "thirst": -3
+              },
+              "next_scene_id": "d1_s12_kopru_karakolu",
+              "set_flags": [
+                "sis_fisiltisini_dinledi"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Fısıltının bir kısmını duyuyorsun: 'Otuz altıncı... bekleniyor.'",
+              "stat_changes": {},
+              "next_scene_id": "d1_s12_kopru_karakolu",
+              "set_flags": [
+                "sis_fisiltisini_dinledi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Fısıltılar karakolun içinden geliyor gibi; nöbetçilerin gece görev değiştirdiğini ve gri bir ışığın yandığını duyuyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s12_kopru_karakolu",
+              "set_flags": [
+                "sis_fisiltisini_dinledi",
+                "karakol_bilgisi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Fısıltılar bir anlığına tek bir sese dönüyor: 'Yolcu, zarı kimseye verme.' Zar elinde ısınıyor ve kaderine bir yüz daha ekleniyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d1_s12_kopru_karakolu",
+              "set_flags": [
+                "sis_fisiltisini_dinledi",
+                "karakol_bilgisi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c11_dedikodu_al",
+          "text": "Sıradaki bir yolcuya 4 altına karakolun içini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "gold": -4
+          },
+          "next_scene_id": "d1_s12_kopru_karakolu",
+          "required_flags": [],
+          "required_gold": 4,
+          "set_flags": [
+            "karakol_bilgisi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Yolcu",
+              "text": "(alçak sesle, parayı kavrayarak) Karakolda üç nöbetçi var, ama gece dört. Kaptan Varn uyumuyor. Sorgu yok; kimse sormaz, yalnızca bakarlar."
+            },
+            {
+              "speaker": null,
+              "text": "Yolcu başını öne eğiyor; sis, iki yabancıyı yeniden birbirinden ayırıyor."
+            }
+          ],
+          "stay_in_scene": true
+        }
+      ]
+    },
+    {
+      "id": "d1_s12_kopru_karakolu",
+      "day": 1,
+      "title": "Eski Taş Köprü Karakolu",
+      "background_id": "eski_tas_kopru",
+      "character_id": "ciftci_garrik",
+      "audio_id": "amb_kopru_nehir",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Eski Taş Köprü, sisli nehrin üstünde bir kemik gibi kıvrılıyor. Karakolun kapısında üç silahlı nöbetçi, yanlarında kürkü omzunda, bakışı keskin Kaptan Varn duruyor. Meşaleler sisin içinde kızıl birer leke."
+        },
+        {
+          "speaker": null,
+          "text": "Kapının önünde, elleri bağlı bir köylü diz çökmüş. Garrik, köyün çiftçisi: yüzü sıcaktan kızarmış, dudakları çatlak. Kaptan onu 'veba taşıyor' diye köprüden aşağı atmaya hazırlanıyor."
+        },
+        {
+          "speaker": "Garrik",
+          "text": "Kızım karşı kıyıda! Hasta değilim, tanrı şahidim, ateş yalnızca sıcaktan! Söyle, bana yardım et, yabancı!"
+        },
+        {
+          "speaker": "Kaptan Varn",
+          "text": "Köprüye adım atmadan sınırı geçemezsin. Bu adam sınırı geçemeyecek. Elini cebinden çıkarıp savunmaya kalkarsan, sen de sırada beklersin."
+        },
+        {
+          "speaker": null,
+          "text": "Cebindeki zar, deri kılıfın içinde sızlıyor. Hald'ın sözü kulağında: 'Bir başkasının kaderini değiştirir.' Seçim senin: zarın gücüne mi güveneceksin, altına mı, yoksa sıraya geri mi döneceksin?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c12_varn_neden",
+          "text": "Varn'a Garrik'i neden veba taşıyıcısı saydığını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s13_ilk_bedel",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Ateşi var, kıpkırmızı. Üç gün önce aynı ateşle biri köprüde düştü; o gün kırk kişiyi yedik. Ben ateşe değil, ateşin getirdiğine bakarım."
+            },
+            {
+              "speaker": "Garrik",
+              "text": "Güneşten! Tarlada, güneşte çalışıyorum!"
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Herkes tarlada, güneşte, çiftçi. Bu yüzden sayarım."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c12_garrik_kiz",
+          "text": "Garrik'e kızını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s13_ilk_bedel",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Garrik",
+              "text": "Dokuz yaşında. Karşı kıyıda halasında; yolum bir hafta önce kapandı. Ona ekmek götürecektim."
+            },
+            {
+              "speaker": "Garrik",
+              "text": "Anası ben tarlaya çıkarken öldü. Ben giderse bir tek halası kalır; o da kendine zor bakıyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c12_varn_kural",
+          "text": "Varn'a bu kuralı kimin koyduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s13_ilk_bedel",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Hükümdarın mührü. Kâğıtta 'kapıyı kapat' yazıyor; 'kimi' yazmıyor. O kısmı ben dolduruyorum."
+            },
+            {
+              "speaker": null,
+              "text": "Varn bunu bir itiraf gibi değil, bir hesap gibi söylüyor; ama kürkün altında omzu bir an çöküyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c12_zari_at",
+          "text": "Kader Zarı'nı Garrik'in kaderi için at.",
+          "requires_dice": true,
+          "dice_tag": "lore",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Zar avucundan kayıp taş zemine çarpıyor; ölüm yüzü. Kaptan elini kaldırıyor ve Garrik köprüden aşağı itiliyor. Taş bedelini senden alıyor.",
+              "stat_changes": {
+                "health": -15,
+                "fate_tokens": -1
+              },
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "ilk_kader_degisimi",
+                "garrik_oldu",
+                "kader_zari_bedeli_odendi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Zar tutuyor ama yarım: Kaptan Garrik'i indirmiyor, onu öldürmüyor da. İki nöbetçi sopa sallıyor, Garrik yarı baygın, bir bacağı sakat halde yere seriliyor.",
+              "stat_changes": {
+                "health": -5
+              },
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "ilk_kader_degisimi",
+                "garrik_sakat"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Zar, düşmeden önce bir an havada duruyor. Kaptan Garrik'i kovuyor: 'Köye geri dön, bir daha buraya yaklaşma.'",
+              "stat_changes": {},
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "ilk_kader_degisimi",
+                "garrik_surgun"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Zarın yüzü Garrik'in alnındaki ateşe değer gibi: kaptan bir adım geriliyor. 'Ateş değil, sıcak,' diyor ve bağları kesiyor. Garrik, minnetle cebinden küçük bir kese çıkarıp sana uzatıyor.",
+              "stat_changes": {
+                "gold": 10
+              },
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "ilk_kader_degisimi",
+                "garrik_kurtuldu"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Zar, dokuz yüzlü bir sessizlik yaratıyor. Kaptan Varn'ın gözleri bir an boşalıyor; sonra bağları kendisi kesiyor. Garrik'in kızı nehrin öbür yanından el sallarken, zar elinde yeni bir kor gibi parlıyor.",
+              "stat_changes": {
+                "fate_tokens": 1,
+                "gold": 10
+              },
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "ilk_kader_degisimi",
+                "garrik_kurtuldu",
+                "kaptan_varn_sarsildi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [
+            "kader_zari_alindi"
+          ],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c12_kaptana_altin",
+          "text": "Kaptan Varn'a 10 altın uzat ve adamı serbest bırakmasını iste.",
+          "requires_dice": true,
+          "dice_tag": "social",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Kaptan altını sinirle yere atıyor: 'Bana rüşvet mi?' Garrik'i itiyor; gardiyanlar seni de tehdit ediyor.",
+              "stat_changes": {
+                "health": -10,
+                "gold": -10
+              },
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "garrik_oldu",
+                "karakol_dikkat_cekti"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Kaptan altını alıp cebine atıyor ama Garrik'i bırakmıyor.",
+              "stat_changes": {
+                "gold": -10
+              },
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "garrik_oldu"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Kaptan duraksıyor; Garrik'i köprüden atmıyor, ama çıkış kapısına da sokmuyor.",
+              "stat_changes": {
+                "gold": -10
+              },
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "garrik_surgun"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Kaptan altını sayıp başını sallıyor. Garrik serbest kalıyor, kaptan sana uzun bir bakış fırlatıyor.",
+              "stat_changes": {
+                "gold": -10
+              },
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "garrik_kurtuldu",
+                "karakol_dikkat_cekti"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Kaptan altını geri uzatıyor: 'Bu vebalı değil, sen hesabını kapat.' Garrik serbest; yanına bir ekmek ve küçük bir kese bırakıyor.",
+              "stat_changes": {
+                "hunger": 10,
+                "gold": 8
+              },
+              "next_scene_id": "d1_s13_ilk_bedel",
+              "set_flags": [
+                "garrik_kurtuldu"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 10,
+          "set_flags": []
+        },
+        {
+          "id": "c12_arada_kalma",
+          "text": "Araya girme; başını çevirip sıraya geri dön.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s13_ilk_bedel",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "garrik_oldu",
+            "garrik_kaderine_terk_edildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Başını çeviriyorsun. Arkanda Garrik'in yalvarışı bir an yükseliyor, sonra bir çığlığa dönüşüyor; nehir her şeyi yutuyor."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Akıllıca. Kuralın yanında durmak kolay olandır, yolcu. Çoğu zaman da en pişman edeni."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s13_ilk_bedel",
+      "day": 1,
+      "title": "İlk Bedel",
+      "background_id": "eski_tas_kopru",
+      "character_id": "muhafiz_kaptan_varn",
+      "audio_id": "amb_kopru_nehir",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Garrik'in kaderi artık yazıldı; nehirden yükselen sis, her ne olduysa onu da yutmuş gibi. Karakolun kapısındaki nöbetçiler yeniden yerlerini alıyor, sanki hiçbir şey olmamış."
+        },
+        {
+          "speaker": null,
+          "text": "Zar avucunda yeni ısınmış bir kor gibi. Hald haklıydı: bir şey eksildi, bir şey kayda geçti. Kulağında, rüyadaki o fısıltının uzak bir yankısı var: 'Bir kefe doldu... bir kefe boş kaldı.'"
+        },
+        {
+          "speaker": "Kaptan Varn",
+          "text": "Sen sıradan bir yolcu değilsin. Ama kapı yalnızca doğru ellere açılır. Bekle, çağrılırsın."
+        },
+        {
+          "speaker": null,
+          "text": "Kapının önündeki taş sütunlara dayanıp bir an nefes alıyorsun. Susuzluk ve açlık yeniden kemirmeye başlıyor; nöbetçilerden biri, sütunun gölgesinden sana bakıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c13_varn_cagri",
+          "text": "Varn'a 'çağrılırsın' derken neyi kastettiğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s14_sinir_karakolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Karantina damgasını yalnızca iki kişi basar: ben ve Orwen. Orwen bataklığın ötesinde, Karantina Kapısı'nda oturur."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Seni oraya ben gönderirsem geçersin. Göndermezsem Orwen yüzünü bile görmez."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c13_nobetci_sor",
+          "text": "Gölgeden bakan nöbetçiye ne gördüğünü fısıltıyla sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s14_sinir_karakolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Nöbetçi",
+              "text": "Sizden önce de zar taşıyan biri geçti. Aynı yürüyüş, aynı bakış. Ama o 'Ben dönmeyeceğim' demişti."
+            },
+            {
+              "speaker": null,
+              "text": "Kaptan döndüğünde nöbetçi tek kelime daha etmiyor; bakışı yeniden sise yapışıyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c13_nobetciden_su",
+          "text": "Nöbetçiden bir tulum su dile.",
+          "requires_dice": true,
+          "dice_tag": "social",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Nöbetçi mızrağıyla seni ittiriyor: 'Geri çekil, işaretli!' Dizin taşa çarpıyor.",
+              "stat_changes": {
+                "health": -8
+              },
+              "next_scene_id": "d1_s14_sinir_karakolu",
+              "set_flags": []
+            },
+            "7-15": {
+              "outcome_text": "Nöbetçi omuz silkip yüzünü çeviriyor.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s14_sinir_karakolu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Nöbetçi bir yudum su verip kuyruğa dönmeni söylüyor.",
+              "stat_changes": {
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s14_sinir_karakolu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Nöbetçi, Kaptan'ın gözü üstündeyken bile sana bir tulum su uzatıyor.",
+              "stat_changes": {
+                "thirst": 25
+              },
+              "next_scene_id": "d1_s14_sinir_karakolu",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Nöbetçi gizlice sana bir tulum su ve bir parça kuru et uzatıyor: 'Sen Garrik'i hatırlıyorsun. Biz de.'",
+              "stat_changes": {
+                "thirst": 10,
+                "hunger": 10
+              },
+              "next_scene_id": "d1_s14_sinir_karakolu",
+              "set_flags": [
+                "nobetci_minneti"
+              ],
+              "grant_items": [
+                "su_matarasi",
+                "kurutulmus_et"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c13_karakola_yuru",
+          "text": "Karakolun kapısına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s14_sinir_karakolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c13_zari_kilifla",
+          "text": "Zarı kılıfına koy ve bir süre dokunma.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s14_sinir_karakolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "zar_dinlendirildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Zarı deri kılıfın içine bırakıyorsun. Avucundaki sıcaklık yavaş yavaş çekiliyor; kemik, sanki soğuyarak sana bir şey öğretiyor."
+            },
+            {
+              "speaker": null,
+              "text": "Kulağında rüyadaki fısıltının yankısı bir kez daha çınlayıp susuyor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s14_sinir_karakolu",
+      "day": 1,
+      "title": "Sınır Karakolu",
+      "background_id": "eski_tas_kopru",
+      "character_id": "muhafiz_kaptan_varn",
+      "audio_id": "amb_kopru_nehir",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Karakolun taş avlusu, sabahın değil, bitmeyen bir akşamın ışığıyla yıkanıyor. Meşaleler sis yüzünden kızıl birer leke. Nöbetçiler sana bakmıyor ama kulakları sende."
+        },
+        {
+          "speaker": null,
+          "text": "Kaptan Varn, kürkünün yakasını kaldırmış, köprünün ucundaki ağır demir kapıyı elinin tersiyle gösteriyor. Gözleri ise bir an için kemer kuşağının üzerinde, zarın durduğu yerde asılı kalıyor."
+        },
+        {
+          "speaker": "Kaptan Varn",
+          "text": "Karantina damgası olmadan kimse geçmez. Ama bugün gördüklerimden sonra... Kapıdaki o işin hesabı bende."
+        },
+        {
+          "speaker": "Kaptan Varn",
+          "text": "Söyle bakalım yolcu, Garrik'e ne yaptığını sen nasıl hatırlıyorsun?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c14_varn_damga",
+          "text": "Varn'a damganın nasıl basıldığını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s15_varn_minnet",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Demiri ocakta kızartırım; avuç içine bir kez, kısa. Yanık izi kalır ama yara değil: kapı sana 'karantinadan geçti' der."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Acısı bedelsiz. Asıl bedel, izin seni her yerde tanıtması."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c14_varn_ruya",
+          "text": "Varn'a o rüyayı kendisinin de görüp görmediğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s15_varn_minnet",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Varn uzun süre konuşmuyor; demirin kızıllığı gözlerinde kıpırdıyor."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Görüyorum. Kimseye söylemem; rüyası olan adamı kapı tutamaz. Soru sormayı bırak, yolcu."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c14_varn_ova",
+          "text": "Varn'a köprünün ötesinde seni ne beklediğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s15_varn_minnet",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Kül Ovası. Üç gün yürüyüş: bir kervan yolu, bir de patika. Yolda sahipsiz arabalar var. Geceyi ovada geçirirsen ateşi büyük yakma."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Ateşi görenler iyi niyetli olmayabilir. Ya da fazla iyi niyetli: onlar daha tehlikelidir."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c14_garrik_kurtuldu",
+          "text": "Garrik'in kurtulduğunu ve Kaptan'ın bunu kabul ettiğini hatırlat.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s15_varn_minnet",
+          "required_flags": [
+            "garrik_kurtuldu"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "varn_hesabi_gordu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Kurtuldu. Evet. Bir adamın kaderi bir zarın sesiyle değişti ve ben kenarda durup izledim."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Bunu bir kez söyleyeceğim: hiç hoşuma gitmedi. Ama itiraz da etmedim; bu, beni senden daha iyi yapmıyor."
+            }
+          ]
+        },
+        {
+          "id": "c14_garrik_oldu",
+          "text": "Garrik'in köprüden gidişini sessizce kabullen.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s15_varn_soguk",
+          "required_flags": [
+            "garrik_oldu"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "varn_hesabi_gordu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Sessizlik de bir cevap, yolcu. Bazen en ağırı."
+            },
+            {
+              "speaker": null,
+              "text": "Varn damga demirini ocağın içine daha derin sokuyor; kıvılcımlar bir an için yüzünde kırmızı çizgiler bırakıyor."
+            }
+          ]
+        },
+        {
+          "id": "c14_garrik_surgun",
+          "text": "Garrik'in köye sürüldüğünü ve sağ kaldığını söyle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s15_varn_yarim",
+          "required_flags": [
+            "garrik_surgun"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "varn_hesabi_gordu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Köye geri dönmesi... Yarım bir merhamet. Ama yarım merhamet bile bu bölgede nadir."
+            },
+            {
+              "speaker": null,
+              "text": "Varn omzundaki kürkü düzeltip bakışını sana değil, nehre çeviriyor."
+            }
+          ]
+        },
+        {
+          "id": "c14_garrik_sakat",
+          "text": "Garrik'in sakat ama hayatta olduğunu söyle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s15_varn_yarim",
+          "required_flags": [
+            "garrik_sakat"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "varn_hesabi_gordu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Sakat ama nefes alıyor. Ben bu işte hayatta kalanları sayarım; sayı arttıkça uyku kaçar."
+            },
+            {
+              "speaker": null,
+              "text": "Nöbetçilerden biri istemsizce sakat bir adımın taklidini yapıp sonra utanarak duruyor."
+            }
+          ]
+        },
+        {
+          "id": "c14_sessiz_kal",
+          "text": "Hiçbir şey söyleme; yalnızca damgayı bekle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s15_varn_soguk",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Susuyorsun. Varn bir süre bekliyor, sonra damga demirini ocağa daha da yaklaştırıyor: sessizlik de bir tür ifade."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Konuşmayanlar çoğu zaman en çok şeyi söyleyenlerdir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s15_varn_minnet",
+      "day": 1,
+      "title": "Varn'ın Minneti",
+      "background_id": "eski_tas_kopru",
+      "character_id": "ciftci_garrik",
+      "audio_id": "amb_kopru_nehir",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Varn omuz silkip bir adım geri çekiliyor. Nöbetçilerden biri, yırtık bir bezle sarılı bir bohça getiriyor; arkasında, ellerindeki bağların izini ovuşturan Garrik yürüyor. Yüzündeki kızarıklık çekilmiş; geriye yalnızca yorgunluk ve minnet kalmış."
+        },
+        {
+          "speaker": "Garrik",
+          "text": "Kızıma yetişmeden önce sana bir şey bırakmadan gidemem. Ekmek de var, su da. Yarım ekmek, ama yürekten."
+        },
+        {
+          "speaker": "Kaptan Varn",
+          "text": "Damgayı alın, ve beni görmediğinizi unutun."
+        },
+        {
+          "speaker": null,
+          "text": "Gür sesi, bir an için, korkaktan çok insana benziyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c15a_garrik_kizi",
+          "text": "Garrik'e kızına ne söyleyeceğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Garrik",
+              "text": "Babanın bir yabancıya borcu var, diyeceğim. Ödeyemezsem sen öde."
+            },
+            {
+              "speaker": "Garrik",
+              "text": "Güler mi bilmem. Küçük ama ciddi bir kız; hesap tutar."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c15a_varn_son",
+          "text": "Varn'a bu kez neden fikrini değiştirdiğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Değiştirmedim. Zarın sesini duydum; kural bile bazen susuyor."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Ama bu cümleyi bir daha kurmam."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c15a_ekmegi_al",
+          "text": "Garrik'in bohçasını kabul et.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": 25,
+            "thirst": 25
+          },
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "garrik_minneti",
+            "karantina_damgasi_alindi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Garrik",
+              "text": "Ye, yolcu. Zor günlerin ekmeği iki kat tatlı gelir."
+            },
+            {
+              "speaker": null,
+              "text": "Garrik'in elleri hâlâ bağların izini taşıyor; ama bohçayı uzatırken titremiyor."
+            }
+          ]
+        },
+        {
+          "id": "c15a_reddet",
+          "text": "Ekmeği reddet: 'Kızına götür, onun ihtiyacı var.'",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "fate_tokens": 1
+          },
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "garrik_minneti",
+            "karantina_damgasi_alindi",
+            "garrik_ekmegini_reddetti"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Garrik",
+              "text": "Hayır... al, ben—"
+            },
+            {
+              "speaker": "Garrik",
+              "text": "(sesi kırılıp) Kızıma götüreceğim. Söz. Senin için bir şey bıraktığını söylerim."
+            },
+            {
+              "speaker": null,
+              "text": "Garrik bohçayı göğsüne bastırıyor; Varn bu sahnede bakışını başka yöne çevirmeyi seçiyor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s15_varn_soguk",
+      "day": 1,
+      "title": "Varn'ın Soğukluğu",
+      "background_id": "eski_tas_kopru",
+      "character_id": "muhafiz_kaptan_varn",
+      "audio_id": "amb_kopru_nehir",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Varn, damga demirini ocakta döndürürken tek kelime etmiyor. Kapıda asılı kalan sessizlik, köprüden aşağı düşmüş bir çığlığın hâlâ nehirde süzülmesi gibi. Meşalelerin alevi, demirin kızıllığında bir an titriyor."
+        },
+        {
+          "speaker": "Kaptan Varn",
+          "text": "Hiçbirimiz bir şey yapmadık. Kural yaptı. Bu cümleye alışın, yolcu. Yolda sıkça duyacaksın."
+        },
+        {
+          "speaker": null,
+          "text": "Nöbetçilerden biri bakışını kaçırıyor. Elinde sert bir ekmek parçası ve sızdıran bir tulum var; Kaptan fark etmeden ona doğru uzatıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c15b_nobetci_fisilti",
+          "text": "Nöbetçiye Garrik'ten geriye bir şey kalıp kalmadığını fısıltıyla sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Nöbetçi",
+              "text": "Şapkası. Nehrin kıyısında buldum. Kızına götüreceğim; kaptana söyleme."
+            },
+            {
+              "speaker": null,
+              "text": "Nöbetçi şapkayı kaftanının altına sokuyor; elleri, bir hırsız gibi, ama aslında bir suçlu gibi titriyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c15b_varn_kural",
+          "text": "Varn'a 'kural yaptı' cümlesi üzerine ne düşündüğünü sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Düşünmüyorum. Düşünürsem kapıyı açarım; kapıyı açarsam köy bir gecede boşalır."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Boşalan köy, daha çok tabut demek."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c15b_harc_ode",
+          "text": "Geçiş harcı olarak 5 altın öde; nöbetçiden su ve ekmek al.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "gold": -5,
+            "hunger": 20,
+            "thirst": 25
+          },
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 5,
+          "set_flags": [
+            "karantina_damgasi_alindi",
+            "varn_harci_odendi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Nöbetçi",
+              "text": "(fısıltıyla) Bu bir harç değil; bir vicdan parası. Kaptan fark etmedi."
+            },
+            {
+              "speaker": null,
+              "text": "Nöbetçi, tulumu uzatırken parmaklarını senin avucuna bir an fazla bırakıyor: teşekkür gibi, özür gibi."
+            }
+          ]
+        },
+        {
+          "id": "c15b_sessiz_gec",
+          "text": "Harç ödemeden damgayı al ve nöbetçinin bıraktığı tuluma uzan.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": 18,
+            "thirst": 18,
+            "health": -5
+          },
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "karantina_damgasi_alindi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Tuluma uzanırken nöbetçi başını çeviriyor; Varn'ın bakışı tam o an başka yöne dönüyor."
+            },
+            {
+              "speaker": null,
+              "text": "Bir kuralın yarığından geçmiş gibisin; ama yarık, birinin yüzü yüzünden yırtılmış."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s15_varn_yarim",
+      "day": 1,
+      "title": "Varn'ın Yarım Merhameti",
+      "background_id": "eski_tas_kopru",
+      "character_id": "muhafiz_kaptan_varn",
+      "audio_id": "amb_kopru_nehir",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Varn bir süre sana, sonra zarın bulunduğu kuşağa bakıyor. Nehirden gelen soğuk bir rüzgâr meşalelerin dilini yatırıyor. Alevlerin gölgesi, kaptanın yüzünde bir maske gibi duruyor."
+        },
+        {
+          "speaker": "Kaptan Varn",
+          "text": "Ölmedi, ama köprüden geçemeyecek. Yarım bir karar bu. Yarım kararlarla yaşamayı öğrenin. Hepimiz öğreniyoruz."
+        },
+        {
+          "speaker": null,
+          "text": "Kaptan nöbetçi aşçıya işaret ediyor; kısa süre sonra önüne sıcak bir kâse çorba ve bir tas su konuyor. Hiçbir şey sorulmuyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c15c_varn_yarim",
+          "text": "Varn'a 'yarım karar' derken neyi kastettiğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Ne ölen, ne yaşayan. Sakat kalan, geri dönemeyen ama kapıdan da geçemeyen. Köy bunlara ad koymadı."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Ben koydum: yarım."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c15c_asci",
+          "text": "Aşçıya çorbanın içinde ne olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Aşçı",
+              "text": "Arpa, kuru et, bir tutam kekik. Kekik hasta içindir; sen sağlamsın ama yine de iç."
+            },
+            {
+              "speaker": null,
+              "text": "Aşçı tası uzatırken parmakları titriyor; başka bir hastanın çorbasından ayırdığı belli."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c15c_corba_ic",
+          "text": "Çorbayı ve suyu kabul et.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": 25,
+            "thirst": 25
+          },
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "karantina_damgasi_alindi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Çorba kemiklerine kadar iniyor; karakolun ocağındaki kızıl ışık bir an avucunda parlıyor."
+            },
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Yarım adam, yarım çorba. Bu bölge yarım şeylerle yaşıyor."
+            }
+          ]
+        },
+        {
+          "id": "c15c_tesekkur",
+          "text": "Kaptan'a teşekkür edip aceleyle damgayı al; çorbayı sonra düşünürsün.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": 8,
+            "thirst": 8
+          },
+          "next_scene_id": "d1_s16_kopru_gecisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "karantina_damgasi_alindi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Kaptan Varn",
+              "text": "Teşekkür etme. Bu bölgede kimse bir şeyi hak ederek almaz."
+            },
+            {
+              "speaker": null,
+              "text": "Damga demiri avucuna değdiğinde bir an için sıcak bir mühür gibi yanıyor; sonra yalnızca bir iz kalıyor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s16_kopru_gecisi",
+      "day": 1,
+      "title": "Köprü Geçişi",
+      "background_id": "eski_tas_kopru",
+      "character_id": null,
+      "audio_id": "amb_nehir_sis",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Demir kapı, bir hayvan ağzı gibi gıcırdayarak açılıyor. Köprünün taşları çatlak, kenarları kaygan; aşağıda nehir sessizce akıyor, rengi gri, kıyıları yosunlu. Yürüdükçe her adımın altında bir şeyin, çok derinlerde, uyanıyormuş gibi kıpırdadığını hissediyorsun."
+        },
+        {
+          "speaker": null,
+          "text": "Köprünün ortasında, kemerin altındaki kovuğa yağmurlukla kapatılmış küçük bir sarnıç var. Birileri buraya yolcular için bir tas bırakmış. Nehrin sisinden daha temiz görünüyor."
+        },
+        {
+          "speaker": null,
+          "text": "Karşı kıyıda Kül Ovası uzanıyor. Ufuk yok; gökle toprak aynı külden yapılmış gibi. Zar kuşağında ısınıyor: nehrin yüzünde, sana ait olmayan bir şey seni bekliyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c16_sarnic_suyu",
+          "text": "Sarnıçtan su iç; kovuğa eğilirken dikkatli ol.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": -3,
+            "thirst": 20
+          },
+          "next_scene_id": "d1_s17_kul_ovasi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "sarnic_suyu_icildi"
+          ]
+        },
+        {
+          "id": "c16_alti_incele",
+          "text": "Köprünün kemerlerinin altına inip sütun diplerini yokla.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Taş kaygan; ayağın kayıp buz gibi nehre düşüyorsun. Ciğerlerin sıkışıyor, kıyıya zor tırmanıyorsun.",
+              "stat_changes": {
+                "health": -14
+              },
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": []
+            },
+            "7-15": {
+              "outcome_text": "Sütun diplerinde yosundan başka bir şey yok; eli boş yukarı çıkıyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Kemerin altındaki kovukta paslı bir anahtar halkası ve birkaç sikke buluyorsun.",
+              "stat_changes": {
+                "gold": 8
+              },
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": [
+                "kopru_alti_incelendi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Nehrin sakladığı bir çıkın: on beş altın ve kuru et.",
+              "stat_changes": {
+                "gold": 15
+              },
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": [
+                "kopru_alti_incelendi"
+              ],
+              "grant_items": [
+                "kurutulmus_et"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Köprü yapıcılarının sakladığı bir sandık: yirmi beş altın ve gümüş bir tılsım.",
+              "stat_changes": {
+                "gold": 25
+              },
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": [
+                "kopru_alti_incelendi"
+              ],
+              "grant_items": [
+                "gumus_tilsim"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c16_nehre_bak",
+          "text": "Nehrin yüzündeki yansımaya bak.",
+          "requires_dice": true,
+          "dice_tag": "lore",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Yansımanda otuz altı yüzlü bir taş küre var ve kırık yüzün yerinde kendi yüzün. Ayağın kayıyor; bir an için nehirde kendini boğuluyormuş gibi görüyorsun.",
+              "stat_changes": {
+                "health": -10,
+                "thirst": -5
+              },
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": [
+                "nehirde_kendi_yuzu"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Sudaki yansıma bulanıyor; baktığında yalnızca gri bir ışık görüyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Suyun yüzünde soluk bir halka dolaşıyor; bir fısıltı hatırlıyorsun: 'Sıra sende.'",
+              "stat_changes": {
+                "thirst": 10
+              },
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": [
+                "sis_fisiltisini_dinledi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Nehrin aynasında Hald'ın cüppesinin bir ucu görünüyor; elindeki kemik düğme sana el sallıyor gibi.",
+              "stat_changes": {
+                "thirst": 15
+              },
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": [
+                "hald_gorunumu"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Zar ısınıyor; suyun ortasında küçük bir ışık çemberi doğuyor. Çember dağıldığında elinde sıcak bir his ve kaderine eklenmiş bir yüz kalıyor.",
+              "stat_changes": {
+                "fate_tokens": 1,
+                "thirst": 20
+              },
+              "next_scene_id": "d1_s17_kul_ovasi",
+              "set_flags": [
+                "nehir_lutfu"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c16_hemen_gec",
+          "text": "Duraksamadan köprüyü hızla geç; kemerlerin altına, nehre ve ovanın girişine bakma.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s18_kervan_enkazi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "kopru_hizli_gecildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Ayakların taşı saymıyor; yalnızca ileri gidiyor. Sarnıç, kemer, nehir: hepsi sağından solundan akıp geçiyor."
+            },
+            {
+              "speaker": null,
+              "text": "Karşı kıyıda Kül Ovası seni bekliyor ama sen ona uğramıyorsun; ova, yalnızca bir gri şerit olarak ayağının altından kayıp gidiyor."
+            },
+            {
+              "speaker": null,
+              "text": "Öğleye doğru yolun bir kıvrımında devrilmiş arabalar beliriyor. Hiçbir şeyi atlamadın; yalnızca bir şeyi görmedin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s17_kul_ovasi",
+      "day": 1,
+      "title": "Kül Ovası",
+      "background_id": "kul_ovasi",
+      "character_id": null,
+      "audio_id": "amb_kul_ruzgari",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kül Ovası adı gibi: kimin hangi yangında küle döndüğünü kimse bilmiyor ama toprak, ayak bastıkça gri bir buhar gibi yükseliyor. Ufukta kuru ağaç gövdelerinin siyah iskeletleri, gökyüzünde alacalı, hasta bir ışık."
+        },
+        {
+          "speaker": null,
+          "text": "Eski Kervan Yolu, ovayı bir yara izi gibi ortadan kesiyor. Tekerlek izleri taş gibi sertleşmiş; üzerlerinde geçmiş yılların kervanlarının yankısı var, sanki yürüyenlerin sesi toprağa sinmiş."
+        },
+        {
+          "speaker": null,
+          "text": "Rüzgâr ensende fısıldıyor, ama sözcük yok, yalnızca soğuk. Havanın kararmak üzere olduğunu hissediyorsun; karnın ise karanlıktan daha çok seni telaşlandırıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c17_ot_ara",
+          "text": "Yolun kenarındaki kuru tarla kalıntılarında yiyecek ara.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Toprağın altında zehirli bir kök var. Çiğnediğin anda dilin uyuşuyor; midene ağrı saplanıyor.",
+              "stat_changes": {
+                "health": -10,
+                "hunger": 3
+              },
+              "next_scene_id": "d1_s18_kervan_enkazi",
+              "set_flags": [
+                "zehirli_kok_yendi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Kuru saplardan başka bir şey yok; sonuçta ellerin kül oluyor.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s18_kervan_enkazi",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Birkaç yabani soğan ve kuru ot kökü buluyorsun. Tatsız ama sıcak.",
+              "stat_changes": {
+                "hunger": 12
+              },
+              "next_scene_id": "d1_s18_kervan_enkazi",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Yerde unutulmuş bir çuvalın içinde sert buğday taneleri var. Çiğneyip yutuyorsun, bir avucu da çantana atıyorsun.",
+              "stat_changes": {
+                "hunger": 20,
+                "thirst": -3
+              },
+              "next_scene_id": "d1_s18_kervan_enkazi",
+              "set_flags": [],
+              "grant_items": [
+                "kurutulmus_et"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Kuru bir hendeğin dibinde yabani bir kuş yuvası: içinde taze yumurta. Çiğ olsa da değerli; yuvanın altında da eski bir kese gömülü.",
+              "stat_changes": {
+                "hunger": 30,
+                "thirst": 5,
+                "gold": 10
+              },
+              "next_scene_id": "d1_s18_kervan_enkazi",
+              "set_flags": [
+                "yumurta_bulundu"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c17_yola_devam",
+          "text": "Yiyecek aramadan yürüyüşe devam et.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s18_kervan_enkazi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d1_s18_kervan_enkazi",
+      "day": 1,
+      "title": "Kervan Enkazı",
+      "background_id": "kervan_enkazi",
+      "character_id": null,
+      "audio_id": "amb_kul_ruzgari",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Yolun bir kıvrımında devrilmiş üç araba, yarısı kömürleşmiş. Tekerlekler gökyüzüne bakıyor. Etrafa dağılmış çuvallar, kırık testiler, bir de kuruyup taşlaşmış bir ekmek parçası."
+        },
+        {
+          "speaker": null,
+          "text": "Cesetler yok; yalnızca iz var: yerde sürüklenme çizgileri, kırık tırnak izleri. Ve duvarın yerine kullanılan bir arabanın kenarında, taze kazınmış bir yazı: 'Sisten çıkanları bekleyin.'"
+        },
+        {
+          "speaker": null,
+          "text": "Cebindeki zar ağırlaşıyor. Enkazın içinde bir şey var; belki yiyecek, belki bir tuzak. Kervancı kaçmış olabilir, ama hazinesini yanına almış mıydı?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c18_enkazi_ara",
+          "text": "Enkazı karıştırarak erzak ve eşya ara.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Devrik bir arabanın tahtası altında kalıyor; sol omzun çok acıyor. Bir şey bulamadan çıkabiliyorsun.",
+              "stat_changes": {
+                "health": -12
+              },
+              "next_scene_id": "d1_s19_gece_basiyor",
+              "set_flags": [
+                "enkazda_yaralandi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Çuvallar boş; testilerin hepsi çatlak. Zaman kaybı.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s19_gece_basiyor",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Çatlak bir testide hâlâ biraz su ve kurutulmuş meyve var.",
+              "stat_changes": {
+                "hunger": 10,
+                "thirst": 15
+              },
+              "next_scene_id": "d1_s19_gece_basiyor",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Kervanın erzak sandığı yarı yanık ama içindeki kuru et ve peksimet sağlam; bir de bir kese sikke.",
+              "stat_changes": {
+                "hunger": 20,
+                "thirst": 5,
+                "gold": 10
+              },
+              "next_scene_id": "d1_s19_gece_basiyor",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Yanmamış bir sandığın içinde bir kese altın, bir tulum tatlı su ve kuru incir. Kervancı kaçmış, ama hazinesi kalmış.",
+              "stat_changes": {
+                "gold": 25,
+                "hunger": 15
+              },
+              "next_scene_id": "d1_s19_gece_basiyor",
+              "set_flags": [
+                "kervan_hazinesi_bulundu"
+              ],
+              "grant_items": [
+                "su_matarasi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c18_yazi_incele",
+          "text": "Yazıyı incele ve enkazı olduğu gibi bırak.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s19_gece_basiyor",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "sisten_cikanlar_yazisi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Yazı kemikle kazınmış: 'Sisten çıkanları bekleyin.' Altında, daha küçük, daha taze bir satır: 'Beklemeyin.'"
+            },
+            {
+              "speaker": null,
+              "text": "Kimin elinden çıktığını bilmiyorsun; ama iki yazının aynı kemik parçasıyla kazındığını fark ediyorsun."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s19_gece_basiyor",
+      "day": 1,
+      "title": "Gece Basıyor",
+      "background_id": "kul_ovasi_gece",
+      "character_id": null,
+      "audio_id": "amb_gece_kul",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Gün bir anda sönüyor, sanki biri ışığı avucunun içine almış gibi. Gökyüzü kurşuna dönüyor; ova siyahın her tonunda. Ayaz kemiklerine iniyor."
+        },
+        {
+          "speaker": null,
+          "text": "Uzakta bir yerde, çok uzakta, bir kurt uluması duyuluyor; sonra susuyor. Sis Sınırı henüz görünmüyor, ama havada bataklık nemi kokusu var."
+        },
+        {
+          "speaker": null,
+          "text": "Karanlıkta yürümek ya da ateş yakıp beklemek. İkisi de bedel isteyecek: ateş seni ısıtır ama uzaktan görünür kılar; karanlıkta yürümek ise ayağını ve cesaretini sınar."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c19_ates_yak",
+          "text": "Yol kenarındaki çalılarla ateş yakmayı dene.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Ateş yanmıyor; kıvılcım ellerini yakıyor, soğuk daha da derinine işliyor.",
+              "stat_changes": {
+                "health": -8
+              },
+              "next_scene_id": "d1_s20_uzaktaki_ates",
+              "set_flags": []
+            },
+            "7-15": {
+              "outcome_text": "Çalılar nemli. Ateş cılız; yine de biraz ısınıyorsun.",
+              "stat_changes": {
+                "health": 2
+              },
+              "next_scene_id": "d1_s20_uzaktaki_ates",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Ateş çıkıyor; üstüne ısıttığın birkaç kuru ot kökü kısmen karnını doyuruyor.",
+              "stat_changes": {
+                "health": 5,
+                "hunger": 5
+              },
+              "next_scene_id": "d1_s20_uzaktaki_ates",
+              "set_flags": [
+                "ates_yakildi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Ateş gürüldüyor; uzaktan görülen bir ışık, belki de seni bekleyen birine işaret ediyor.",
+              "stat_changes": {
+                "health": 8,
+                "thirst": 5
+              },
+              "next_scene_id": "d1_s20_uzaktaki_ates",
+              "set_flags": [
+                "ates_yakildi",
+                "uzaktan_isik_goruldu"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Ateş mavi bir ışıkla parlıyor ve ovanın öte yanında başka bir ışık, cevap verir gibi yanıp sönüyor.",
+              "stat_changes": {
+                "health": 10
+              },
+              "next_scene_id": "d1_s20_uzaktaki_ates",
+              "set_flags": [
+                "ates_yakildi",
+                "uzaktan_isik_goruldu",
+                "mavi_ates_isareti"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c19_karanlikta_yuru",
+          "text": "Ateş yakmadan, karanlıkta ışığa doğru yürümeye devam et.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": -6
+          },
+          "next_scene_id": "d1_s20_uzaktaki_ates",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "karanlikta_yurundu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s20_uzaktaki_ates",
+      "day": 1,
+      "title": "Uzaktaki Ateş",
+      "background_id": "kamp_atesi",
+      "character_id": "rahibe_sevra",
+      "audio_id": "amb_ates_citirtisi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Ovanın karanlığında, kemerin üzerinde sönük bir ateş. Yaklaştıkça iki yüz adım ötede siyah bir tekerlek izi çizgisi, içinde bir arabanın gölgesi ve yanında kapüşonlu bir figür beliriyor."
+        },
+        {
+          "speaker": null,
+          "text": "Figür ateşe doğru eğilmiş; ellerinde kemik yongalarından yapılmış bir tespih. Dudakları sessizce oynuyor, sanki bir ayin ya da bir hesap yapıyor. Her parça bir sayıya, her sayı bir isme karşılık geliyor gibi."
+        },
+        {
+          "speaker": "Rahibe Sevra",
+          "text": "Ateşe gel, yolcu. Ayakların üşümüş, karnın boş. Gözlerinde de o rüyadan gelen bir gölge var."
+        },
+        {
+          "speaker": null,
+          "text": "Sesi alçak, kuru ve yorgun; ama hançerin kınından bir parmak çıkmış olduğunu, ateşin ışığında bakır gibi parladığını görüyorsun."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c20_sevra_ates",
+          "text": "Sevra'ya bu ıssız ovada tek başına ne yaptığını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s21_rahibe_sevra",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Sayıyorum. Bu hafta ovadan dört kişi geçti; yalnızca sen ateşe geldin. Gerisi beni görünce yolunu değiştirdi."
+            },
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Korkmak akıllıca. Ama korkaklar da ateş ister."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c20_sevra_tespih",
+          "text": "Elindeki kemik tespihin ne olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s21_rahibe_sevra",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Her parça bir yolcu. Hepsi geçti, kimi dönmedi. Ben onları ezbere bilirim; sayılmak, unutulmaktan iyidir."
+            },
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Sen de bir gün bu tespihe girersin. Henüz değil."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c20_acikca_yaklas",
+          "text": "Ellerini göstererek ateşe yaklaş.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s21_rahibe_sevra",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "sevra_ile_tanisildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Cesaretin bana yetmez; sabrın yeter. Otur, ellerini ısıt. Zarın sesi yorgunluğundan yüksek."
+            },
+            {
+              "speaker": null,
+              "text": "Sevra hançerini yavaşça kınına itiyor; ateşin ışığı bir an gözlerinde yarım bir hüzün olarak kalıyor."
+            }
+          ]
+        },
+        {
+          "id": "c20_gizlice_yaklas",
+          "text": "Karanlıkta sessizce yaklaşıp önce onu gözlemle.",
+          "requires_dice": true,
+          "dice_tag": "stealth",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Kuru bir dalı çiğnemişsin; Sevra'nın elindeki hançer parlıyor ve yan omzundan hafifçe sıyrılıyor. 'Bir daha gizlenme,' diyor.",
+              "stat_changes": {
+                "health": -8
+              },
+              "next_scene_id": "d1_s21_rahibe_sevra",
+              "set_flags": [
+                "sevra_ile_tanisildi",
+                "sevra_hancer_yarasi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Sevra seni görmemiş gibi yapıyor ama alçak bir gülümseme belli ediyor.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s21_rahibe_sevra",
+              "set_flags": [
+                "sevra_ile_tanisildi"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Sevra'nın ağzından mırıldanılan sözleri duyuyorsun: otuz altı ad sayıyor, otuz beşte duruyor.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s21_rahibe_sevra",
+              "set_flags": [
+                "sevra_ile_tanisildi",
+                "sevra_otuz_bes_ad"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Sevra'nın tespihindeki kemik parçalarının zarın kemiğiyle aynı olduğunu fark ediyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s21_rahibe_sevra",
+              "set_flags": [
+                "sevra_ile_tanisildi",
+                "sevra_ayni_kemik"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Sevra gülerek başını çeviriyor: 'İyi gizlendin. Gerçi zarın seni ele veriyordu.' Elinden bir tas sıcak çay uzatıyor.",
+              "stat_changes": {
+                "thirst": 15,
+                "hunger": 5
+              },
+              "next_scene_id": "d1_s21_rahibe_sevra",
+              "set_flags": [
+                "sevra_ile_tanisildi",
+                "sevra_guveni_erken"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d1_s21_rahibe_sevra",
+      "day": 1,
+      "title": "Rahibe Sevra",
+      "background_id": "kamp_atesi",
+      "character_id": "rahibe_sevra",
+      "audio_id": "amb_ates_citirtisi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kapüşonunu geri atıyor: otuzlarında bir kadın, saçları yarı kazınmış, alnında kül ve kemik tozuyla çizilmiş bir terazi işareti. Gözlerinde bir hesap defterinin kuruluğu var; ama kuruluğun altında, çok altında, bir kederin kıvılcımı."
+        },
+        {
+          "speaker": "Rahibe Sevra",
+          "text": "Ben Sevra. Kefe Rahibeleri'nin son iki rahibesinden biri. Diğeri bu sabah öldü. Ateşe gelen herkesi doyururum; ama herkes de bana bir soru borçludur."
+        },
+        {
+          "speaker": null,
+          "text": "Ateşin üstünde sıcak bir güveç kaynıyor: arpa, kuru et ve acı otlar. Yanında dolu bir su tulumu ve bataklık yolculukları için hazırlanmış, kapağı mumla mühürlü küçük bir şişe."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c21_sevra_kefe",
+          "text": "Kefe Rahibeleri'nin kim olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s22_otuz_alti_yuz",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Dengeyi tutanlar. Kimse tutmak istemez; biz tutarız, çünkü başkası tutmuyor. Taşın kırık yüzünü sayanlar."
+            },
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Eskiden yüzdük. Şimdi iki. Biri benim."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c21_sevra_kardes",
+          "text": "Bu sabah ölen diğer rahibeyi sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s22_otuz_alti_yuz",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Yoldaşım. Yıllardır kardeşim dediğim tek kişi; kan bağımız yoktu, yemin bağımız vardı. Beni bu ateşin başında bıraktı: 'Ben otuz altıncıyı bulacağım,' dedi. Sabah haberi geldi; sis onu aldı."
+            },
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Haberi bir kuş getirmedi. Tespihimin bir parçası kendiliğinden çatladı."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c21_sevra_hancer",
+          "text": "Hançeri neden hâlâ yarı çekili tuttuğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s22_otuz_alti_yuz",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Ateşe gelenlerin hepsi dost değil. Bazısı kuşağındaki sıcaklığı ister. Kimin ne için geldiğini bilmeden kılıfı kapatmam."
+            },
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Sen beni onu kullanmak zorunda bırakmadın. Bu bir artı."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c21_guvec_ye",
+          "text": "Sevra'nın güvecini ve suyunu şükranla kabul et.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": 35,
+            "thirst": 30
+          },
+          "next_scene_id": "d1_s22_otuz_alti_yuz",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "sevra_ikrami"
+          ],
+          "grant_items": [
+            "panzehir"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Ye. Aç bir yolcu yanlış cevap verir."
+            },
+            {
+              "speaker": null,
+              "text": "Güveç acı otlar ve kuru etle yoğrulmuş; her kaşıkta boğazından bir şey eriyor. Sevra, mumla mühürlü küçük şişeyi yanına bırakıp 'Bataklık için,' diyor."
+            }
+          ]
+        },
+        {
+          "id": "c21_reddet_sor",
+          "text": "İkramı reddet; ilk önce kim olduğunu ve neden burada olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": 5,
+            "thirst": 5
+          },
+          "next_scene_id": "d1_s22_otuz_alti_yuz",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "sevra_guvensiz"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Neden burada? Çünkü öz kız kardeşim yedi yıl önce buradan geçti ve dönmedi."
+            },
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Neden burada? Çünkü kız kardeşim buradan geçti ve dönmedi."
+            },
+            {
+              "speaker": null,
+              "text": "Sevra çorbayı yine de kaseye boşaltıp sana uzatıyor; reddedişini bir hakaret olarak değil, bir bekleyiş olarak karşılıyor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s22_otuz_alti_yuz",
+      "day": 1,
+      "title": "Otuz Altı Yüz",
+      "background_id": "kamp_atesi",
+      "character_id": "rahibe_sevra",
+      "audio_id": "amb_ates_citirtisi",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Sevra tespihini ateşe tutuyor; kemik taneleri alevde kızıllaşıyor. Alevin ışığında ikinizi ağır bir sessizlik sarıyor."
+        },
+        {
+          "speaker": "Rahibe Sevra",
+          "text": "Gördüğün küre bir rüya değil, yolcu. 'Otuz Altı Yüzlü Hüküm' diyoruz ona. Her yüzü bir Yolcu. Her çağda Taş otuz altı kişi seçer: kefenin iki ucunu tutacak kişiler."
+        },
+        {
+          "speaker": "Rahibe Sevra",
+          "text": "Otuz beşi yerinde... ama otuz altıncı yüz çatladı. Çatlayan taş değil, bir insandı. Hükmü reddetti, kaçtı; şimdi Taş, boşluğu doldurmak için aynı kandan birini çağırıyor."
+        },
+        {
+          "speaker": "Rahibe Sevra",
+          "text": "Taş, onun yerini dolduracak birini çağırıyor. Fısıltı seni 'Yolcu' diye anıyorsa..."
+        },
+        {
+          "speaker": null,
+          "text": "Susuyor. Gözleri, kuşağındaki kemik zara iniyor. Zar ısınıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c22_sevra_neden",
+          "text": "Boşluğu doldurması için neden benim kanımı çağırdığını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s23_ates_basinda_ruya",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Beni çağırsa kefeyi tutabilir miydim? Hayır. Ben sayarım, tutmam. Tutmak, ağırlığı bedenle taşımaktır."
+            },
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Sen zaten taşıyorsun; farkında bile değilsin."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c22_sevra_yol",
+          "text": "Bataklığa nasıl gidileceğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s23_ates_basinda_ruya",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Şafakta, ovanın bittiği yerde iki yol göreceksin: biri patika, biri kervan yolu. Patika kısa, çamurlu, ucu tuzlu; kervan yolu uzun ama toprak."
+            },
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Hangisini seçersen seç, akşama kule seni bekler."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c22_zari_goster",
+          "text": "Kader Zarı'nı ateşin ışığına çıkar ve Sevra'nın gözlerinin içine bak.",
+          "requires_dice": true,
+          "dice_tag": "social",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Sevra zarı görünce irkiliyor, hançerine uzanıyor: 'Bunu bana gösterme!' Ateşin kıvılcımı yüzüne sıçrıyor; seni yaralayarak geri itiyor.",
+              "stat_changes": {
+                "health": -10
+              },
+              "next_scene_id": "d1_s23_ates_basinda_ruya",
+              "set_flags": [
+                "sevra_ile_gerildi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Sevra yüzünü kederle çeviriyor: 'Daha fazlasını bilmeye hazır değilsin.'",
+              "stat_changes": {},
+              "next_scene_id": "d1_s23_ates_basinda_ruya",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Sevra zarı inceliyor: 'Bu zar çatlak yüzün sahibinin. Başka bir zar olamaz.' Elini çekiyor.",
+              "stat_changes": {
+                "hunger": 3
+              },
+              "next_scene_id": "d1_s23_ates_basinda_ruya",
+              "set_flags": [
+                "zar_catlak_yuzun_sahibi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Sevra gözyaşlarını silip fısıldıyor: 'Otuz altıncı Yolcu bir kadındı; senin kanından. Benim kız kardeşim de Taş'ın kurbanlarından biriydi, yedi yıl önce. İkimizin kaybı aynı Taş'tan.' Sana kısa bir tespih parçası uzatıyor.",
+              "stat_changes": {
+                "thirst": 5
+              },
+              "next_scene_id": "d1_s23_ates_basinda_ruya",
+              "set_flags": [
+                "sevra_kiz_kardesi_otuz_altinci",
+                "tespih_parcasi_alindi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Zar parlıyor; Sevra'nın dizlerinin dibine bir halka ışık düşüyor. 'Sen... onun yerine seçilmedin. Onu geri getirmek için seçildin.' Tespih parçasını eline bırakıyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d1_s23_ates_basinda_ruya",
+              "set_flags": [
+                "sevra_kiz_kardesi_otuz_altinci",
+                "tespih_parcasi_alindi",
+                "tasin_gercek_ipucu"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c22_dinle",
+          "text": "Zarı saklı tut; söyleyeceklerini sessizce dinle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s23_ates_basinda_ruya",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "sevra_hikayesini_dinledi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Sessiz kalmayı seçtin. Bu bir tür cevap bile. Ama dinle: Taş, yolcusuna yalan söylemez; yalnızca eksik söyler."
+            },
+            {
+              "speaker": "Rahibe Sevra",
+              "text": "Kefe Rahibeleri otuz altıncıyı aramak için yüz yıldır yürüyor. Ben, son iki kişiden biriyim; diğeri bu sabah yarım kalan bir cümleyle öldü."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s23_ates_basinda_ruya",
+      "day": 1,
+      "title": "Ateş Başında Rüya",
+      "background_id": "kamp_atesi",
+      "character_id": null,
+      "audio_id": "amb_ruya_fisilti",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Ateş küllenirken, Sevra yorgun bir hayvan gibi yan yatıyor. 'Birkaç saat uyu,' diyor. 'Bataklık sınırı şafakla uyanıyor; yürümek için dinç olmalısın.' Sesi, uykuya meydan okuyan birinin sesi."
+        },
+        {
+          "speaker": null,
+          "text": "Gözlerini kapatıyorsun. Gri ova yeniden beliriyor: kürenin otuz altı yüzü bu kez birer yüz. Otuz beşi seni tanıyor; otuz altıncısı, çatlak olan, bir kadın yüzü gibi gülümsüyor ve dudağı kıpırdıyor: 'Gözcü Kulesi... kuleye gitme.'"
+        },
+        {
+          "speaker": null,
+          "text": "Sabaha karşı Sevra seni dürtüyor. Yüzü gölgelenmiş; avucunda bir parça kuru ekmek ve yarım tas su var. Ateşin son kızıl közü, gözlerinde bir an parlayıp sönüyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c23_sakin_uyu",
+          "text": "Rüyayı unutmaya çalış; dinlen ve kendine gel.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": 5
+          },
+          "next_scene_id": "d1_s24_sisli_bataklik_yolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "sakin_uyudu"
+          ]
+        },
+        {
+          "id": "c23_ruyayi_zorla",
+          "text": "Rüyaya geri dön ve çatlak yüze sormaya çalış.",
+          "requires_dice": true,
+          "dice_tag": "lore",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Rüya seni geri atıyor; uyandığında alnında soğuk ter, kollarında morluklar var.",
+              "stat_changes": {
+                "health": -10,
+                "hunger": -5,
+                "thirst": -5
+              },
+              "next_scene_id": "d1_s24_sisli_bataklik_yolu",
+              "set_flags": [
+                "ruya_kabusu"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Rüyaya girmek mümkün olmuyor; yarım uykuyla geceyi geçiriyorsun.",
+              "stat_changes": {
+                "health": 3
+              },
+              "next_scene_id": "d1_s24_sisli_bataklik_yolu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Çatlak yüz kulenin kapısını gösteriyor: yaşlı demir bir halka, üzerinde otuz altı çentik.",
+              "stat_changes": {
+                "health": 8
+              },
+              "next_scene_id": "d1_s24_sisli_bataklik_yolu",
+              "set_flags": [
+                "kule_kapisi_ruyasi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Çatlak yüz adını söylüyor ama duyulmuyor. Yalnızca bir anahtar parlıyor.",
+              "stat_changes": {
+                "health": 10
+              },
+              "next_scene_id": "d1_s24_sisli_bataklik_yolu",
+              "set_flags": [
+                "kule_anahtari_ruyasi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Çatlak yüz sana gülümsüyor: 'Zarı kulenin tepesine götürme. Orada seni bekleyenler yok, bekleyen ben varım.' Uyandığında kaderin yenilenmiş gibi.",
+              "stat_changes": {
+                "health": 15,
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d1_s24_sisli_bataklik_yolu",
+              "set_flags": [
+                "ruya_ipucu_kule"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        }
+      ]
+    },
+    {
+      "id": "d1_s24_sisli_bataklik_yolu",
+      "day": 1,
+      "title": "Sisli Bataklık Yolu",
+      "background_id": "sisli_bataklik_siniri",
+      "character_id": "rahibe_sevra",
+      "audio_id": "amb_batak_sis",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Şafak, Kül Ovası'nın sınırında yalnızca kirli bir aydınlık. Kervan yolu bataklığın sisinde yutulurcasına inceliyor; iki yanında dev, çürümüş sazlar ve siyah su birikintileri var. Havada nem, çürük ve bir de uzak bir çan sesi."
+        },
+        {
+          "speaker": null,
+          "text": "Sevra eliyle bir noktayı gösteriyor: sisin içinde zor seçilen eğri bir siluet, bir kule."
+        },
+        {
+          "speaker": "Rahibe Sevra",
+          "text": "Burası artık yolun sonu, yolcu. Ben geri dönüyorum. Kefenin öbür ucunda sana ihtiyacımız var, ama orada olmayacağım."
+        },
+        {
+          "speaker": null,
+          "text": "Sırtını dönüp gidiyor. Gidişi bir hayal gibi: sis onu yutuyor, ayak sesleri bir anda kesiliyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c24_patikayi_sec",
+          "text": "Bataklığın güvenli patikasını bul.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Ayağın çürük bir köke takılıyor; çamur dizine kadar yutuyor. Zorlukla çıkıyorsun ama suyun kokusu seni hasta ediyor.",
+              "stat_changes": {
+                "health": -12,
+                "thirst": -5
+              },
+              "next_scene_id": "d1_s24a_gizli_patika",
+              "set_flags": []
+            },
+            "7-15": {
+              "outcome_text": "Patikayı kaybediyorsun; uzun bir dolambaçtan sonra yeniden buluyorsun.",
+              "stat_changes": {
+                "hunger": -5,
+                "thirst": -5
+              },
+              "next_scene_id": "d1_s24a_gizli_patika",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Sazların arasında eski bir tahta yol buluyorsun; temkinle yürüyorsun.",
+              "stat_changes": {
+                "health": 2
+              },
+              "next_scene_id": "d1_s24a_gizli_patika",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Taş işaretlerle belirlenmiş eski kervan patikası seni sağ salim götürüyor; yol kenarında temiz bir pınar buluyorsun.",
+              "stat_changes": {
+                "thirst": 25
+              },
+              "next_scene_id": "d1_s24a_gizli_patika",
+              "set_flags": [
+                "batak_pinari_bulundu"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Sisin içinde mavi bir fener ışığı beliriyor: birisi patikayı işaretlemiş. Işığı izliyorsun; kulenin eteğinde taş bir nişte fener sahibinin bıraktığı bir kese, bir tulum su ve kuru et duruyor.",
+              "stat_changes": {
+                "hunger": 15,
+                "thirst": 20,
+                "health": 5,
+                "gold": 12
+              },
+              "next_scene_id": "d1_s24a_gizli_patika",
+              "set_flags": [
+                "mavi_fener_izlendi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c24_yoldan_gitme",
+          "text": "Kervan yolunda sabırla, yavaş ve güvenli yürü (zaman alır).",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": -3,
+            "thirst": -3
+          },
+          "next_scene_id": "d1_s24b_kervan_yolu",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "yavas_yuruyus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s24a_gizli_patika",
+      "day": 1,
+      "title": "Gizli Patika",
+      "background_id": "sisli_bataklik_siniri",
+      "character_id": null,
+      "audio_id": null,
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Patika, sazlıkların altında yalnızca ayak basanın görebildiği dar bir şerit gibi uzanıyor. Yosun tutmuş taşların arasında çürük bir sınır kazığı dikili; dibine aceleyle çizilmiş kırık bir çember seçiliyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kazığın tepesinde, yağmurdan ağırlaşmış, kayışı gergin eski bir yolcu çantası sallanıyor. Kayış çürümüş ama düğümü hâlâ taze: biri onu buraya, geri dönmek niyetiyle bağlamış."
+        },
+        {
+          "speaker": null,
+          "text": "Sis burada daha yoğun, daha sessiz. Kurbağalar susmuş. Sisin bittiği yerde, karanlık bir taş kulenin silueti yükseliyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c24a_isaret_oku",
+          "text": "Kazığın dibindeki işareti yakından incele.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kemikle çizilmiş küçük bir terazi ve altında yedi çentik: bir Kefe işareti. 'Buradan geçen dengeyi bırakmaz.'"
+            },
+            {
+              "speaker": null,
+              "text": "Çentikler, bu patikadan geçenlerin gün sayısı gibi duruyor. Yedincisi hâlâ taze."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c24a_canta_yokla",
+          "text": "Kazıktaki yolcu çantasının kayışını bıçağın ucuyla yokla.",
+          "requires_dice": true,
+          "dice_tag": "trap",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Kayış koparken tuzak bir çark gibi ateşleniyor; avucunu yaralıyorsun.",
+              "stat_changes": {
+                "health": -10
+              },
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": []
+            },
+            "7-15": {
+              "outcome_text": "Çanta çürümüş; içinde yalnızca çamur ve kemik var.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Çantanın dibinde birkaç sikke ve bir çakı: on altın.",
+              "stat_changes": {
+                "gold": 10
+              },
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Çantada kuru et ve yolcunun son harçlığı: on beş altın.",
+              "stat_changes": {
+                "gold": 15
+              },
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": [],
+              "grant_items": [
+                "kurutulmus_et"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Çantada bir kese altın (yirmi beş) ve bir şifa merhemi; yolcu ölmeden önce buraya dönmeyi çok istemiş.",
+              "stat_changes": {
+                "gold": 25
+              },
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": [],
+              "grant_items": [
+                "sifa_merhemi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c24a_devam",
+          "text": "Sisin ucundaki kuleye doğru ilerle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "gizli_patikadan_gecildi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s24b_kervan_yolu",
+      "day": 1,
+      "title": "Kervan Yolu",
+      "background_id": "kul_ovasi",
+      "character_id": null,
+      "audio_id": null,
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kervan yolu, bataklığın kenarında düzgün ve kasvetli bir bant gibi uzanıyor. Tekerlek izleri yıllardır kurumuş; ama bu sabah birinin ayak izleri üstlerine yazılmış."
+        },
+        {
+          "speaker": null,
+          "text": "Yavaş yürüyorsun. Yavaşlık, güvenlik karşılığı ödenen bir bedel gibi: her adımda su tulumu biraz daha hafifliyor, ama toprak sağlam."
+        },
+        {
+          "speaker": null,
+          "text": "Yolun kıyısında soğumuş bir kamp yeri, devrik bir çömlek ve bir mil taşı var. Taşın üzerinde yağmurla aşınmış oyuk işaretler duruyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c24b_tasi_oku",
+          "text": "Mil taşındaki oyuk işaretleri parmağınla oku.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Oyuklar 'Gözcü Kulesi: iki bin adım' diyor. Altında, başka bir elden, daha taze kazınmış tek kelime: 'Dönme.'"
+            },
+            {
+              "speaker": null,
+              "text": "Kulenin adı bile bir uyarı gibi. Taşın tepesinde, kuru bir çiçek: biri buraya bir selam bırakmış."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c24b_kampi_yokla",
+          "text": "Kervan yolunun kenarındaki soğumuş kamp yerini yokla.",
+          "requires_dice": true,
+          "dice_tag": "survival",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Bozulmuş et seni hasta ediyor; midende bir yangın.",
+              "stat_changes": {
+                "health": -10
+              },
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": []
+            },
+            "7-15": {
+              "outcome_text": "Kül ve kemik; kimse bir şey bırakmamış.",
+              "stat_changes": {},
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Çuval dibinde yarım ekmek ve biraz su.",
+              "stat_changes": {
+                "hunger": 12,
+                "thirst": 8
+              },
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Saklanmış bir erzak çuvalı: kurutulmuş et ve dolu bir matara.",
+              "stat_changes": {
+                "hunger": 18,
+                "thirst": 15
+              },
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": [],
+              "grant_items": [
+                "kurutulmus_et"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Yolcuların son bıraktığı: bir tulum su, et ve on iki altın.",
+              "stat_changes": {
+                "hunger": 22,
+                "thirst": 20,
+                "gold": 12
+              },
+              "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+              "set_flags": [],
+              "grant_items": [
+                "su_matarasi"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c24b_devam",
+          "text": "Kervan yolunun sonundaki kuleye yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d1_s25_terk_edilmis_gozcu_kulesi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "kervan_yolundan_gidildi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1_s25_terk_edilmis_gozcu_kulesi",
+      "day": 1,
+      "title": "Terk Edilmiş Gözcü Kulesi",
+      "background_id": "terk_edilmis_gozcu_kulesi",
+      "character_id": null,
+      "audio_id": "amb_kule_ruzgar",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kule, bataklığın kıyısında çürümüş bir diş gibi çıkıyor. Taşları yosunla kaplı; tepesindeki gözlem odasında sönük bir ışık yanıp sönüyor: mavi değil, gri."
+        },
+        {
+          "speaker": null,
+          "text": "Kapı aralık. İçeride dönen bir merdiven yukarı kıvrılıyor ve duvarlar boyunca, tebeşirle değil kemik tozuyla kazınmış adlar sıralanmış. Otuz beşe kadar sayıyorsun. Otuz altıncı satır boş. Ama kazınan çizgilerin tozu hâlâ sıcak."
+        },
+        {
+          "speaker": null,
+          "text": "Cebindeki zar kendiliğinden titriyor; yere düşüyor ve zemin taşında kendiliğinden yuvarlanıyor. Durduğunda üstte çatlak yüz sana bakıyor. Tepeden, merdivenin sonundan, bir fısıltı iniyor:"
+        },
+        {
+          "speaker": "Fısıltı",
+          "text": "Otuz altıncı Yolcu. Geldin... ama geç kaldın. Taş, aşağıda seni beklemiyor. Yukarıda... ben bekliyorum."
+        },
+        {
+          "speaker": null,
+          "text": "Aynı anda, merdivenin tepesindeki gri ışık söner. Karanlıkta ayak sesleri duyuluyor: yavaş, ağır, tanıdık. Sanki senin kendi adımların."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c25_merdiveni_tirman",
+          "text": "Merdiveni tırman ve fısıltının sahibine ulaş.",
+          "requires_dice": true,
+          "dice_tag": "trap",
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Merdivenin basamağı çöküyor; düşüşte kolun kırılıyor. Fısıltı kahkahaya dönüyor: 'Henüz değil.' Yukarıda biri kapıyı kapatıyor.",
+              "stat_changes": {
+                "health": -20
+              },
+              "next_scene_id": "d2_s01_sisli_bataklik",
+              "set_flags": [
+                "kule_dusmesi",
+                "cliff_fisilti_kahkaha"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Merdivenin ortasında çatlak yüzlü bir taş parçası buluyorsun; ama yukarı çıkamıyorsun: tepe kapısı mühürlü.",
+              "stat_changes": {},
+              "next_scene_id": "d2_s01_sisli_bataklik",
+              "set_flags": [
+                "kule_muhurlu"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Tepeye ulaşıyorsun: odada hiç kimse yok, yalnızca bir masa ve üzerinde kendi yazınla yazılmış bir günlük. Son sayfa yarın tarihli.",
+              "stat_changes": {},
+              "next_scene_id": "d2_s01_sisli_bataklik",
+              "set_flags": [
+                "kule_gunlugu_bulundu"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Odanın ortasında bir kız kardeş yüzünü andıran taş bir maske asılı. Zar ısınıyor; maske sana bir isim fısıldıyor. Gün, o isimle bitiyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d2_s01_sisli_bataklik",
+              "set_flags": [
+                "kule_maskesi_bulundu"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Tepede, sisin içinde, çatlak yüzlü bir kadının silueti belirir. Zar parlak bir ışıkla yanar; kadın sana elini uzatır: 'Günaydın, kardeşim.' Sonra ışık söner ve karanlık, yarın başlıyor.",
+              "stat_changes": {
+                "fate_tokens": 1,
+                "health": 10
+              },
+              "next_scene_id": "d2_s01_sisli_bataklik",
+              "set_flags": [
+                "otuz_altinci_yolcu_goruldu",
+                "kule_maskesi_bulundu"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": []
+        },
+        {
+          "id": "c25_seslen",
+          "text": "Aşağıdan seslen: 'Kimsin? Ne istiyorsun?'",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d2_s01_sisli_bataklik",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "kuleye_seslenildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Fısıltı",
+              "text": "Kimsin diye soruyorsun, Yolcu. Soru yanlış. 'Kimdin' diye sor."
+            },
+            {
+              "speaker": null,
+              "text": "Cevap bitmeden tepeden ağır bir kapı kapanıyor; ayak sesleri duruyor, sanki seni dinliyorlar."
+            },
+            {
+              "speaker": null,
+              "text": "Sonra, çok alçak, bir kahkahanın yarısı duyuluyor; öteki yarısı hiç gelmiyor."
+            }
+          ]
+        },
+        {
+          "id": "c25_zari_al_geri_cekil",
+          "text": "Zarı yerden al ve kuleden geri çekil; sabaha kadar dışarıda kal.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": -5
+          },
+          "next_scene_id": "d2_s01_sisli_bataklik",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "kuleden_geri_cekildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Zarı yerden aldığında soğuktan kemiklerin sızlıyor; çatlak yüz avcunda bir an için sana gülümsüyor."
+            },
+            {
+              "speaker": null,
+              "text": "Kuleden çekilirken ayak seslerinin senden bir adım geride yürüdüğünü hissediyorsun: sabaha kadar."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
