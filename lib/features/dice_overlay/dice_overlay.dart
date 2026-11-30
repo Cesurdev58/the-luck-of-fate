@@ -52,6 +52,7 @@ class DiceOverlay extends StatefulWidget {
     required this.choice,
     required this.onConfirm,
     this.initialResult,
+    this.onStateChanged,
   });
 
   final DiceEngine diceEngine;
@@ -61,6 +62,9 @@ class DiceOverlay extends StatefulWidget {
 
   /// Verilirse animasyonsuz, deterministik başlangıç sonucu olarak kullanılır (test).
   final DiceRollResult? initialResult;
+
+  /// Jeton harcanınca veya Hileli Bilek kullanılınca anında kayıt tetiklemek için.
+  final VoidCallback? onStateChanged;
 
   @override
   State<DiceOverlay> createState() => _DiceOverlayState();
@@ -173,6 +177,7 @@ class _DiceOverlayState extends State<DiceOverlay>
     }
     final updated = widget.diceEngine.freeReroll(_result);
     setState(() => _result = updated);
+    widget.onStateChanged?.call();
     _startSpin(updated.finalRoll, _spinDuration);
   }
 
@@ -191,6 +196,7 @@ class _DiceOverlayState extends State<DiceOverlay>
       nudge: _nudge,
     );
     setState(() => _result = updated);
+    widget.onStateChanged?.call();
     _startSpin(
       updated.finalRoll,
       action == FateTokenAction.reroll ? _spinDuration : _nudgeDuration,
@@ -323,7 +329,7 @@ class _DiceOverlayState extends State<DiceOverlay>
                 const SizedBox(height: 10),
                 _BandLegend(active: tier, dim: _spinning),
                 const SizedBox(height: 12),
-                if (!_spinning && outcome != null)
+                if (!_spinning && outcome != null) ...[
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
@@ -340,6 +346,12 @@ class _DiceOverlayState extends State<DiceOverlay>
                       ),
                     ),
                   ),
+                  _OutcomeEffectsSummary(
+                    gameState: widget.gameState,
+                    choice: widget.choice,
+                    outcome: outcome,
+                  ),
+                ],
                 const SizedBox(height: 14),
                 if (canIntervene) ...[
                   Text(
@@ -598,6 +610,131 @@ class _BonusPanel extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Zar bandının sayısal stat etkilerini, zırh/Sert Kabuk korumasını ve verilen eşyaları gösterir.
+class _OutcomeEffectsSummary extends StatelessWidget {
+  const _OutcomeEffectsSummary({
+    required this.gameState,
+    required this.choice,
+    required this.outcome,
+  });
+
+  final GameState gameState;
+  final ChoiceModel choice;
+  final DiceOutcome outcome;
+
+  @override
+  Widget build(BuildContext context) {
+    final a = choice.statChanges;
+    final b = outcome.statChanges;
+    final raw = StatChanges(
+      health: a.health + b.health,
+      hunger: a.hunger + b.hunger,
+      thirst: a.thirst + b.thirst,
+      gold: a.gold + b.gold,
+      fateTokens: a.fateTokens + b.fateTokens,
+    );
+    final mitigated = gameState.mitigate(raw, choice.diceTag);
+    final blocked = mitigated.health - raw.health;
+    final items = [
+      for (final id in {...choice.grantItems, ...outcome.grantItems})
+        ItemCatalog.byId(id),
+    ].whereType<ItemModel>().toList();
+
+    final chips = <Widget>[];
+    if (raw.health < 0 && blocked > 0) {
+      chips.add(
+        _EffectChip(
+          '❤️ ${raw.health} → ${mitigated.health} Can (Koruma +$blocked)',
+          positive: mitigated.health == 0,
+        ),
+      );
+    } else if (mitigated.health != 0) {
+      chips.add(
+        _EffectChip(
+          '❤️ ${mitigated.health > 0 ? '+' : ''}${mitigated.health} Can',
+          positive: mitigated.health > 0,
+        ),
+      );
+    }
+    if (mitigated.hunger != 0) {
+      chips.add(
+        _EffectChip(
+          '🍖 ${mitigated.hunger > 0 ? '+' : ''}${mitigated.hunger} Tokluk',
+          positive: mitigated.hunger > 0,
+        ),
+      );
+    }
+    if (mitigated.thirst != 0) {
+      chips.add(
+        _EffectChip(
+          '💧 ${mitigated.thirst > 0 ? '+' : ''}${mitigated.thirst} Susuzluk',
+          positive: mitigated.thirst > 0,
+        ),
+      );
+    }
+    if (mitigated.gold != 0) {
+      chips.add(
+        _EffectChip(
+          '🪙 ${mitigated.gold > 0 ? '+' : ''}${mitigated.gold} Altın',
+          positive: mitigated.gold > 0,
+        ),
+      );
+    }
+    if (mitigated.fateTokens != 0) {
+      chips.add(
+        _EffectChip(
+          '🎲 ${mitigated.fateTokens > 0 ? '+' : ''}${mitigated.fateTokens} Jeton',
+          positive: mitigated.fateTokens > 0,
+        ),
+      );
+    }
+    for (final it in items) {
+      chips.add(_EffectChip('${it.emoji} ${it.name}', positive: true));
+    }
+    if (chips.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      key: const Key('dice_outcome_effects'),
+      padding: const EdgeInsets.only(top: 8),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        alignment: WrapAlignment.center,
+        children: chips,
+      ),
+    );
+  }
+}
+
+class _EffectChip extends StatelessWidget {
+  const _EffectChip(this.label, {required this.positive});
+
+  final String label;
+  final bool positive;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = positive ? AppColors.gold : AppColors.bloodBright;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: AppColors.obsidian,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.withValues(alpha: 0.7)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontSize: 11.5,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }

@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import 'core/app_settings.dart';
 import 'core/app_theme.dart';
 import 'core/audio_service.dart';
 import 'core/dice_engine.dart';
@@ -14,6 +15,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AudioService.instance
       .init(); // kayıtlı ses tercihi (hata olursa sessizce atlanır)
+  await AppSettings.instance.init();
   runApp(const TheLuckOfFateApp());
 }
 

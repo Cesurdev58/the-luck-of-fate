@@ -11,6 +11,7 @@ import '../../core/game_state.dart';
 import '../../core/save_service.dart';
 import '../../core/scene_audio.dart';
 import '../../core/story_repository.dart';
+import '../../core/turkish_text.dart';
 import '../../models/scene_model.dart';
 import '../camp/campfire_screen.dart';
 import '../dice_overlay/dice_overlay.dart';
@@ -29,6 +30,7 @@ class GameScreen extends StatefulWidget {
     this.saveService = const SaveService(),
     this.repository = const StoryRepository(),
     this.resumeChapterEnd = false,
+    this.stopAudioOnDispose = true,
   });
 
   final GameState gameState;
@@ -42,6 +44,9 @@ class GameScreen extends StatefulWidget {
 
   /// Kayıttan devam ederken oyuncu gün sonu kartındaysa `true`.
   final bool resumeChapterEnd;
+
+  /// Ekran kapanırken döngülü ses kanallarını durdurup durdurmayacağı.
+  final bool stopAudioOnDispose;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -155,8 +160,10 @@ class _GameScreenState extends State<GameScreen> {
 
   @override
   void dispose() {
-    AudioService.instance.stopAmbient();
-    AudioService.instance.stopBgm();
+    if (widget.stopAudioOnDispose) {
+      AudioService.instance.stopAmbient();
+      AudioService.instance.stopBgm();
+    }
     _scroll.dispose();
     super.dispose();
   }
@@ -247,6 +254,7 @@ class _GameScreenState extends State<GameScreen> {
           diceEngine: widget.diceEngine,
           gameState: widget.gameState,
           choice: choice,
+          onStateChanged: _persist,
           onConfirm: (result, outcome) {
             Navigator.of(dialogContext).pop();
             _advance(
@@ -420,7 +428,7 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
-  /// "Şafakla Yola Çık": yeni güne geçer (Kaderin Nabzı yenilenir) ve sonraki gün sahnesine girer.
+  /// "Şafakla Yola Çık": sonraki gün varsa yeni güne geçer (Kaderin Nabzı yenilenir) ve sahneye girer.
   Future<void> _continueFromCamp() async {
     final nextId = _campNextId;
     if (nextId == null || _advancing) {
@@ -428,8 +436,16 @@ class _GameScreenState extends State<GameScreen> {
     }
     _advancing = true;
     try {
-      widget.gameState.beginNewDay();
-      final entered = await _tryEnter(nextId);
+      final chapter = await _chapterForScene(nextId);
+      final next = chapter?.findScene(nextId);
+      if (!mounted) {
+        return;
+      }
+      var entered = false;
+      if (chapter != null && next != null) {
+        widget.gameState.beginNewDay();
+        entered = await _tryEnter(nextId);
+      }
       if (!entered) {
         _applyAtmosphere(mainMenuAudio);
       }
@@ -487,6 +503,46 @@ class _GameScreenState extends State<GameScreen> {
 
   void _exit() => Navigator.of(context).pop();
 
+  Future<void> _restartGame() async {
+    if (_advancing) {
+      return;
+    }
+    _advancing = true;
+    try {
+      AudioService.instance.playSfx(Sfx.uiClick);
+      await widget.saveService.clear();
+      widget.gameState.reset();
+      final day1 = _chapters[1] ?? await widget.repository.loadDay(1);
+      _chapters[1] = day1;
+      final entry = day1.findScene(day1.entrySceneId)!;
+      widget.gameState.transitionToScene(entry);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _chapter = day1;
+        _scene = entry;
+        _chapterEndSceneId = null;
+        _campNextId = null;
+        _dialogueDone = false;
+        _log.clear();
+      });
+      _applySceneAudio(entry);
+      await _persist();
+      if (_scroll.hasClients) {
+        _scroll.jumpTo(0);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Yeni oyun başlatılamadı: $e')));
+      }
+    } finally {
+      _advancing = false;
+    }
+  }
+
   Future<void> _confirmExit() async {
     if (widget.gameState.isGameOver) {
       _exit();
@@ -534,36 +590,46 @@ class _GameScreenState extends State<GameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: ListenableBuilder(
-          listenable: widget.gameState,
-          builder: (context, _) {
-            return Column(
-              children: [
-                ResourceBar(
-                  gameState: widget.gameState,
-                  onChanged: _persist,
-                  onMenuTap: _confirmExit,
-                ),
-                Expanded(child: _buildBody(context)),
-              ],
-            );
+    return ListenableBuilder(
+      listenable: widget.gameState,
+      builder: (context, _) {
+        return PopScope(
+          canPop: widget.gameState.isGameOver,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) {
+              _confirmExit();
+            }
           },
-        ),
-      ),
+          child: Scaffold(
+            body: SafeArea(
+              child: Column(
+                children: [
+                  ResourceBar(
+                    gameState: widget.gameState,
+                    onChanged: _persist,
+                    onMenuTap: _confirmExit,
+                  ),
+                  Expanded(child: _buildBody(context)),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 
   Widget _buildBody(BuildContext context) {
     final state = widget.gameState;
-    if (state.isGameOver) {
+    final hasOpenResponse = _log.isNotEmpty && !_log.last.closed;
+    if (state.isGameOver && !hasOpenResponse) {
       return SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: EndingPanel(
           ending: state.activeEnding!,
           scene: _scene,
           onExit: _exit,
+          onRestart: _restartGame,
           gameState: state,
         ),
       );
@@ -789,7 +855,7 @@ class _ResponseBlock extends StatelessWidget {
                           children: [
                             if (l.speaker != null)
                               TextSpan(
-                                text: '${l.speaker!.toUpperCase()}  ',
+                                text: '${toTurkishUpper(l.speaker!)}  ',
                                 style: const TextStyle(
                                   color: AppColors.gold,
                                   fontWeight: FontWeight.w800,

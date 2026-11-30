@@ -7,6 +7,7 @@ import '../../core/app_theme.dart';
 import '../../core/audio_service.dart';
 import '../../core/game_state.dart';
 import '../../core/story_repository.dart';
+import '../../core/turkish_text.dart';
 import '../../models/skill_model.dart';
 import '../inventory/inventory_dialog.dart';
 
@@ -228,7 +229,7 @@ class _BranchSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '${branch.emblem}  ${branch.label.toUpperCase()}',
+            '${branch.emblem}  ${toTurkishUpper(branch.label)}',
             style: const TextStyle(
               color: AppColors.parchment,
               fontWeight: FontWeight.w800,

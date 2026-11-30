@@ -1,11 +1,11 @@
 {
-    "name": "the_luck_of_fate",
-    "short_name": "the_luck_of_fate",
+    "name": "The Luck of Fate",
+    "short_name": "The Luck of Fate",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0D0C0F",
+    "theme_color": "#0D0C0F",
+    "description": "The Luck of Fate — Drakmor evreninde geçen, d36 Kader Zarı tabanlı etkileşimli karanlık fantezi RPG.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

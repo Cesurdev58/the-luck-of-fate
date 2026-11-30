@@ -1,6 +1,6 @@
 # The Luck of Fate — Hikaye İncili (`STORY_BIBLE.md`)
 
-> **Durum:** 1. Gün tamamlandı (sahne 1–25, `d2_s01_sisli_bataklik`'e bağlanır); 2. Gün bekliyor  
+> **Durum:** 7 günün tamamı tamamlandı (207 sahne, 4 ana final, 16 final varyantı — `day1.json`–`day7.json` uçtan uca oynanabilir)  
 > **Evren:** Drakmor  
 > **Amaç:** Anlatı ekibi ve alt ajanların karakter, mekan, bayrak ve olay örgüsü sürekliliğini koruması için ortak hafıza belgesi. Hikaye ve görsel/ses varlıkları üretildikçe ilgili tablolar ve şablon kartları doldurulacaktır.
 
@@ -650,32 +650,32 @@
 - **Kilit `d36` Zar Sınavları (1–13):** `c01_ikizi_ara`, `c02_pelerin_calma`, `c03_pip_yakala`, `c04_pazarlik`, `c05_hol_uyku`, `c06_pazarlik`, `c07_darya_ikna`, `c08_bahis_10`, `c08_bahis_25`, `c08_kader_zari`, `c09_pusu_karsila`, `c09_kac`, `c10_ikna_darya`, `c11_pazarlik`, `c12_gizlice`, `c12_erzak_calma`, `c13_gizli_gecit`.
 
 #### 4. Gün (`assets/data/day4.json`)
-- **Ana Hedef:** *(Doldurulacak)*
-- **Ana Çatışma:** *(Doldurulacak)*
-- **Giriş Sahnesi (`entry_scene_id`):** *(Doldurulacak)*
-- **Çıkış / Geçiş Sahneleri:** *(Doldurulacak)*
-- **Kilit `d36` Zar Sınavları:** *(Doldurulacak)*
+- **Ana Hedef:** Fısıltı Korusu'nu aşmak, Mira'nın sığınağındaki ya da tutsak konvoyundaki izleri çözmek, yoldaşının sırrıyla yüzleşmek ve Kül Manastırı'nın eşiğine varmak.
+- **Ana Çatışma:** Ormanın hafıza fısıltıları, Mira sanrısı ve Koru Bekçisi'ne karşı kimliğini korumak (`rota_kok_siginagi` ile `rota_konvoy` birbirini dışlar).
+- **Giriş Sahnesi (`entry_scene_id`):** `d4_s01_fisilti_korusu`
+- **Çıkış / Geçiş Sahneleri:** `d4_s04_hafiza_ayrimi` dallanır → `d4_s17_spor_batagi` → `d4_s18_yoldas_ikilemi` (`d4_s19` / `19b` / `19c` / `19d`) → `d4_s20_kemik_kokleri` → `d4_s26_gun4_sonu` (`d5_s01_kul_yamaci`'na bağlanır).
+- **Kilit `d36` Zar Sınavları:** `c02_kabugu_oku`, `c07_sozlerini_oku`, `c09_kilidi_zorla`, `c13_baskin`, `c13_gece_kilit`, `c17_sporlari_gec`, `c20_kilicla`, `c20_gizlice`, `c20_kokleri_oku`, `c22b_ip_kopru`, `c22b_kok_halat`, `c22b_run_oku`, `c24b_dovus`, `c24b_gizlen`, `c24b_soz`, `c25_su_bul`.
 
 #### 5. Gün (`assets/data/day5.json`)
-- **Ana Hedef:** *(Doldurulacak)*
-- **Ana Çatışma:** *(Doldurulacak)*
-- **Giriş Sahnesi (`entry_scene_id`):** *(Doldurulacak)*
-- **Çıkış / Geçiş Sahneleri:** *(Doldurulacak)*
-- **Kilit `d36` Zar Sınavları:** *(Doldurulacak)*
+- **Ana Hedef:** Kül Manastırı'na üç kapıdan biriyle sızmak, Rahibe Sevra ve Vesk'le yüzleşip yer altındaki Arşiv'e inmek ve Hüküm Taşı'nın Kafes sırrını çözüp kaçmak.
+- **Ana Çatışma:** Başrahip'in otoritesi ve alarm çanları altında geçmişin tabletlerini okumak, Sevra ile müttefik ya da düşman olmak ve Vael'in Kontrol Mührü'ne karar vermek.
+- **Giriş Sahnesi (`entry_scene_id`):** `d5_s01_kul_yamaci`
+- **Çıkış / Geçiş Sahneleri:** `d5_s02_manastir_gozlem` (`d5_s03` baca / `d5_s04` hacılar / `d5_s05` sarnıç) → `d5_s06_manastir_avlusu` / `d5_s07_revir` → `d5_s08`–`d5_s11b` → `d5_s12_arsiv_inis`–`d5_s18` → `d5_s19_alarm`–`d5_s25_gun5_sonu` (`d6_s01_kirik_kopru_sabahi`'na bağlanır).
+- **Kilit `d36` Zar Sınavları:** `c03_tirman`, `c04_hac`, `c05_zorla`, `c08_vesk_kemik`, `c10_zar`, `c12_kilicla`, `c12_ikna`, `c13_zorla`, `c16_kaide`, `c17_zar`, `c21_savas`, `c21_gizlen`, `c22_atla`, `c22_golge_atla`.
 
 #### 6. Gün (`assets/data/day6.json`)
-- **Ana Hedef:** *(Doldurulacak)*
-- **Ana Çatışma:** *(Doldurulacak)*
-- **Giriş Sahnesi (`entry_scene_id`):** *(Doldurulacak)*
-- **Çıkış / Geçiş Sahneleri:** *(Doldurulacak)*
-- **Kilit `d36` Zar Sınavları:** *(Doldurulacak)*
+- **Ana Hedef:** Kırık Köprü önündeki üç güç (Halk, Lonca, Gölge) arasında taraf seçip Siyah Kule'nin avlusuna ulaşmak, gerçek Mira'yla buluşmak ve Baskın sırasında Kule kapısını mühürlemek.
+- **Ana Çatışma:** Vael'in tiranlık planı ya da halk barikatının yükü, varsa gaddar seçimlerden doğan `d6_s14b_darya_yuzlesmesi`, kemik parçalarının birleşmesi ve Başrahip'in avlu baskını.
+- **Giriş Sahnesi (`entry_scene_id`):** `d6_s01_kirik_kopru_sabahi`
+- **Çıkış / Geçiş Sahneleri:** `d6_s05_ittifak_karari` (`d6_s06`–`d6_s08` Lonca / `d6_s09`–`d6_s11` Halk / `d6_s12`–`d6_s14` Gölge) → `d6_s14a_ortak_yol` (`d6_s14b`) → `d6_s14c_avlu_nobeti` → `d6_s15_kule_avlusu`–`d6_s22_gun6_sonu` (`d7_s01_siyah_kule_ic`'e bağlanır).
+- **Kilit `d36` Zar Sınavları:** `c01_kampa_atik` / `c01_kampa_sis` / `c01_kampa_gozlem`, `c06_asker_nabzi`, `c08_zincir`, `c10_savun` / `c10_sert_kabuk_hat` / `c10_siper_oyala`, `c13_tirman` / `c13_golge`, `c14b_ikna`, `c14c_savas` / `c14c_golge` / `c14c_soz`, `c18_kapi_muhur_zar` / `c18_kapi_yuklen_zar`, `c19_kos` / `c19_kilic_siper` / `c19_sis_siper`, `c20_zar_*` / `c20_yalniz`, `c21_mandal_*`.
 
 #### 7. Gün (`assets/data/day7.json`)
-- **Ana Hedef:** *(Doldurulacak)*
-- **Ana Çatışma:** *(Doldurulacak)*
-- **Giriş Sahnesi (`entry_scene_id`):** *(Doldurulacak)*
-- **Çıkış / Final Dallanması:** *(Doldurulacak)*
-- **Kilit `d36` Zar Sınavları:** *(Doldurulacak)*
+- **Ana Hedef:** Siyah Kule'deki üç yolculuk yankısını aşmak, Başrahip'in Taş Muhafızı'nı devirmek ve Hüküm Taşı'nın sunağında 4 ana finalden birine yürümek.
+- **Ana Çatışma:** Geçmişin merhamet ve gaddarlık hesaplaşması (`d7_s02`–`d7_s04`), Birinci Yolcu Başrahip'in direnişi ve sunakta kendi kaderini, döngüyü, Drakmor'u ya da Kafes'in ötesini seçmek.
+- **Giriş Sahnesi (`entry_scene_id`):** `d7_s01_siyah_kule_ic`
+- **Çıkış / Final Dallanması:** `d7_s17_son_karar` → `d7_s18_kafes_sinavi` / `d7_s19_irade_sinavi` → `d7_s19b_son_atis_yankisi` → 4 ana final × 4 yoldaş durumu (`yalnız`, `darya`, `pip`, `marn`) = 16 final sahnesi (`d7_s20*`, `d7_s21*`, `d7_s22*`, `d7_s23*`).
+- **Kilit `d36` Zar Sınavları:** `c05_atil`, `c05_sinsi`, `c07_zirh`, `c08_zincir`, `c09_ad`, `c11b_atla`, `c11b_halat`, `c13_dir`, `c18_kafes`, `c19_irade`.
 
 ---
 
@@ -1689,23 +1689,104 @@
 | `kacista_ekmek_yenildi` | 5 / S23 | Manastırın Dışı: Kaçarken kapıp çıkardığın kuru ekmeği ve su tulumunu aç. | Day 5–7 |
 | `meclis_corbasi_icildi` | 6 / S04 | Halk Meclisi: Meclis ateşinde paylaşılan çorbadan iç. | Day 6–7 |
 | `vesk_tereddut_etti` | 5 / S08 | Vesk'in Gizli Buluşması: Vesk uzun süre susuyor, parçaya dokunup geri çekiyor: 'Henüz değil. Dön… | Day 5–7 |
+| `darya_elden_yorumu` | 4 / S03 | Kör Ozan Elden: Darya'ya kör ozanı süzmesini söyle. | Day 4–7 |
+| `darya_konvoy_kurtardi` | 4 / S13 | Konvoya Baskın: Darya'ya işaret ver; iki yanından nöbetçilerin kalkanlarını düşürün. | Day 4–7 |
+| `darya_spor_gordu` | 4 / S17 | Spor Bataklığı: Darya'ya yerdeki zırhlı cesedi göster. | Day 4–7 |
+| `kutu_keskin_goz` | 4 / S09 | Kilitli Kutu: Kilidin çentiklerindeki ince tuzak telini gör ve mekanizmayı aç. | Day 4–7 |
+| `manastir_devriyesi_sayildi` | 4 / S24 | Manastırın Gölgesi: Yoldaşına aşağıda devriye gezen müritlerin sayısını saydır. | Day 4–7 |
+| `marn_belge_duzenledi` | 4 / S13 | Konvoya Baskın: Marn'ın yazdığı sahte Lonca sevk belgesini Hesper'e sun. | Day 4–7 |
+| `marn_elden_yorumu` | 4 / S03 | Kör Ozan Elden: Marn'ın not defterini Elden'in sözleriyle karşılaştır. | Day 4–7 |
+| `marn_spor_gordu` | 4 / S17 | Spor Bataklığı: Marn'ın sporları not etmesini izle. | Day 4–7 |
+| `maske_koruda_tamamlandi` | 4 / S06 | Mira'nın Eşyaları: Yaprak yatağın altındaki gevşek taşı kaldır; gizlenen kalıba bak. | Day 4–7 |
+| `pip_elden_yorumu` | 4 / S03 | Kör Ozan Elden: Pip'in omuz başından ozanın lavtasına bak. | Day 4–7 |
+| `pip_spor_gordu` | 4 / S17 | Spor Bataklığı: Pip'in bezini yüzüne sıkıca bağlamasına yardım et. | Day 4–7 |
+| `pip_zincir_acti` | 4 / S13 | Konvoya Baskın: Pip'i gölgelerin arasından gönder; nöbetçiler dönmeden kilitleri açtır. | Day 4–7 |
+| `alarm_can_hesaplandi` | 5 / S19 | Alarm: Çanların yankı aralığından nöbetçilerin yer değiştirdiği anı hesapla. | Day 5–7 |
+| `arsiv_suyu_icildi` | 5 / S13 | Arşiv Koridoru: Arşiv kenarındaki süzgeçli taş oluktan temiz su iç ve soluklan. | Day 5–7 |
+| `baca_keskin_goz` | 5 / S03 | Kemik Ocağı Bacası: Kurum akışını okuyup bacadaki taş çıkıntılardan sessizce süzül. | Day 5–7 |
+| `cati_ruzgari_olculdu` | 5 / S21 | Çatılardan: Kiremitlerin eğiminde diz çöküp rüzgârın yönünü tart. | Day 5–7 |
+| `catidan_dustu` | 5 / S21 | Çatılardan: Ayağın kaygan külde boşluğa düşüyor; omzun karşı saçaktaki taş çıkıntıy… | Day 5–7 |
+| `catilardan_kusursuz_gecti` | 5 / S21 | Çatılardan: Kuş gibi hafif bir sıçrayışla arka kule merdivenine iniyorsun; müritler… | Day 5–7 |
+| `catilardan_sessiz_gecti` | 5 / S21 | Çatılardan: Tek bir taş bile oynatmadan dumanın içinden akıp arka kule saçaklarına… | Day 5–7 |
+| `duman_kalkanla_asildi` | 5 / S20 | Küller İçinde Kaçış: Sert Kabuk refleksinle yanan kirişin altından zırhını siper edip geç. | Day 5–7 |
+| `golgeyle_alarm_asildi` | 5 / S19 | Alarm: Dumanın yönünü izleyip nöbetçilerin kör noktasından dehlize süzül. | Day 5–7 |
+| `kilicla_alarm_yarildi` | 5 / S19 | Alarm: Kalkan duruşuyla önündeki iki müridi savuşturup geçide dal. | Day 5–7 |
+| `maske_arsivden_alindi` | 5 / S18 | Mira'nın Mesajı: Yazının üstündeki çatlak duvar taşını yokla; arkadaki gizli oyuğa bak. | Day 5–7 |
+| `mira_notu_yoldasla` | 5 / S18 | Mira'nın Mesajı: Mira'nın kömürle çizdiği yazıyı yoldaşınla birlikte değerlendir. | Day 5–7 |
+| `sevra_kapi_yoldas` | 5 / S09 | Sevra'nın Kapısı: Yoldaşının işaretiyle eşikteki olası bir tuzağı gözden geçir. | Day 5–7 |
+| `sevra_merhem_verdi` | 5 / S11 | Sevra Müttefiktir: Sevra'nın Arşiv yolculuğu için verdiği temiz sargı bezini ve şifalı otl… | Day 5–7 |
+| `sevra_oda_incelendi` | 5 / S09 | Sevra'nın Kapısı: Sevra arkasını dönmüşken duvardaki tespihi ve kağıtları incele. | Day 5–7 |
+| `sevra_sunak_tespihi` | 5 / S09 | Sevra'nın Kapısı: Eşikteki eski Kefe sunağının gevşek taşını yokla. | Day 5–7 |
+| `yamac_yoldas_konusuldu` | 5 / S01 | Kül Yamacı: Yoldaşınla yamacın rüzgârına karşı manastır surlarını değerlendir. | Day 5–7 |
+| `avlu_golge_kontrol` | 6 / S15 | Kule Avlusu: Mira'ya varmadan önce çeşmenin kenarındaki gölgeyi ve taşı süz. | Day 6–7 |
+| `barikat_gizlice_acildi` | 6 / S10 | Barikatı Savunmak: Müritler ne olduğunu anlayamadan sürgüyü indiriyorsun; halk sel gibi ge… | Day 6–7 |
+| `barikat_kanli_azim` | 6 / S11 | Barikatın Ardı: Kanlı Azim direncinle yaralıların önünde dik dur; halka son cesareti ve… | Day 6–7 |
+| `barikat_kilicla_kirildi` | 6 / S10 | Barikatı Savunmak: Sert Kabuk duruşunla mızrakları kırıyor ve halkın gedikten akmasını sağ… | Day 6–7 |
+| `barikat_mukemmel_kirildi` | 6 / S10 | Barikatı Savunmak: Okları tek kolunla savurup müritlerin ön hattını çökertiyorsun; halk ne… | Day 6–7 |
+| `barikat_yoldas_plani` | 6 / S09 | Halk Barikatı: Yoldaşınla siper sırasındaki ilk hamleyi paylaş. | Day 6–7 |
+| `barikat_zayif_yer_soruldu` | 6 / S09 | Halk Barikatı: İlke'ye barikatın en zayıf kalasının nerede olduğunu sor. | Day 6–7 |
+| `baskinda_muhafiz_itildi` | 6 / S19 | Başrahip'in Baskını: Öndeki muhafızın kalkanını yana savurup ikiniz için de temiz bir geçit… | Day 6–7 |
+| `darya_kopru_gordu` | 6 / S01 | Kırık Köprü'de Sabah: Darya'nın köprünün önündeki üç orduyu süzmesini dinle. | Day 6–7 |
+| `esikten_son_bakis` | 6 / S21 | Kapı Mühürleniyor: Kapanan dar aralıktan dışarıdaki fırtınaya son bir kez bak. | Day 6–7 |
+| `kampa_golgeden_girildi` | 6 / S01 | Kırık Köprü'de Sabah: Tek bir taş bile oynatmadan kampa süzülüyorsun; kimse nereden geldiğini… | Day 6–7 |
+| `kampa_kusursuz_girildi` | 6 / S01 | Kırık Köprü'de Sabah: Sisin içinde hayalet gibi akıp gözcülerin hemen altındaki unutulmuş kem… | Day 6–7 |
+| `kapi_saglam_kilitlendi` | 6 / S21 | Kapı Mühürleniyor: Mandal tek hamlede yuvasına oturuyor; dışarıdaki gürültü bir anda derin… | Day 6–7 |
+| `kapi_sessiz_acildi` | 6 / S18 | Parçalar: Taş kilidin ana pimi sessizce yuvasından kayıyor; Mira şaşkınlıkla nefe… | Day 6–7 |
+| `kapi_zorla_acildi` | 6 / S18 | Parçalar: Tek bir güçlü hamlede paslı demir sürgüyü büküp aralığı genişletiyorsun. | Day 6–7 |
+| `kopru_ayak_burkuldu` | 6 / S01 | Kırık Köprü'de Sabah: Çürük bir tahta ayağının altında kırılıyor; kenardaki halata tutunup ke… | Day 6–7 |
+| `kopru_mimar_yolu` | 6 / S01 | Kırık Köprü'de Sabah: İşaretlerin gösterdiği gizli taş çıkıntıyı buluyor ve kampa yara almada… | Day 6–7 |
+| `kopru_sirri_cozuldu` | 6 / S01 | Kırık Köprü'de Sabah: Mimar yazıtından köprünün kırılma noktasını bile çözüyorsun; İlke'ye il… | Day 6–7 |
+| `kopru_ustaca_gecildi` | 6 / S01 | Kırık Köprü'de Sabah: Rüzgârı bile arkana alarak en sağlam taş kemerlerden uçarcasına geçiyor… | Day 6–7 |
+| `kulle_sisle_atlatildi` | 6 / S19 | Başrahip'in Baskını: Müritlerin kör olduğu o saniyede sessizce aralarından süzülüp eşiğe ula… | Day 6–7 |
+| `lonca_catlagi_goruldu` | 6 / S06 | Vael'in Ordusu: Birkaç askerin Vael'in emrinden korktuğunu öğrenip safa katılıyorsun. | Day 6–7 |
+| `marn_kopru_gordu` | 6 / S01 | Kırık Köprü'de Sabah: Marn'ın haritasından eski köprü ayaklarının tarihini sor. | Day 6–7 |
+| `meclis_yoldas_konustu` | 6 / S04 | Halk Meclisi: Yoldaşından kalabalığa halkın neden direnmesi gerektiğini hatırlatmasın… | Day 6–7 |
+| `mira_kopru_anildi` | 6 / S01 | Kırık Köprü'de Sabah: Mira'nın kömürle yazdığı son notu avucunda tutup kuleye bak. | Day 6–7 |
+| `pip_kopru_gordu` | 6 / S01 | Kırık Köprü'de Sabah: Pip'e kalasların altındaki kör geçiş noktalarını sor. | Day 6–7 |
+| `temel_oymalari_goruldu` | 6 / S14 | Kule Temelleri: Temel kapısındaki eski Mimar oymalarını yokla. | Day 6–7 |
+| `vael_ordusu_zayifladi` | 6 / S06 | Vael'in Ordusu: Kıdemli onbaşının halk kıyımına katılmamak için geri çekilmeye hazır ol… | Day 6–7 |
+| `yoldas_mira_tanidi` | 6 / S15 | Kule Avlusu: Yoldaşına çeşme başındaki kadının kim olduğunu fısılda. | Day 6–7 |
+| `yoldas_son_gece_konusuldu` | 6 / S22 | Altıncı Gün Sonu: Son kamp ateşinin başında yoldaşının gözlerine bak. | Day 6–7 |
+| `zincir_dugumu_atildi` | 6 / S12 | Uçurum Zincirleri: Hileli Bilek çevikliğinle emniyet düğümlerini bağlayıp hızlı inişe hazı… | Day 6–7 |
+| `basrahip_golge_yolu` | 7 / S08 | Gölge Yolu: Gölge Yürüyüşü hızıyla kemik zincirleri tek nefeste kesip boşalt. | Day 7–7 |
+| `basrahip_kilic_yolu` | 7 / S07 | Kılıç Yolu: Sert Kabuk darbelerinle taş zırhın göğüs eklemini zarsız parçala. | Day 7–7 |
+| `kule_esik_sakin` | 7 / S01 | Siyah Kule'nin İçi: Mira'nın elini sıkıp adımlarını ölçerek tırmanışa başla. | Day 7–7 |
+| `kule_maskeleri_goruldu` | 7 / S01 | Siyah Kule'nin İçi: Duvar nişindeki donmuş otuz beş taş yüze yakından bak. | Day 7–7 |
+| `salon_aynalar_goruldu` | 7 / S12 | Hüküm Salonu: Salonu çeviren otuz altı kırık aynadaki kendi yüzlerine yakından bak. | Day 7–7 |
+| `yoldas_kule_icinde_konustu` | 7 / S01 | Siyah Kule'nin İçi: Yoldaşınla sarmal merdivenlerin yönünü yokla. | Day 7–7 |
+| `yoldas_salon_konustu` | 7 / S12 | Hüküm Salonu: Yoldaşınla havada dönen Hüküm Taşı'nın ışığına bak. | Day 7–7 |
+| `zar_tasa_kaldirildi` | 7 / S12 | Hüküm Salonu: Avucundaki Kader Zarı'nı Hüküm Taşı'na doğru kaldırarak sunağa yürü. | Day 7–7 |
+| `arsiv_yoldas_bakti` | 5 / S13 | Arşiv Koridoru: Yoldaşına duvar raflarındaki tarih sırasını incelet. | Day 5–7 |
+| `darya_arsiv_onlem` | 5 / S12 | Arşiv'e İniş: Darya'ya merdiven başını kollamasını söyle. | Day 5–7 |
+| `darya_avlu_yorum` | 5 / S06 | Manastır Avlusu: Darya'ya avludaki mürit nöbetçilerinin duruşunu sor. | Day 5–7 |
+| `darya_not_yorumu` | 5 / S18 | Mira'nın Mesajı: Darya'ya duvardaki taze kan izini göster. | Day 5–7 |
+| `marn_arsiv_onlem` | 5 / S12 | Arşiv'e İniş: Marn'a duvara kazınmış otuz altı sayılarının anlamını sor. | Day 5–7 |
+| `marn_avlu_yorum` | 5 / S06 | Manastır Avlusu: Marn'dan Tamsin'in söylediği eski tapınak düzenini doğrulamasını iste. | Day 5–7 |
+| `marn_not_yorumu` | 5 / S18 | Mira'nın Mesajı: Marn'la kömür el yazısındaki son cümlenin altını oku. | Day 5–7 |
+| `pip_arsiv_onlem` | 5 / S12 | Arşiv'e İniş: Pip'in taş kapağın kenarındaki gizli mandalları yoklamasını iste. | Day 5–7 |
+| `pip_avlu_yorum` | 5 / S06 | Manastır Avlusu: Pip'e avlunun gölge köşelerindeki gizli geçişleri gözlet. | Day 5–7 |
+| `pip_not_yorumu` | 5 / S18 | Mira'nın Mesajı: Pip'e Mira'nın tebeşirle çizdiği gizli yön okunu incelet. | Day 5–7 |
+| `darya_barikat_yorumu` | 6 / S11 | Barikatın Ardı: Darya'ya köprü gedikindeki yaralıların güvenliğini sor. | Day 6–7 |
+| `marn_barikat_yorumu` | 6 / S11 | Barikatın Ardı: Marn'ın avlu kapısındaki taş oymaları hakkında ne bildiğini sor. | Day 6–7 |
+| `pip_barikat_yorumu` | 6 / S11 | Barikatın Ardı: Pip'in mürit barikatında kalan şifalı keseleri toplamasını izle. | Day 6–7 |
+| `avlu_cesme_bakildi` | 6 / S16 | Mira'yla: Çeşme mermerinin üstündeki küllere ve sudaki yansımalara bak. | Day 6–7 |
 
 ---
 
 ### 4.3. 4 Final Bağlantı Şablonu
 
-- **1. Ölüm (`death`):**
-  - *Tetikleme Koşulları:* `health <= 0` (herhangi bir günde mekanik olarak tetiklenir veya ölümcül sahne sonu).
-  - *Anlatı Çerçevesi:* *(Doldurulacak)*
-- **2. Sonsuz Döngü (`endless_loop`):**
-  - *Tetikleme Koşulları:* *(Doldurulacak — 7. Gün kararları / eksik bayraklar)*
-  - *Anlatı Çerçevesi:* *(Doldurulacak)*
-- **3. Huzurlu Dönüş (`peaceful_return`):**
-  - *Tetikleme Koşulları:* *(Doldurulacak — 7. Gün güvenli çıkış rotası)*
-  - *Anlatı Çerçevesi:* *(Doldurulacak)*
-- **4. Asıl Hikaye Başlıyor (`true_story_begins`):**
-  - *Tetikleme Koşulları:* *(Doldurulacak — Gerekli gizli bayraklar ve son `d36` sınavı)*
-  - *Anlatı Çerçevesi:* *(Doldurulacak)*
+- **1. Ölüm (`death` — `d7_s20` / `20d` / `20p` / `20m`):**
+  - *Tetikleme Koşulları:* Herhangi bir günde `health <= 0` ya da `d7_s17_son_karar` içinde `c17_feda` (`final_olum`), ya da `d7_s18_kafes_sinavi` / `d7_s19_irade_sinavi` kritik başarısızlığı (`1–6`).
+  - *Anlatı Çerçevesi:* Yolcu kendini Hüküm Taşı'na veya Drakmor'a kurban eder; Mira (ve varsa yoldaşları Darya, Pip veya Marn) kuleden çıkar ve otuz altıncının adı sisin içinde yaşatılır.
+- **2. Sonsuz Döngü (`endless_loop` — `d7_s21` / `21d` / `21p` / `21m`):**
+  - *Tetikleme Koşulları:* `d7_s17_son_karar` içinde `c17_dongu` (`final_dongu`) ya da `d7_s18` / `d7_s19` zar sınavında yetersiz atış (`7–15`).
+  - *Anlatı Çerçevesi:* Hüküm kapanır; Taş anıları siler. Yolcu avucunda 36 yüzlü sıcak kemik zar ve cebinde yarın tarihli kendi uyarısıyla yeni bir döngünün eşiğinde uyanır.
+- **3. Huzurlu Dönüş (`peaceful_return` — `d7_s22` / `22d` / `22p` / `22m`):**
+  - *Tetikleme Koşulları:* `d7_s17_son_karar` içinde `c17_huzur*` rotası (`mira_iz_bulundu`, `kule_maskesi_bulundu` + bir kanıt bayrağı, `gaddar_secim_koru` / `gaddar_secim_vael` yok) sonrası `d7_s19_irade_sinavi` (`16–36`, `final_huzur`).
+  - *Anlatı Çerçevesi:* Zar sunağın kenarında parçalanır, Kule çöker. Drakmor'un sisi ve kıtlığı sona erer; Mira ve hayatta kalanlarla birlikte yeşil vadiye inilir.
+- **4. Asıl Hikaye Başlıyor (`true_story_begins` — `d7_s23` / `23d` / `23p` / `23m`):**
+  - *Tetikleme Koşulları:* `d6_s17` üç kemik parçası (`gercek_final_kilidi_acildi`) + 5. Gün Arşiv çözümü (`arsiv_gercegi_cozuldu`) + (`yoldas_sadik` veya `irfan_run_okuyucu`) ile `d7_s17_son_karar` (`c17_kafes_sadik` / `c17_kafes_run`) → `d7_s18_kafes_sinavi` (`16–36`, `final_gercek`).
+  - *Anlatı Çerçevesi:* Zar birleşen kemik parçalarıyla özgür bir nesneye dönüşür; Drakmor'u saran Kafes kırılır ve ufukta Hüküm Mimarları'nın büyük kıtadaki diğer kulelerinin ateşleri görünür.
 
 ---
 

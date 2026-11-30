@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../../core/app_theme.dart';
 import '../../core/game_state.dart';
 import '../inventory/inventory_dialog.dart';
+import '../journal/character_journal_dialog.dart';
+import '../settings/settings_dialog.dart';
 import 'companion_badge.dart';
 import '../widgets/sound_toggle.dart';
 
@@ -66,8 +68,8 @@ class ResourceBar extends StatelessWidget {
           const SizedBox(height: 6),
           Wrap(
             alignment: WrapAlignment.center,
-            spacing: 12,
-            runSpacing: 4,
+            spacing: 8,
+            runSpacing: 6,
             children: [
               _CountChip(emoji: '🪙', label: 'Altın', value: gameState.gold),
               _CountChip(
@@ -77,6 +79,18 @@ class ResourceBar extends StatelessWidget {
                 suffix: '/${gameState.fateTokenCap}',
               ),
               _BagButton(gameState: gameState, onChanged: onChanged),
+              _BarPillButton(
+                buttonKey: const Key('journal_button'),
+                label: '📜 Günlük',
+                tooltip: 'Karakter ve Yolculuk Günlüğü',
+                onTap: () => showCharacterJournalDialog(context, gameState),
+              ),
+              _BarPillButton(
+                buttonKey: const Key('settings_button'),
+                label: '⚙',
+                tooltip: 'Ayarlar',
+                onTap: () => showSettingsDialog(context),
+              ),
               const SoundToggleButton(size: 30),
               if (onMenuTap != null) _MenuButton(onTap: onMenuTap!),
               if (Companion.fromFlags(gameState.flags) case final companion?)
@@ -280,6 +294,50 @@ class _BagButton extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BarPillButton extends StatelessWidget {
+  const _BarPillButton({
+    required this.buttonKey,
+    required this.label,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final Key buttonKey;
+  final String label;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: AppColors.obsidian,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: AppColors.goldDim, width: 1.2),
+        ),
+        child: InkWell(
+          key: buttonKey,
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            child: Text(
+              label,
+              style: const TextStyle(
+                color: AppColors.gold,
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ),
