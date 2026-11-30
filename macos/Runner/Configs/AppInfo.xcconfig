@@ -5,7 +5,7 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = the_luck_of_fate
+PRODUCT_NAME = The Luck of Fate
 
 // The application's bundle identifier
 PRODUCT_BUNDLE_IDENTIFIER = com.drakmor.theLuckOfFate

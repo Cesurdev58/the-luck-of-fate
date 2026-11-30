@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import '../../core/turkish_text.dart';
 import '../../models/companion_model.dart';
 
 export '../../models/companion_model.dart';
@@ -46,7 +47,7 @@ class CompanionBadge extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                companion.name.toUpperCase(),
+                toTurkishUpper(companion.name),
                 style: const TextStyle(
                   color: AppColors.gold,
                   fontSize: 12,

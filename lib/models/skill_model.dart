@@ -108,7 +108,7 @@ class SkillCatalog {
       branch: SkillBranch.irfan,
       tier: 3,
       name: 'Zarı Bük',
-      description: 'Jetonla zar değiştirme +4/-4 yerine +6/-6 olur.',
+      description: 'Jetonla zar yükseltme +4 yerine +6 olur.',
     ),
   ];
 

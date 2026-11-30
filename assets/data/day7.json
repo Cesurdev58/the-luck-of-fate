@@ -16,14 +16,102 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Kule'nin içi zamanın büküldüğü bir sarmal: merdivenler kendi üstüne kıvrılıyor, pencereler başka çağların gökyüzünü gösteriyor. Duvarlarda sıra sıra taş maskeler: önceki otuz beş yolcunun donmuş yüzleri. Hepsi gözlerini kapatmış; hepsi aynı yöne bakıyor."
+          "text": "Siyah Kule'nin içi zamanın ve mekânın kendi üzerine kıvrıldığı soğuk bir sarmal. Taş merdivenler boşluğa açılıp yeniden kendi eksenine dönüyor; yüksek kemer pencerelerinden dışarıya baktığında Drakmor yerine başka çağların, kızıl ya da yıldızsız gökyüzü görünüyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kavisli duvarlar boyunca göz hizasında otuz beş taş maske sıralanmış: senden önce buraya tırmanan bütün yolcuların donmuş yüzleri. Hepsinin gözleri kapalı, hepsinin yüzünde aynı çatlak izi ve yüzlerinde sessiz bir bekleyiş var."
         },
         {
           "speaker": "Mira",
-          "text": "Burada her adım bir hatıra. Bakma, ama unutma. Üç oda bizi bekliyor; her biri kendi yolculuğumuzun yankısı."
+          "text": "Burada bastığın her taş bir hatıra taşır. Onlara takılıp kalma ama kim olduğunu da unutma. Yukarıya çıkan üç oda bizi bekliyor; her biri kendi yürüyüşümüzün yargısı."
         }
       ],
       "choices": [
+        {
+          "id": "c01_maskelere_bak",
+          "text": "Duvar nişindeki donmuş otuz beş taş yüze yakından bak.",
+          "next_scene_id": "d7_s01_siyah_kule_ic",
+          "required_flags": [],
+          "required_gold": 0,
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "set_flags": [
+            "kule_maskeleri_goruldu"
+          ],
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "kule_maskeleri_goruldu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "En sondan bir önceki taş maskenin yanağında taze bir çizgi var; kiminin gözü korkuyla açılmış, kiminin dudakları dua eder gibi aralanmış."
+            },
+            {
+              "speaker": "Mira",
+              "text": "Hepsi burada tek başına kırıldı. Biz en azından birbirimizi hatırlayarak çıkıyoruz."
+            }
+          ]
+        },
+        {
+          "id": "c01_yoldas_kule",
+          "text": "Yoldaşınla sarmal merdivenlerin yönünü yokla.",
+          "next_scene_id": "d7_s01_siyah_kule_ic",
+          "required_flags": [],
+          "required_gold": 0,
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "set_flags": [
+            "yoldas_kule_icinde_konustu"
+          ],
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "yalniz_yolcu",
+            "yoldas_kule_icinde_konustu",
+            "yoldas_kaybedildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Pencere oyuğundan dışarı bakan yoldaşın ürperiyor: 'Burası Drakmor'un gökyüzü değil. Aşağıdan yukarısı görünmüyor.'"
+            },
+            {
+              "speaker": null,
+              "text": "Birlikte taş korkuluğa tutunup ilk yankı odasına doğru çıkmaya hazırlanıyorsunuz."
+            }
+          ]
+        },
+        {
+          "id": "c01_nefes_topla",
+          "text": "Mira'nın elini sıkıp adımlarını ölçerek tırmanışa başla.",
+          "next_scene_id": "d7_s02_kul_yankisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": 3
+          },
+          "set_flags": [
+            "kule_esik_sakin"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Soluklanman güzel; yukarıdaki odalar acele eden zihinleri hemen tuzağa düşürür."
+            },
+            {
+              "speaker": null,
+              "text": "İlk basamağı sakinlikle aşarken duvarlar bir köy meydanının dumanlı görüntüsüne açılıyor."
+            }
+          ]
+        },
         {
           "id": "c01_yuru",
           "text": "Merdivenlerden yukarı çık.",
@@ -33,7 +121,17 @@
           "next_scene_id": "d7_s02_kul_yankisi",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Sarmal basamakların taş soğuğuna basa basa ilk yankı odasının açıldığı eşiğe varıyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Arkadaki kapı kapandığı an taş duvarlar yanmış ahşap kokusuna bürünüyor."
+            }
+          ]
         }
       ]
     },
@@ -50,7 +148,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "İlk oda bir köy meydanı: yanmış çatılar, külden insanlar. Kendi sesin ağlayan bir kadından geliyor: 'Gittin. Gittin ve bir şey yapmadın.' Ya da: 'Gittin ve kurtardın.' Yankı senin kararlarını ölçüyor."
+          "text": "Merdivenin sonunda açılan ilk galeri, alevlerden geriye kalmış külden bir köy meydanına dönüşüyor. Yıkılmış ahşap çatılar, sessiz taş kuyu ve külden örülmüş donuk insanlar arasından tek bir kadın sesi yükseliyor."
+        },
+        {
+          "speaker": null,
+          "text": "Ses bir an 'Gittin ve kurtardın' diye fısıldarken başka bir köşede 'Gittin ve arkana bile bakmadın' diye suçluyor. İlk gün Kül Köyü'nde verdiğin kararlar burada ses olup karşına dikiliyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kül Köyü'nün yanık ahşap ve toprak kokusu bir anda tazelenmiş gibi genzini yakıyor. Külden örülmüş donuk figürlerin arasından yürürken her adımda kendi vicdanının ya bir tüy kadar hafiflediğini ya da taş gibi göğsüne çöktüğünü hissediyorsun."
         }
       ],
       "choices": [
@@ -69,6 +175,16 @@
           "required_gold": 0,
           "set_flags": [
             "yanki_koy_merhamet"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Tilda'ya uzattığın o sıcak ekmeğin anısı külden sesleri bastırıyor; avucunda parlak bir şans kıvılcımı toplanıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Birinci eşiği pişmanlık duymadan geçip sisli odaya giriyorsun."
+            }
           ]
         },
         {
@@ -89,6 +205,16 @@
           ],
           "forbidden_flags": [
             "tilda_ya_yardim_edildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Köprüde elinden tuttuğun yaşlı marangozun duası külden figürleri dağıtıyor; şansın yükseliyor."
+            },
+            {
+              "speaker": null,
+              "text": "Köy yankısı sessizliğe gömülürken bataklık sisi önünü sarıyor."
+            }
           ]
         },
         {
@@ -106,6 +232,16 @@
           "required_gold": 0,
           "set_flags": [
             "yanki_koy_gaddar"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Nehrin kıyısında bıraktığın çığlık odanın duvarlarına çarpıp soğuk bir sancı gibi göğsüne iniyor."
+            },
+            {
+              "speaker": null,
+              "text": "Ağırlaşan adımlarla ikinci yankı odasına geçiyorsun."
+            }
           ]
         },
         {
@@ -126,6 +262,16 @@
           ],
           "forbidden_flags": [
             "garrik_kaderine_terk_edildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Aç kalan bir kadının bakışları külden siluetin içinden sana dikiliyor; göğsündeki yara sızlıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Yankı sönüp yerini bataklığın boğucu kokusuna bırakıyor."
+            }
           ]
         },
         {
@@ -143,6 +289,16 @@
           "required_gold": 0,
           "set_flags": [
             "yanki_merhamet_gecti"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Karanlık ormandan çıkardığın çocukların sesi köy meydanındaki acıyı dengeliyor; zihnin berraklaşıyor."
+            },
+            {
+              "speaker": null,
+              "text": "İkinci odaya daha güçlü bir yürekle adım atıyorsun."
+            }
           ]
         },
         {
@@ -160,6 +316,16 @@
           "required_gold": 0,
           "set_flags": [
             "yanki_gaddar_duyuldu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Ormanda bıraktığın zincirlerin sesi kulağında çınlarken soğuk bir ürperti gücünü kırıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Suskunluğu bozmadan ikinci kapıdan geçiyorsun."
+            }
           ]
         },
         {
@@ -171,7 +337,17 @@
           "next_scene_id": "d7_s03_batak_yankisi",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Ne suçlamalara ne övgülere bakıp dumanın arasından dosdoğru ikinci kapıya yürüyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Ayak seslerin yakında çamurlu sise karışıyor."
+            }
+          ]
         }
       ]
     },
@@ -188,7 +364,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "İkinci oda bataklık sisi. Sevra'nın ve Vesk'in sesleri birbirine karışıyor: biri yalvarıyor, öbürü soruyor. Yanan çocuk çığlığı bir yerlerden geliyor; sen bir yöne yürüyorsun."
+          "text": "İkinci odada ayaklarınızın altına soğuk, koyu bir bataklık sisi yayılıyor; adımlarınız çamura basar gibi ağırlaşıyor. Sisin içinden Rahibe Sevra'nın duası ile Vesk'in titrek tereddüdü birbirine karışarak yankılanıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Uzak bir koridordan yanan şapelin çığlıkları yükselirken sis iki yana ayrılıyor; beşinci gün manastırda kırdığın ya da kurduğun bağlar şimdi seni taşıyacak ya da yoracak."
+        },
+        {
+          "speaker": null,
+          "text": "Sisli bataklığın soğuk çamuru botlarına yeniden doluyormuş hissi veriyor. Karanlığın içinden gelen Sevra'nın duası ve Vesk'in titrek sesi, beşinci günün taş kapılarında bıraktığın güven ya da ihanet izlerini bir bir önüne seriyor."
         }
       ],
       "choices": [
@@ -207,6 +391,16 @@
           "required_gold": 0,
           "set_flags": [
             "yanki_sevra_dinlendi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Sevra'nın arka kapıyı açık tutan fedakârlığı bataklığın ağır sisini ikiye bölüyor; zarına bir ışık daha ekleniyor."
+            },
+            {
+              "speaker": null,
+              "text": "Son yankı odasının altın parıltısı ilerde beliriyor."
+            }
           ]
         },
         {
@@ -224,6 +418,16 @@
           "required_gold": 0,
           "set_flags": [
             "yanki_vesk_dinlendi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Vesk'in karanlıkta uzattığı demir anahtarın hatırası yorgun bedenine ince bir teselli veriyor."
+            },
+            {
+              "speaker": null,
+              "text": "Bataklık uğultusu geride kalıp şehrin kalabalığına dönüşüyor."
+            }
           ]
         },
         {
@@ -235,7 +439,17 @@
           "next_scene_id": "d7_s04_sehir_yankisi",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "İki eski sesin yankısını ardında bırakıp boğucu sisin içinden üçüncü odaya geçiyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Altın ışıklı pazar uğultusu birden kulaklarını dolduruyor."
+            }
+          ]
         }
       ]
     },
@@ -252,7 +466,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Üçüncü oda altın ve gürültü: Kervan Kavşağı'nın pazar sesleri, Vael'in kahkahası, yoldaşlarının fısıltıları. Seçimlerin burada tartılıyor: Lonca'yla kurduğun anlaşma, yoldaşına olan sadakatin, kimi korudun, kimi sattın."
+          "text": "Üçüncü oda altın rengi bir ışık ve kulak tırmalayan kalabalık uğultusuyla karşılıyor seni. Kervan Kavşağı'nın pazar bağırışları, Vael'in soğuk tartı sesi ve yol boyunca sana eşlik eden gölgelerin fısıltıları duvarlardan geri sekiyor."
+        },
+        {
+          "speaker": null,
+          "text": "Burada kimin sözünde durduğun, altını mı yoksa dostluğu mu seçtiğin ve hangi yaralıyı omuzladığın tek tek tartılıyor. Terazi dengeye geldiğinde merdiven kapısı açılıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Altın parıltısı gözlerini kamaştırırken Kervan Kavşağı'nın gürültülü sokakları gerçekçi bir sanrı gibi etrafını sarıyor. Terazi kefelerinin soğuk şakırtısı altında kime sadık kaldığın, ilerideki merdiven kilidinin nasıl açılacağını belirliyor."
         }
       ],
       "choices": [
@@ -271,6 +493,16 @@
           "required_gold": 0,
           "set_flags": [
             "yanki_sadakat_duyuldu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Ateşin başında, köprüde ve kapıda seni bırakmayan yoldaşının sadakati teraziyi lehine çeviriyor."
+            },
+            {
+              "speaker": null,
+              "text": "Altın uğultu dağılırken önünde Başrahip'in taş muhafızı beliriyor."
+            }
           ]
         },
         {
@@ -288,6 +520,16 @@
           "required_gold": 0,
           "set_flags": [
             "yanki_vael_karsi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Vael'in kibirli tartısına baş kaldırdığın anın gururu içini ısıtıyor; yorgunluğun bir parça siliniyor."
+            },
+            {
+              "speaker": null,
+              "text": "Üçüncü kapının ardından ağır granit adımları duyulmaya başlıyor."
+            }
           ]
         },
         {
@@ -299,7 +541,17 @@
           "next_scene_id": "d7_s05_tas_muhafizi",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Pazarın gürültüsüne aldırmadan taş merdivenin son düzlüğüne çıkıyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Dev bir taş gölge önünde yükselip yolu tamamen kesiyor."
+            }
+          ]
         }
       ]
     },
@@ -316,11 +568,19 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Merdivenin son sahanlığında yol kesiliyor: iki kat boyunda taş bir beden, gözleri kapalı ama başı seni izliyor. Başrahip'in Taş'a bağlı bedeni; her adımda zemin çatırdıyor."
+          "text": "Son sahanlığa vardığında merdivenlerin önüne iki kat boyunda, siyah granitten oyulmuş devasa bir savaşçı dikiliyor. Taş miğferinin altında gözleri kapalı ama başı avucundaki zarın sıcaklığını izler gibi tam sana çevrili."
+        },
+        {
+          "speaker": null,
+          "text": "Bu Başrahip'in ruhunu bağladığı ölümsüz taş gövde; her nefes alışında sahanlığın zemini çatırdayıp aşağıya ince tozlar dökülüyor."
         },
         {
           "speaker": "Taş Muhafızı",
-          "text": "Otuz altıncı. Geri dön. Çatlak yüz kapanmalı."
+          "text": "Otuz altıncı... Yukarıya giden tek bir adım daha atmayacaksın. Çatlak yüzün borcu burada ödenmeli."
+        },
+        {
+          "speaker": null,
+          "text": "Sahanlığın dar granit taşları dev savaşçının ezici ağırlığı altında derinden inliyor. Kör ama sese duyarlı başı en küçük nefes kımıldayışını bile yakalarken yukarıya giden son merdivenin önündeki bu canlı duvarı aşmak zorundasın."
         }
       ],
       "choices": [
@@ -447,7 +707,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Muhafız seni durduramıyor; Başrahip'in sesi taş gövdesinden geliyor. Üç yol var: gücü kırmak, gücünü boşaltmak ya da adını söyleyip iradesini kırmak."
+          "text": "Muhafız hamleni engelleyemiyor ama siyah zırhlı gövde hâlâ merdivenin kalbini kapatıyor. Başrahip'in sesi bu kez doğrudan taş zırhın göğsünden bir kuyu gibi yankılanıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Karşındaki bu eski yolcuyu alt etmenin üç yolu seçiliyor: zırhını kırarak gücüyle baş etmek, kemik bağlarını kesip dayanağını kesmek ya da unutulan gerçek adını okuyup iradesini kırmak."
+        },
+        {
+          "speaker": null,
+          "text": "Granit devin göğsündeki derin çatlaklardan kızıl bir köz ışığı sızıyor. Başrahip bu devasa kabuğun içinden konuşmaya devam ederken hangi zayıf noktasına yüklenip zırhını indireceğine şimdi karar veriyorsun."
         }
       ],
       "choices": [
@@ -460,7 +728,17 @@
           "next_scene_id": "d7_s07_kilic_yolu",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kılıcının kabzasını iki elinle kavrayıp taş zırhın göğsüne doğru öne atılıyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Çeliğin kayaya çarpmasıyla etrafa kıvılcımlar saçılmaya başlıyor."
+            }
+          ]
         },
         {
           "id": "c06_golge",
@@ -471,7 +749,17 @@
           "next_scene_id": "d7_s08_golge_yolu",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Gözlerini taşın devasa kılıcından kaçırıp omuz eklemlerini bağlayan kemik zincirlere odaklıyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Karanlık sütunların arasından dolaşmaya başlıyorsun."
+            }
+          ]
         },
         {
           "id": "c06_ad",
@@ -482,7 +770,17 @@
           "next_scene_id": "d7_s09_ad_yolu",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kılıç sallamak yerine nefesini toplayıp taş zırhın ardındaki unutulmuş isme seslenmeye hazırlanıyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Sahanlıktaki rüzgâr kelimelerinin önüne seriliyor."
+            }
+          ]
         }
       ]
     },
@@ -499,10 +797,43 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Taş zırh kılıcının altında kıvılcım saçıyor. Her darbe seni kendi taş yumruğuna yaklaştırıyor."
+          "text": "Demir kılıcının taş zırha her çarpışında dar sahanlık kıpkırmızı kıvılcımlarla aydınlanıyor; taş kabuğun çatlakları büyüdükçe içeriden küflü kemik, eski ter ve yanık kül kokusu sızıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Dev savaşçının savurduğu her granit yumruk sahanlığın zeminini parçalayarak üstüne yıkılıyor. Kolların acıdan uyuşmaya başlamışken son bir ölümcül hamleyle gövdesindeki çatlağı yarmalı ya da yıllardır bilediğin kılıç ustalığını konuşturmalısın."
         }
       ],
       "choices": [
+        {
+          "id": "c07_sert_kabuk",
+          "text": "Sert Kabuk darbelerinle taş zırhın göğüs eklemini zarsız parçala.",
+          "next_scene_id": "d7_s10_basrahip_son_nefes",
+          "required_flags": [],
+          "required_gold": 0,
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "fate_tokens": 1
+          },
+          "set_flags": [
+            "basrahip_kilic_yolu"
+          ],
+          "required_skills": [
+            "kilic_sert_kabuk"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Altı günlük savaşın öğrettiği taş kıran darbe doğrudan zırhın eklemine iniyor; siyah granit gürleyerek dağılıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Dev beden çökerken içindeki eski ses insan gibi kesik kesik soluk almaya başlıyor."
+            }
+          ]
+        },
         {
           "id": "c07_zirh",
           "text": "Zırhın çatlağına tüm gücünle vur.",
@@ -579,6 +910,16 @@
           "required_gold": 0,
           "set_flags": [
             "basrahip_darya_yolu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Darya",
+              "text": "Sağ eklemine vur, ben sol ayağını düşürüyorum! O koca taş şimdi inecek!"
+            },
+            {
+              "speaker": null,
+              "text": "İki kılıcın aynı anda vurduğu gövde bir çatırtıyla yarılıp devriliyor."
+            }
           ]
         }
       ]
@@ -596,10 +937,43 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Muhafız'ın gövdesine bağlı kemik zincirler tavandan sunağa doğru uzanıyor. Her biri Taş'tan Başrahip'e güç taşıyor. Kesersen güç boşalır."
+          "text": "Taş muhafızın omuzlarından ve dizlerinden duvarlara uzanan kalın kemik zincirleri bu devasa gövdeyi ayakta tutan asıl bağlar gibi gerilmiş. Karanlık sütun gölgelerinin arasından sessizce akıp o zincirlerin zayıf kilidine yaklaşmaya çalışıyorsun."
+        },
+        {
+          "speaker": null,
+          "text": "Granit zırh körlemesine önünü tararken her adımda nefesini kesip taşın titreşimini dinlemek zorundasın. İster doğrudan zincirlere atıl ister elindeki keskin becerileri kullanarak devin tüm dayanağını bir nefeste kes."
         }
       ],
       "choices": [
+        {
+          "id": "c08_golge_yuruyusu",
+          "text": "Gölge Yürüyüşü hızıyla kemik zincirleri tek nefeste kesip boşalt.",
+          "next_scene_id": "d7_s10_basrahip_son_nefes",
+          "required_flags": [],
+          "required_gold": 0,
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "fate_tokens": 1
+          },
+          "set_flags": [
+            "basrahip_golge_yolu"
+          ],
+          "required_skills": [
+            "golge_golge_yuruyusu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Karanlık sütunların arasından tek bir sese bile yol açmadan akıyor, taş gövdeyi tutan üç kemik zinciri birden biçiyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Dayanağı kesilen dev savaşçı sessiz bir gölge yığınına dönerek yere yığılıyor."
+            }
+          ]
+        },
         {
           "id": "c08_zincir",
           "text": "Kemik zincirlerini gölgede kesmeye çalış.",
@@ -674,6 +1048,16 @@
           "required_gold": 0,
           "set_flags": [
             "basrahip_pip_yolu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Pip",
+              "text": "Alt zinciri tutma, kancayı açtım bile! Şimdi yukarısını kopar!"
+            },
+            {
+              "speaker": null,
+              "text": "Pip'in hızlı parmakları kilitleri düşürürken taş zırh sarsılarak çöküyor."
+            }
           ]
         },
         {
@@ -690,6 +1074,16 @@
           ],
           "required_unlocks": [
             "lockpick"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Maymuncuk Yadigârı kemik zincirlerin ortasındaki gizli mandalı ses çıkarmadan açıyor; kolların gücü bir anda boşalıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Dev gövde sahanlığa gök gürültüsü gibi iniyor."
+            }
           ]
         }
       ]
@@ -707,7 +1101,11 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Muhafız'ın göğsündeki taş levhada çok eski bir ad kazılı. Başrahip'in gerçek adı: birinci Yolcu'nun adı. Okursan iradesi kırılır."
+          "text": "Yüzyıllar önce Drakmor'a ilk adımını atan Birinci Yolcu'nun herkesin zihninden silinmiş o gerçek adı, kule rüzgârının içinde ince bir fısıltı gibi titreşiyor. Kendi kendini bu taşın sonsuz koruyucusu ilan eden adamın zırhı bile o sesten ürküyor."
+        },
+        {
+          "speaker": null,
+          "text": "Unvanların, kemik zırhların ve taş maskelerin ardına saklanan gerçek ismi doğru biçimde haykırdığın an karşındaki kibirli irade kırılabilir; ama tereddüt edersen granit yumruk tek vuruşta seni ezecek."
         }
       ],
       "choices": [
@@ -786,6 +1184,16 @@
           "set_flags": [
             "basrahip_marn_yolu",
             "basrahip_adi_okundu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Marn",
+              "text": "Arşivdeki kırık tablette yazıyordu: Adın Arven'di! Taş'ı ilk kuran sendin, unutma!"
+            },
+            {
+              "speaker": null,
+              "text": "O silik isim yankılandığı an taş zırh buz gibi çatlayıp dökülmeye başlıyor."
+            }
           ]
         },
         {
@@ -803,6 +1211,16 @@
           "set_flags": [
             "basrahip_sevra_yolu",
             "basrahip_adi_okundu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Sevra'nın kulaklarına fısıldadığı o yasak ilk yolcu adını taş zırhın yüzüne haykırıyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Koca gövde adını duyunca dizlerinin üstüne çöküp dağılıyor."
+            }
           ]
         },
         {
@@ -820,6 +1238,16 @@
           ],
           "required_skills": [
             "irfan_run_okuyucu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Zırhın göğsüne kazınmış silik Mimar rünlerini çözüp gerçek adını sesli söylüyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Kendi adı taş gövdeden ağır geliyor ve eski yolcu nihayet yere iniyor."
+            }
           ]
         }
       ]
@@ -837,11 +1265,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Muhafız dağılıyor; taş parçaları merdivene saçılıyor. Kör Başrahip'in bedeni yere uzanıyor, yüzü gökyüzüne dönük."
+          "text": "Devasa taş zırh gürleyerek dizlerinin üstüne çöküyor; içindeki eski iskelet ve siyah küller çatlaklardan dökülüp dağılıyor. Ses bir an için o korkunç otoritesini tamamen yitirip titrek, çok yaşlı bir insan fısıltısına dönüyor."
         },
         {
           "speaker": "Başrahip",
-          "text": "Taş susarsa Drakmor'u tutan hiçbir şey kalmaz. Ya dışarıdaki Mimarlar gelir, ya da bu diyar kendi ağırlığıyla çöker. Seçimini yap, Otuz Altıncı!"
+          "text": "Beni... kurtardın mı, yoksa kendin için yer mi açtın? Ben de bir zamanlar bu kuleyi kırıp herkesi kurtaracağımı sanırdım, yolcu. Zirveye çık... ve bana benzeme."
+        },
+        {
+          "speaker": null,
+          "text": "Parçalanan taş gövdeden yükselen ağır toz bulutu yavaşça zemine çökerken yaşlı ses kulenin yüksek kubbesine karışıp dağılıyor. Artık en tepedeki sunakla aranda yalnızca gökyüzüne açılan son taş merdiven kaldı."
         }
       ],
       "choices": [
@@ -878,7 +1310,17 @@
           "next_scene_id": "d7_s11_zirve_merdiveni",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Toz olan taş enkazının arasından son merdivene yöneliyorsun; zirve rüzgârı şimdiden yüzüne çarpıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Mira soluk soluğa yanında tırmanmaya devam ediyor."
+            }
+          ]
         }
       ]
     },
@@ -895,7 +1337,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Zirveye çıkan son merdivenin ortasında bir sahanlık. Mira arkana yaslanmış, yorgun; yaralarını sarıyor. Bir mum yanıyor. Burası son nefes alacağın yer."
+          "text": "Son sarmal merdiven, Kule'nin damını tutan açık gökyüzüne doğru yükseliyor. Adımların ağırlaşırken Mira'nın yüzünün kireç gibi solduğunu, çatlağın içindeki ince çizgiden yorgunluğun sızdığını görüyorsun."
+        },
+        {
+          "speaker": null,
+          "text": "Her basamakta kulenin ağırlığı sanki ikinizin omuzlarına biniyor. Biraz nefeslenip yarasını sarmak ya da son gücünüzle basamakları tırmanmak elinde."
+        },
+        {
+          "speaker": null,
+          "text": "Zirveye açılan soğuk gökyüzü merdiven boşluğunun ucundan beyaz bir ışık şeridi gibi içeri sızıyor. Mira duvardan destek alarak adım atmaya çalışsa da altı günün bütün yorgunluğu omuzlarından ağır ağır taşıyor."
         }
       ],
       "choices": [
@@ -1013,7 +1463,17 @@
           "next_scene_id": "d7_s11b_merdiven_cokusu",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Yukarıdaki açık gökyüzünün aydınlığı sızarken son basamaklara adım atıyorsunuz."
+            },
+            {
+              "speaker": null,
+              "text": "Tam o sırada ayaklarınızın altındaki yaşlı granit birden ikiye yarılıyor."
+            }
+          ]
         }
       ]
     },
@@ -1030,11 +1490,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Zirveye çıkan son merdiven kendi ağırlığına dayanamıyor: basamaklar önünde parça parça kopup boşluğa dökülüyor. Kule titriyor; sanki Taş, geldiğini hissetmiş ve seni içine çekmek yerine dışarı atmak istiyor."
+          "text": "En üst sahanlıktan iki basamak kala taş merdiven keskin bir çatırtıyla yarılarak boşluğa göçüyor; aşağıdaki karanlık kuyu rüzgârla uğulduyor. Mira son anda korkuluk demirine tutunup gözlerini sana dikiyor."
         },
         {
-          "speaker": "Mira",
-          "text": "Atla! Basamağı bekleme, basamak seni beklemiyor!"
+          "speaker": null,
+          "text": "Altında tutunacak hiçbir basamak kalmamış; ya boşluğun üstünden sıçrayacak ya da sarkan halatla kendinizi zirve eşiğine çekeceksin."
+        },
+        {
+          "speaker": null,
+          "text": "Kırılan basamakların taş parçaları derin kuyunun karanlığına dökülürken aşağıdaki soğuk boşluk rüzgârla yukarı çekiyor. Tutunacak tek nokta karşı sahanlığın ucu ve duvardaki eski taş halat halkası."
         }
       ],
       "choices": [
@@ -1164,14 +1628,104 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Kule'nin tepesi gökyüzüne açık devasa bir kubbe. Ortada dönen obsidyen bir küre: Otuz Altı Yüzlü Hüküm. Otuz beş yüzü soluk altınla yanıyor; otuz altıncısı paramparça bir boşluk, siyah bir yara."
+          "text": "Zirve kapısı açıldığında tavanı gökyüzüne açık, dairesel bir salonla karşılaşıyorsun. Duvarlar yerine yüksek kemerler ve her kemerde kırık aynalardan kesilmiş otuz altı büyük levha var; hepsi senin yorgun siluetini farklı açılardan yansıtıyor."
         },
         {
           "speaker": null,
-          "text": "Küre döndükçe salonun duvarlarında yüzlerce gölge dans ediyor; her gölge bir yolcu, her yolcu bir bedel."
+          "text": "Salonun tam merkezindeki sunağın üstünde havada ağır ağır dönen gri, ışık sızdırmaz bir küre duruyor: Hüküm Taşı. Yüzeyindeki sayısız çizginin içinde yalnızca tek bir küçük yüz boş ve çatlak."
+        },
+        {
+          "speaker": "Hüküm Taşı",
+          "text": "Hoş geldin, Otuz Altıncı. Uzun yol bitti. Şimdi eksik kalan son yüzü yerine bırak."
+        },
+        {
+          "speaker": null,
+          "text": "Kırık aynaların paslı çerçevelerinde yankılanan gökyüzü ışığı salonun siyah mermer zeminini gümüş şeritlere bölüyor. Havada dönen gri kürenin çıkardığı ağır, düzenli titreşim bütün kemiklerinin içine kadar işliyor."
         }
       ],
       "choices": [
+        {
+          "id": "c12_ayna_bak",
+          "text": "Salonu çeviren otuz altı kırık aynadaki kendi yüzlerine yakından bak.",
+          "next_scene_id": "d7_s12_hukum_salonu",
+          "required_flags": [],
+          "required_gold": 0,
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "set_flags": [
+            "salon_aynalar_goruldu"
+          ],
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "salon_aynalar_goruldu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Her aynada farklı bir yorgunluk, farklı bir kılıç yarası ama aynı inatçı bakış görünüyor; biri hariç: son ayna şimdilik tamamen boş."
+            },
+            {
+              "speaker": "Hüküm Taşı",
+              "text": "Otuz altıncı ayna henüz biçim almadı. Son çizgiyi kendin çek."
+            }
+          ]
+        },
+        {
+          "id": "c12_yoldas_salon",
+          "text": "Yoldaşınla havada dönen Hüküm Taşı'nın ışığına bak.",
+          "next_scene_id": "d7_s12_hukum_salonu",
+          "required_flags": [],
+          "required_gold": 0,
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "set_flags": [
+            "yoldas_salon_konustu"
+          ],
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "yalniz_yolcu",
+            "yoldas_salon_konustu",
+            "yoldas_kaybedildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Yoldaşın kemerindeki silaha uzanıp sonra duraklıyor: 'Bunu çelik kesmez. Ama ne yaparsan yap yanında duracağım.'"
+            },
+            {
+              "speaker": null,
+              "text": "İki adım ötede kürenin uğultusu kulaklarını dolduruyor."
+            }
+          ]
+        },
+        {
+          "id": "c12_zari_kaldir",
+          "text": "Avucundaki Kader Zarı'nı Hüküm Taşı'na doğru kaldırarak sunağa yürü.",
+          "next_scene_id": "d7_s13_tas_konusur",
+          "required_flags": [],
+          "required_gold": 0,
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "set_flags": [
+            "zar_tasa_kaldirildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Zar havada dönen dev küreye yaklaştıkça kendi kendine yükselip ısınmaya başlıyor; aralarında görünmez bir tel geriliyor."
+            },
+            {
+              "speaker": "Hüküm Taşı",
+              "text": "Parçam bana geri geldi. Şimdi hükmü dinle."
+            }
+          ]
+        },
         {
           "id": "c12_yaklas",
           "text": "Kürenin karşısına geç.",
@@ -1197,12 +1751,16 @@
       "skip_scene_drain": true,
       "dialogue": [
         {
-          "speaker": "Hüküm",
-          "text": "Bir yüz eksik. Bedeli öde, sis çekilsin, diyar yaşasın."
+          "speaker": null,
+          "text": "Hüküm Taşı'nın sesi dudaksız, kulaksız bir yankı gibi kafatasının tam içinde çınlıyor; bütün duvarlar sözcüklerle titreşiyor."
+        },
+        {
+          "speaker": "Hüküm Taşı",
+          "text": "Yedi gün boyu yaptığın seçimler bu salonun tartısında toplandı. Bir kişiyi kurban edip döngüyü sürdür ki Drakmor ayakta kalsın. Kardeşin senin yerine geldi; ama son hüküm daima zarı atana aittir."
         },
         {
           "speaker": null,
-          "text": "Ses senin ve Mira'nın seslerinin karışımı: biri yalvarıyor, öbürü emrediyor. Küre bir ayna tutuyor; aynada yedi kez yaşadığın yedi gün üst üste biniyor."
+          "text": "Kürenin otuz beş yüzündeki parıltı tek tek sönüp yeniden yanıyor; sanki geçmişte kırılmış bütün yolcular aynı anda ağzını açıp aynı soruyu soruyor. Ayaklarının altındaki taş giderek soğuyor, son karar anı yaklaşıyor."
         }
       ],
       "choices": [
@@ -1304,11 +1862,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Mira bir adım öne çıkıyor, elini çatlak yanağına koyuyor. Gözleri sana kaldırmadan konuşuyor."
+          "text": "Mira sunağın iki adım berisinde duruyor; çatlak yüzü dönen Taş'ın gümüş ışığında neredeyse saydam görünüyor. Göğsünden derin bir nefes alıp elindeki küçük izi sana uzatıyor."
         },
         {
           "speaker": "Mira",
-          "text": "Ne yaparsan yap, seni suçlamayacağım. Yedi kez denedim; sekizinci olmayacak. Ya biter, ya biz bitiriliriz."
+          "text": "Bu benim değil, senin kararın olacak. Artık arkanda saklanmayacağım. Taş'ın karşısına yalnız çık ya da son kez sesimi duy."
+        },
+        {
+          "speaker": null,
+          "text": "Mira kırık ayna ışığının altında kendi yüzündeki eski çatlağa son kez dokunup elini indiriyor. Altı gündür süren arayış, kaçış ve kavuşma bu sade, duru sözlerin ardından sunaktaki karara bağlanacak."
         }
       ],
       "choices": [
@@ -1347,7 +1909,17 @@
             "yoldas_darya"
           ],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Kılıcı seninle birlikte buraya kadar yürütmüş; onun da son sözünü duymayı hak ediyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Sunak ışığı Darya'nın zırhındaki eski izlere vururken ona doğru dönüyorsun."
+            }
+          ]
         },
         {
           "id": "c14_yoldas_pip",
@@ -1360,7 +1932,17 @@
             "yoldas_pip"
           ],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Bu küçük hırsız en kilitli kapıdan bile senin için geçti. Son bir kez dinle onu."
+            },
+            {
+              "speaker": null,
+              "text": "Pip sunağın kenarından başını kaldırıp gülümsüyor."
+            }
+          ]
         },
         {
           "id": "c14_yoldas_marn",
@@ -1373,7 +1955,17 @@
             "yoldas_marn"
           ],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Bütün yalanları geride bırakıp gerçeği defterine yazmış. Son sözünü duy."
+            },
+            {
+              "speaker": null,
+              "text": "Marn gözlüklerini çıkarıp dönen Taş'a doğru bakıyor."
+            }
+          ]
         },
         {
           "id": "c14_sunaga",
@@ -1389,6 +1981,16 @@
             "yoldas_darya",
             "yoldas_pip",
             "yoldas_marn"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Mira",
+              "text": "Bu yolun başından beri tek başınaydın, şimdi tek başına hükmü ver. Senin yanındayım."
+            },
+            {
+              "speaker": null,
+              "text": "Sunağın siyah eşiğine doğru yalnız ama kararlı adımlarla yürüyorsun."
+            }
           ]
         }
       ]
@@ -1406,7 +2008,11 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Kürenin altında, yorgun yüzlerle, sağ kalanlar duruyor. Hepsinin gözlerinde aynı şey: ne olursa olsun, buradayım."
+          "text": "Sarmal merdivenden son olarak seninle birlikte zirveye çıkan gölge, dönen Hüküm Taşı'nın soğuk gümüş ışığı altında soluk soluğa duraklıyor. Yedi gün boyunca yan yana geçtiğiniz ölüm tuzaklarından, açlıktan ve ihanet sınavlarından sonra artık ikinizin arasında saklı tek bir söz bile kalmamış."
+        },
+        {
+          "speaker": null,
+          "text": "Yoldaşın kılıcını veya yıpranmış çantasını hafifçe yere bırakıp başını kaldırıyor; vereceğin son karanlık ya da aydınlık kararın gölgesinde bile seninle aynı tarafta durmaya hazır olduğunu bakışlarıyla söylüyor."
         }
       ],
       "choices": [
@@ -1485,7 +2091,17 @@
           "next_scene_id": "d7_s16_sunak_tepkisi",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Yoldaşınla kısa bir baş selamıyla anlaşıp Hüküm Taşı'nın soğuk sunağına yaklaşıyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Cebindeki bütün işaretler sunağın ışığında titremeye başlıyor."
+            }
+          ]
         }
       ]
     },
@@ -1502,7 +2118,11 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Sunağa yaklaştığında Kader Zarı avucunda delirmiş gibi atıyor. Varsa topladığın kemik parçaları soğuk bir nabız gibi atıyor."
+          "text": "Siyah taş sunağın cilalı eşiğine yaklaştığın an cebindeki, çantandaki ve avucunun içindeki her kadim işaret aynı anda kıpırdanıyor. Soğuk taş gövde kendi kayıp parçalarını tanımış gibi uğulduyor; gökyüzünden süzülen rüzgâr bile salonun ortasında duruluyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kader Zarı avucunda parlak altın bir sıcaklık yayarken yolculuk boyunca topladığın bütün kemik ve anı izleri havada ağır ağır dönen kürenin hızını yavaşlatmaya başlıyor."
         }
       ],
       "choices": [
@@ -1586,7 +2206,17 @@
           "next_scene_id": "d7_s17_son_karar",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Bütün yol boyu topladığın hatıralar, yaralar ve tanıklıklarla son karar noktasının eşiğinde duruyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Dönen kürenin sesi şimdi bütün salonu dolduruyor."
+            }
+          ]
         }
       ]
     },
@@ -1603,11 +2233,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Salon sessiz. Mira seni izliyor, yoldaşların seni izliyor, küre seni izliyor. Yedi gün, yedi karar, yedi sınav. Hepsinin toplamı bu an."
+          "text": "Salon derin bir sessizliğe bürünüyor. Mira gözlerini kırpmadan sana bakıyor, bugüne dek attığın her adım ve taşıdığın her iz taş zeminde son şeklini alıyor; dönen küre kararını bekliyor."
         },
         {
           "speaker": "Kendi Sesin",
-          "text": "Dört yol. Bir tanesi sadece sana ait."
+          "text": "Önünde dört ayrı hüküm yolu açılıyor. Biri yalnızca geçmişinin ve cesaretinin iziyle senin olacak."
+        },
+        {
+          "speaker": null,
+          "text": "Kırık aynaların içindeki bütün soluk yansımalar kıpırtısız kalmış, yalnızca sunağın önündeki senin nefesin duyuluyor. Vereceğin hüküm yalnızca kendi canını değil, Drakmor'un yarınını ve kardeşinin kaderini de sonsuza dek yazacak."
         }
       ],
       "choices": [
@@ -1654,6 +2288,16 @@
           "forbidden_flags": [
             "gaddar_secim_koru",
             "gaddar_secim_vael"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Taş Maske ve kardeşinden kalan kemik tespih parçası sunağa koyulur koyulmaz küre sarsılıyor; merhametin iradenle birleşiyor."
+            },
+            {
+              "speaker": null,
+              "text": "Hüküm Taşı son bir irade sınavı için kendi ışığını üzerine doğrultuyor."
+            }
           ]
         },
         {
@@ -1674,6 +2318,16 @@
             "gaddar_secim_koru",
             "gaddar_secim_vael",
             "tespih_parcasi_alindi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kendi yazdığın günlükle Taş Maske sunağa indiğinde geçmiş döngünün zinciri çözülmeye başlıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Küre son iradeni tartmak üzere dönmeyi yavaşlatıyor."
+            }
           ]
         },
         {
@@ -1695,6 +2349,16 @@
             "gaddar_secim_vael",
             "tespih_parcasi_alindi",
             "kule_gunlugu_bulundu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kül Müridinin sakladığı beyaz kemik parçasıyla Taş Maske sunağa temas ettiği an eski hüküm halkası sarsılıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Küre kendi iradeni ispatlaman için son ışığını üzerine tutuyor."
+            }
           ]
         },
         {
@@ -1717,6 +2381,16 @@
             "tespih_parcasi_alindi",
             "kule_gunlugu_bulundu",
             "murit_kemik_parcasi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Masum bir elin sakladığı o küçük kemik izi merhametinle birleşip Taş'ın soğuk yüzeyini eritiyor."
+            },
+            {
+              "speaker": null,
+              "text": "Dönen küre yavaşlayıp son irade sınavını önüne açıyor."
+            }
           ]
         },
         {
@@ -1740,6 +2414,16 @@
             "kule_gunlugu_bulundu",
             "murit_kemik_parcasi",
             "cocugun_kemik_parcasi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Batık Şapel'den çıkardığın eski parşömenle Taş Maske birleşince unutulan bütün yeminler çözülüyor."
+            },
+            {
+              "speaker": null,
+              "text": "Son eşiği aşmak için iradeni Taş'ın önüne koyuyorsun."
+            }
           ]
         },
         {
@@ -1764,6 +2448,16 @@
             "murit_kemik_parcasi",
             "cocugun_kemik_parcasi",
             "sapel_parsomeni_alindi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Arşiv tabletlerinden çözdüğün kadim gerçekle Taş Maske sunağı aydınlatıyor; döngünün büyüsü dağılmaya başlıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Küre kendi sonunu görmek için son irade sınavını başlatıyor."
+            }
           ]
         },
         {
@@ -1789,6 +2483,16 @@
             "cocugun_kemik_parcasi",
             "sapel_parsomeni_alindi",
             "arsiv_gercegi_cozuldu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Otuz altıncı heykelin kaidesinden aldığın parça sunaktaki yerini bulduğu an taş çatırdıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Artık yalnızca kendi iradeni kanıtlayıp Drakmor'u özgür bırakmak kalıyor."
+            }
           ]
         },
         {
@@ -1804,7 +2508,17 @@
             "yoldas_sadik"
           ],
           "required_gold": 0,
-          "set_flags": []
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Sadık yoldaşın ve Mira'nın birleşen kemik anahtarı Taş'ın arkasına saklanmış gerçek Kafes'i aydınlatıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Üçünüz birlikte bu laneti yalnız kapatmaya değil, tamamen kırmaya yürüyorsunuz."
+            }
+          ]
         },
         {
           "id": "c17_kafes_run",
@@ -1821,6 +2535,19 @@
           "set_flags": [],
           "required_skills": [
             "irfan_run_okuyucu"
+          ],
+          "forbidden_flags": [
+            "yoldas_sadik"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "İrfan rün bilginle kemik anahtarı birleştirdiğin an Hüküm Taşı'nın arkasındaki Mimar kilidi görünür oluyor."
+            },
+            {
+              "speaker": null,
+              "text": "Kader Zarı elinde bambaşka bir ışığa bürünürken Kafes sınavına giriyorsun."
+            }
           ]
         }
       ]
@@ -1838,7 +2565,11 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Kemikler Zar'ın etrafında dönüyor; küre titriyor. Bu son hamle: ya kafes çatlar ya sen. Zar avucunda erimeye başlıyor."
+          "text": "Bir araya getirdiğin üç kemik kıymığını ve Arşiv'den söktüğün İrfan rün bilgisini havada dönen kürenin tam kalbine doğrulttuğun an sunağın siyah granit tabanı derinden çatlamaya başlıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Yüzyıllardır Drakmor'u boğan görünmez Kafes ilk kez yerinden sarsılıyor; uzak ufku kapatan kurşuni sınır sisi parçalanmak üzere titrerken Kader Zarı en son ve en büyük sınavını başlatıyor."
         }
       ],
       "choices": [
@@ -1926,7 +2657,11 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Zar'ı sunağın kenarına vuruyorsun; kemik parçalara ayrılıyor, ama küre hâlâ dönüyor. Taş son bir kez direniyor: iradeni tartıyor."
+          "text": "Kule Maskesi ile yolculuk boyunca biriktirdiğin merhamet kanıtları sunağın taş yüzeyinde tek bir aydınlık çizgide birleşiyor. Zarının hilelerine ya da sahte vaatlere değil, kendi çıplak iradene ve kurtardığın bütün hayatların ağırlığına güveniyorsun."
+        },
+        {
+          "speaker": null,
+          "text": "Hüküm Taşı son bir kez bütün gücüyle seni tartmak için kör edici parıltısını artırıyor; ayakta kalabilirsen döngünün kilidi kırılacak ve Drakmor kendi sabahına uyanacak."
         }
       ],
       "choices": [
@@ -2086,7 +2821,7 @@
         },
         {
           "speaker": null,
-          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Huzurlu, acı-tatlı, kesin bir kapanış."
+          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Rüzgâr ilk kez hiçbir isim çağırmadan, yalnızca yağmurun ve taze toprağın kokusunu taşıyor."
         }
       ],
       "choices": []
@@ -2326,7 +3061,7 @@
         },
         {
           "speaker": null,
-          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Huzurlu, acı-tatlı, kesin bir kapanış."
+          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Rüzgâr ilk kez hiçbir isim çağırmadan, yalnızca yağmurun ve taze toprağın kokusunu taşıyor."
         }
       ],
       "choices": []
@@ -2356,7 +3091,7 @@
         },
         {
           "speaker": null,
-          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Huzurlu, acı-tatlı, kesin bir kapanış."
+          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Rüzgâr ilk kez hiçbir isim çağırmadan, yalnızca yağmurun ve taze toprağın kokusunu taşıyor."
         }
       ],
       "choices": []
@@ -2386,7 +3121,7 @@
         },
         {
           "speaker": null,
-          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Huzurlu, acı-tatlı, kesin bir kapanış."
+          "text": "Zar artık sadece sessiz bir kemik parçası. Avucunda ağırlığı yok. Drakmor'un laneti, büyüsü, kıtlığı bitti. Rüzgâr ilk kez hiçbir isim çağırmadan, yalnızca yağmurun ve taze toprağın kokusunu taşıyor."
         }
       ],
       "choices": []
@@ -2499,6 +3234,10 @@
         {
           "speaker": null,
           "text": "Kule seni dinliyor. Yedi gün boyunca verdiğin her söz, her bıraktığın kişi, her taşıdığın yük bir anda tek bir sesin içinde birikiyor. O ses, bundan sonra olacak her şeyin kaynağı."
+        },
+        {
+          "speaker": null,
+          "text": "Zirvenin dondurucu rüzgârı bir anlığına tamamen susuyor; Hüküm Taşı'nın önündeki taş sunakta verdiğin karar artık geri döndürülemez bir gerçeğe dönüşmek üzere. Gözlerini açtığında son yankının nereye ulaştığını göreceksin."
         }
       ],
       "choices": [

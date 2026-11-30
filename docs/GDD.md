@@ -49,8 +49,8 @@ Kader Jetonu, oyuncunun kötü gelen bir zar sonucuna doğrudan müdahale etmesi
 ### 3.2. Müdahale Türleri
 
 1. **Yeniden At (`reroll`):** Mevcut `d36` zarını tamamen iptal eder ve `1–36` arasında yeni bir zar atar.
-2. **+4 Müdahale (`nudge_plus_4`):** Mevcut zar değerine `+4` ekler. Sonuç `36` tavanında sabitlenir (`clamp(1, 36)`).
-3. **-4 Müdahale (`nudge_minus_4`):** Mevcut zar değerinden `-4` çıkarır. Sonuç `1` tabanında sabitlenir (`clamp(1, 36)`). *(Belirli lanet veya ters zar senaryolarında düşük değer avantajı sağlamak ya da mevcut sonucu kaydırmak için mevcuttur.)*
+2. **+4 Müdahale (`nudge_plus_4`):** Mevcut zar değerine `+4` ekler (*Zarı Bük* yeteneği ile `+6`). Sonuç `36` tavanında sabitlenir (`clamp(1, 36)`).
+*(Not: Motor geriye dönük uyumluluk için `nudge_minus_4` aksiyonunu barındırsa da kullanıcı arayüzünden işlevsiz bir tuzak olmaması için `-4` müdahale seçeneği kaldırılmıştır.)*
 
 ---
 
@@ -161,17 +161,17 @@ Her gün tamamlandığında yeni güne geçmeden önce **Kamp Ateşi** açılır
 | :--- | :--- | :--- | :--- |
 | **Kılıç** | *Sert Kabuk*: çatışma/tuzak hasarı -3 | *Kanlı Azim*: Can <%40 iken `combat` zarlarına +3 | *Ölüme Meydan Oku*: oyunda 1 kez Can 0 olunca 20 Can ile hayatta kal |
 | **Gölge** | *Keskin Göz*: kazanılan altın +%50 | *Hileli Bilek*: günde 1 ücretsiz zar yeniden atma | *Gölge Yürüyüşü*: `stealth` zarında 1–6 Felaket → 7–15 Kötü Talih |
-| **İrfan** | *Kaderin Nabzı*: maks. Jeton 7, gün başında +1 Jeton | *Rün Okuyucu*: `required_skills` ile antik/lanetli seçenekler | *Zarı Bük*: Jeton müdahalesi +4/-4 yerine +6/-6 |
+| **İrfan** | *Kaderin Nabzı*: maks. Jeton 7, gün başında +1 Jeton | *Rün Okuyucu*: `required_skills` ile antik/lanetli seçenekler | *Zarı Bük*: Jeton müdahalesi +4 yerine +6 |
 
 ### 8.4. Zar Bonusları (`dice_tag`)
-Zarlı seçimler isteğe bağlı bir **zar etiketi** taşır: `combat`, `stealth`, `lore`, `social`, `survival`, `trap`. Etiketli zarda aşağıdaki pasif bonuslar **otomatik toplanıp** d36 sonucuna eklenir (`clamp(1, 36)`):
+Zarlı seçimler isteğe bağlı bir **zar etiketi** taşır: `combat`, `stealth`, `lore`, `social`, `survival`, `trap`. Etiketli zarda aşağıdaki pasif bonuslar **otomatik toplanıp** d36 sonucuna eklenir (toplam pasif bonus en fazla `+4` tavanıyla sınırlandırılır, `clamp(1, 36)`):
 - **Ekipman:** kuşanılmış eşyanın etiket bonusu.
 - **Yoldaş (+2):** Darya → `combat`, Pip → `stealth`, Marn → `lore`.
 - **Yetenek:** Kanlı Azim (`combat`, Can <%40).
 
 Etiketsiz zarlar (şans oyunları, eski içerik) yalnızca ham d36 ile çözülür. Hasar azaltma (zırh + Sert Kabuk) yalnızca `combat`/`trap` etiketli zarların Can kayıplarına uygulanır. Seçim düğmesi toplam bonusu gösterir (`[d36 Zar At · +4 Bonus]`); `DiceOverlay` her kaynağı ve toplamı (`Zar 14 + Bonus 4 = 18`) listeler.
 
-Sıra: **d36 → + bonus → (Gölge Yürüyüşü) → Kader Jetonu müdahalesi (±4/±6) → sonuç bandı.** Atış başına en fazla 1 Jeton kuralı değişmez; Hileli Bilek yeniden atışı Jetondan bağımsızdır.
+Sıra: **d36 → + bonus (maks +4) → (Gölge Yürüyüşü) → Kader Jetonu müdahalesi (+4/+6) → sonuç bandı.** Atış başına en fazla 1 Jeton kuralı değişmez; Hileli Bilek yeniden atışı Jetondan bağımsızdır.
 
 ---
 

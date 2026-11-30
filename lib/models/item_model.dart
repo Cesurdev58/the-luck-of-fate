@@ -135,22 +135,31 @@ class ItemModel {
   String get effectSummary {
     final parts = <String>[];
     if (kind == ItemKind.consumable) {
-      if (effect.health != 0)
+      if (effect.health != 0) {
         parts.add('${effect.health > 0 ? '+' : ''}${effect.health} Can');
-      if (effect.hunger != 0)
+      }
+      if (effect.hunger != 0) {
         parts.add('${effect.hunger > 0 ? '+' : ''}${effect.hunger} Tokluk');
-      if (effect.thirst != 0)
+      }
+      if (effect.thirst != 0) {
         parts.add('${effect.thirst > 0 ? '+' : ''}${effect.thirst} Susuzluk');
+      }
     }
     tagBonuses.forEach(
       (t, v) => parts.add('${DiceTags.label(t)} zarlarına +$v'),
     );
-    if (damageReduction > 0)
+    if (damageReduction > 0) {
       parts.add('Çatışma/tuzak hasarı -$damageReduction');
-    if (maxFateBonus > 0) parts.add('Maks. Jeton +$maxFateBonus');
-    if (unlockTags.isNotEmpty) parts.add('Özel kilit açar');
-    if (kind == ItemKind.bag)
+    }
+    if (maxFateBonus > 0) {
+      parts.add('Maks. Jeton +$maxFateBonus');
+    }
+    if (unlockTags.isNotEmpty) {
+      parts.add('Özel kilit açar');
+    }
+    if (kind == ItemKind.bag) {
       parts.add('${BagTier.fromLevel(bagTier).slots} slot');
+    }
     return parts.join(' · ');
   }
 }

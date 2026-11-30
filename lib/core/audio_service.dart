@@ -125,17 +125,76 @@ class PlatformAudioBackend implements AudioBackend {
   int _next = 0;
 
   AudioPlayer? _ambient;
+  Ambient? _activeAmbient;
   double _ambientVolume = 0;
   bool _ambientPlaying = false;
   int _ambientOp = 0;
 
   AudioPlayer? _bgm;
+  BgmTrack? _activeBgmTrack;
   double _bgmVolume = 0;
   bool _bgmPlaying = false;
   int _bgmOp = 0;
 
+  double _bgmScale = 1.0;
+  double _ambientScale = 1.0;
+  double _sfxScale = 1.0;
+
   Set<String>? _knownAssets;
   bool _contextConfigured = false;
+
+  double _scaledBgm(BgmTrack track) => (track.volume * _bgmScale).clamp(0.0, 1.0);
+  double _scaledAmbient(Ambient ambient) =>
+      (ambient.volume * _ambientScale).clamp(0.0, 1.0);
+  double _scaledSfx(Sfx sfx) => (sfx.volume * _sfxScale).clamp(0.0, 1.0);
+
+  /// BGM, ortam sesi ve SFX kanal ses çarpanlarını (`0.0..1.0`) günceller.
+  Future<void> setChannelVolumes({
+    double? bgm,
+    double? ambient,
+    double? sfx,
+  }) async {
+    if (bgm != null) {
+      _bgmScale = bgm.clamp(0.0, 1.0);
+      if (_bgmPlaying && _bgm != null && _activeBgmTrack != null) {
+        final target = _scaledBgm(_activeBgmTrack!);
+        _bgmVolume = target;
+        await _bgm!.setVolume(target);
+      }
+    }
+    if (ambient != null) {
+      _ambientScale = ambient.clamp(0.0, 1.0);
+      if (_ambientPlaying && _ambient != null && _activeAmbient != null) {
+        final target = _scaledAmbient(_activeAmbient!);
+        _ambientVolume = target;
+        await _ambient!.setVolume(target);
+      }
+    }
+    if (sfx != null) {
+      _sfxScale = sfx.clamp(0.0, 1.0);
+    }
+  }
+
+  /// Tüm alt `AudioPlayer` örneklerini durdurup bellekten temizler.
+  Future<void> dispose() async {
+    ++_ambientOp;
+    ++_bgmOp;
+    for (final p in _pool) {
+      await p.dispose();
+    }
+    _pool.clear();
+    _next = 0;
+    await _ambient?.dispose();
+    _ambient = null;
+    _activeAmbient = null;
+    _ambientPlaying = false;
+    _ambientVolume = 0;
+    await _bgm?.dispose();
+    _bgm = null;
+    _activeBgmTrack = null;
+    _bgmPlaying = false;
+    _bgmVolume = 0;
+  }
 
   Future<void> _ensureAudioContext() async {
     if (_contextConfigured) {
@@ -271,7 +330,7 @@ class PlatformAudioBackend implements AudioBackend {
     await _ensureAudioContext();
     final player = await _acquireSfxPlayer();
     await player.stop();
-    await player.play(AssetSource(path), volume: sfx.volume);
+    await player.play(AssetSource(path), volume: _scaledSfx(sfx));
   }
 
   @override
@@ -310,6 +369,7 @@ class PlatformAudioBackend implements AudioBackend {
       return;
     }
 
+    _activeAmbient = ambient;
     _ambientVolume = 0;
     await player.play(AssetSource(path), volume: 0);
     _ambientPlaying = true;
@@ -317,7 +377,7 @@ class PlatformAudioBackend implements AudioBackend {
     await _fadeVolume(
       player: player,
       from: 0,
-      to: ambient.volume,
+      to: _scaledAmbient(ambient),
       duration: _halfFade,
       isCancelled: cancelled,
       onVolume: (v) => _ambientVolume = v,
@@ -387,6 +447,7 @@ class PlatformAudioBackend implements AudioBackend {
       return;
     }
 
+    _activeBgmTrack = track;
     _bgmVolume = 0;
     await player.play(AssetSource(path), volume: 0);
     _bgmPlaying = true;
@@ -394,7 +455,7 @@ class PlatformAudioBackend implements AudioBackend {
     await _fadeVolume(
       player: player,
       from: 0,
-      to: track.volume,
+      to: _scaledBgm(track),
       duration: _halfFade,
       isCancelled: cancelled,
       onVolume: (v) => _bgmVolume = v,
@@ -440,7 +501,7 @@ class AudioService extends ChangeNotifier {
 
   static AudioBackend _defaultBackend() {
     try {
-      if (kIsWeb || Platform.environment.containsKey('FLUTTER_TEST')) {
+      if (!kIsWeb && Platform.environment.containsKey('FLUTTER_TEST')) {
         return const NoopAudioBackend();
       }
       return PlatformAudioBackend();
@@ -588,6 +649,26 @@ class AudioService extends ChangeNotifier {
   Future<void> stopBgm() async {
     _desiredBgm = null;
     await _safe(_backend.stopBgm);
+  }
+
+  /// Kanal ses seviyelerini (`0.0..1.0`) günceller (yalnızca [PlatformAudioBackend]).
+  Future<void> setChannelVolumes({
+    double? bgm,
+    double? ambient,
+    double? sfx,
+  }) async {
+    final b = _backend;
+    if (b is PlatformAudioBackend) {
+      await _safe(() => b.setChannelVolumes(bgm: bgm, ambient: ambient, sfx: sfx));
+    }
+  }
+
+  /// Oynatıcı kaynaklarını temizler (yalnızca [PlatformAudioBackend]).
+  Future<void> disposePlayers() async {
+    final b = _backend;
+    if (b is PlatformAudioBackend) {
+      await _safe(b.dispose);
+    }
   }
 
   Future<void> _safe(Future<void> Function() action) async {

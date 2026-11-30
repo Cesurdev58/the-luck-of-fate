@@ -9,6 +9,7 @@ import '../../core/game_state.dart';
 import '../../core/save_service.dart';
 import '../../core/story_repository.dart';
 import '../game_screen/game_screen.dart';
+import '../settings/settings_dialog.dart';
 import '../widgets/d36_die.dart';
 import '../../core/audio_service.dart';
 import '../../core/scene_audio.dart';
@@ -62,11 +63,156 @@ class _MainMenuScreenState extends State<MainMenuScreen>
     }
   }
 
-  Future<void> _start({required bool resume}) async {
+  Future<bool> _confirmOverwrite() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      barrierColor: Colors.black87,
+      builder: (dialogContext) => AlertDialog(
+        key: const Key('new_game_confirm_dialog'),
+        backgroundColor: AppColors.charcoal,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: const BorderSide(color: AppColors.gold, width: 1.5),
+        ),
+        title: const Text(
+          'Yeni Yolculuğa Başla',
+          style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w800),
+        ),
+        content: const Text(
+          'Mevcut yolculuğun silinecek. Yeni bir yolculuğa başlamak istiyor musun?',
+          style: TextStyle(color: AppColors.parchment),
+        ),
+        actions: [
+          TextButton(
+            key: const Key('new_game_cancel'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text(
+              'Vazgeç',
+              style: TextStyle(color: AppColors.parchmentDim),
+            ),
+          ),
+          FilledButton(
+            key: const Key('new_game_confirm'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Yeni Başlat'),
+          ),
+        ],
+      ),
+    );
+    return ok == true;
+  }
+
+  Future<void> _openSaveSlots() async {
     if (_loading) {
       return;
     }
     AudioService.instance.playSfx(Sfx.uiClick);
+    var slots = await widget.saveService.listSlots();
+    var active = await widget.saveService.getActiveSlot();
+    if (!mounted) {
+      return;
+    }
+    await showDialog<void>(
+      context: context,
+      barrierColor: Colors.black87,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          return AlertDialog(
+            key: const Key('save_slots_dialog'),
+            backgroundColor: AppColors.charcoal,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+              side: const BorderSide(color: AppColors.gold, width: 1.8),
+            ),
+            title: const Text(
+              'Kayıt Yuvaları',
+              style: TextStyle(
+                color: AppColors.gold,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            content: SizedBox(
+              width: 380,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < slots.length; i++)
+                      _SaveSlotCard(
+                        index: i,
+                        info: slots[i],
+                        isActive: i == active,
+                        onContinue: slots[i] == null
+                            ? null
+                            : () {
+                                Navigator.of(dialogContext).pop();
+                                _start(resume: true, slot: i);
+                              },
+                        onStartNew: () async {
+                          if (slots[i] != null) {
+                            await widget.saveService.setActiveSlot(i);
+                            if (!await _confirmOverwrite()) {
+                              return;
+                            }
+                          }
+                          if (!dialogContext.mounted) return;
+                          Navigator.of(dialogContext).pop();
+                          _start(resume: false, slot: i, skipConfirm: true);
+                        },
+                        onDelete: slots[i] == null
+                            ? null
+                            : () async {
+                                await widget.saveService.clear(slot: i);
+                                slots = await widget.saveService.listSlots();
+                                active = await widget.saveService.getActiveSlot();
+                                setDialogState(() {});
+                                await _refreshSave();
+                              },
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: const Text(
+                  'Kapat',
+                  style: TextStyle(color: AppColors.parchmentDim),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _start({
+    required bool resume,
+    int? slot,
+    bool skipConfirm = false,
+  }) async {
+    if (_loading) {
+      return;
+    }
+    AudioService.instance.playSfx(Sfx.uiClick);
+    if (slot != null) {
+      await widget.saveService.setActiveSlot(slot);
+    }
+    if (!resume && !skipConfirm) {
+      final hasExisting = await widget.saveService.hasSave();
+      if (hasExisting) {
+        if (!mounted) return;
+        final confirmed = await _confirmOverwrite();
+        if (!confirmed) {
+          return;
+        }
+      }
+    }
+    if (!mounted) {
+      return;
+    }
     setState(() => _loading = true);
     try {
       final state = GameState();
@@ -97,6 +243,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
             saveService: widget.saveService,
             repository: widget.repository,
             resumeChapterEnd: chapterEnd,
+            stopAudioOnDispose: false,
           ),
         ),
       );
@@ -206,6 +353,12 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                         ),
                         const SizedBox(height: 12),
                         _MenuButton(
+                          buttonKey: const Key('save_slots_button'),
+                          label: 'Kayıt Yuvaları',
+                          onPressed: _loading ? null : _openSaveSlots,
+                        ),
+                        const SizedBox(height: 12),
+                        _MenuButton(
                           label: 'Kader Kuralları (Nasıl Oynanır)',
                           onPressed: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
@@ -231,7 +384,38 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                   ),
                 ),
               ),
-              const Positioned(top: 8, right: 8, child: SoundToggleButton()),
+              Positioned(
+                top: 8,
+                right: 8,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Tooltip(
+                      message: 'Ayarlar',
+                      child: Material(
+                        color: AppColors.obsidian,
+                        shape: const CircleBorder(
+                          side: BorderSide(color: AppColors.gold, width: 1.4),
+                        ),
+                        child: InkWell(
+                          key: const Key('settings_button'),
+                          customBorder: const CircleBorder(),
+                          onTap: () => showSettingsDialog(context),
+                          child: const SizedBox(
+                            width: 34,
+                            height: 34,
+                            child: Center(
+                              child: Text('⚙', style: TextStyle(fontSize: 17, color: AppColors.gold)),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const SoundToggleButton(),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -242,11 +426,13 @@ class _MainMenuScreenState extends State<MainMenuScreen>
 
 class _MenuButton extends StatelessWidget {
   const _MenuButton({
+    this.buttonKey,
     required this.label,
     required this.onPressed,
     this.primary = false,
   });
 
+  final Key? buttonKey;
   final String label;
   final VoidCallback? onPressed;
   final bool primary;
@@ -265,6 +451,7 @@ class _MenuButton extends StatelessWidget {
           side: const BorderSide(color: AppColors.gold, width: 1.6),
         ),
         child: InkWell(
+          key: buttonKey,
           onTap: onPressed,
           borderRadius: BorderRadius.circular(4),
           child: Padding(
@@ -281,6 +468,92 @@ class _MenuButton extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _SaveSlotCard extends StatelessWidget {
+  const _SaveSlotCard({
+    required this.index,
+    required this.info,
+    required this.isActive,
+    required this.onContinue,
+    required this.onStartNew,
+    required this.onDelete,
+  });
+
+  final int index;
+  final SaveSlotInfo? info;
+  final bool isActive;
+  final VoidCallback? onContinue;
+  final VoidCallback onStartNew;
+  final VoidCallback? onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: Key('save_slot_$index'),
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: AppColors.obsidian,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: isActive ? AppColors.gold : AppColors.goldDim,
+          width: isActive ? 1.5 : 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'Yuva ${index + 1}${isActive ? ' (Etkin)' : ''}',
+            style: const TextStyle(
+              color: AppColors.gold,
+              fontWeight: FontWeight.w800,
+              fontSize: 13.5,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            info == null
+                ? 'Boş yuva'
+                : '${info!.day}. Gün · Can ${info!.health} · ${info!.gold} Altın'
+                    '${info!.companionName != null ? ' · ${info!.companionName}' : ''}',
+            style: const TextStyle(
+              color: AppColors.parchmentDim,
+              fontSize: 12,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              if (onContinue != null)
+                FilledButton(
+                  key: Key('slot_continue_$index'),
+                  onPressed: onContinue,
+                  child: const Text('Devam Et'),
+                ),
+              OutlinedButton(
+                key: Key('slot_new_$index'),
+                onPressed: onStartNew,
+                child: Text(info == null ? 'Bu Yuvada Başla' : 'Yeni Başlat'),
+              ),
+              if (onDelete != null)
+                TextButton(
+                  key: Key('slot_delete_$index'),
+                  onPressed: onDelete,
+                  child: const Text(
+                    'Sil',
+                    style: TextStyle(color: AppColors.bloodBright),
+                  ),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -335,7 +608,7 @@ class RulesScreen extends StatelessWidget {
                 '3 jetonla başlarsın (temel sınır 5; yetenek ve tılsımlarla 8\'e çıkabilir).',
                 'Her atışta yalnızca 1 jeton harcayabilirsin.',
                 'Yeniden At: zarı iptal edip yeniden atar.',
-                '+4 Ekle / -4 Çıkar: sonucu kaydırır (Zarı Bük yeteneğiyle +6 / -6).',
+                '+4 Ekle: sonucu yükseltir (Zarı Bük yeteneğiyle +6; pasif zar bonusu en fazla +4 tavanlıdır).',
               ]),
               section('❤️ Hayatta Kalma', const [
                 'Can, Tokluk ve Susuzluk 100 ile başlar; Altın 50.',

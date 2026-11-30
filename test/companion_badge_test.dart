@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:the_luck_of_fate/core/game_state.dart';
+import 'package:the_luck_of_fate/core/turkish_text.dart';
 import 'package:the_luck_of_fate/features/game_screen/companion_badge.dart';
 import 'package:the_luck_of_fate/features/game_screen/resource_bar.dart';
 
@@ -48,7 +49,7 @@ void main() {
       final state = GameState()..addFlags(['yoldas_secildi', c.flag]);
       await _pumpBar(tester, state);
       expect(find.byKey(const Key('companion_badge')), findsOneWidget);
-      expect(find.text(c.name.toUpperCase()), findsOneWidget);
+      expect(find.text(toTurkishUpper(c.name)), findsOneWidget);
       expect(find.text(c.expertise), findsOneWidget);
     });
   }

@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
 import '../../core/game_state.dart';
+import '../../models/companion_model.dart';
 import '../../models/scene_model.dart';
+import '../widgets/atmosphere.dart';
 import '../widgets/d36_die.dart';
 
 class ChapterEndCard extends StatelessWidget {
@@ -31,6 +33,8 @@ class ChapterEndCard extends StatelessWidget {
     2: 'Kervan Kavşağı Surlarına Ulaştın',
     3: 'Fısıltı Korusu\'nun Eşiğine Ulaştın',
     4: 'Fısıltı Korusu\'nun Kalbine İlerledin',
+    5: 'Kırık Köprü\'nün Eşiğine Ulaştın',
+    6: 'Siyah Kule\'nin Kapısına Ulaştın',
   };
 
   @override
@@ -159,12 +163,14 @@ class EndingPanel extends StatelessWidget {
     required this.scene,
     required this.onExit,
     this.gameState,
+    this.onRestart,
   });
 
   final EndingType ending;
   final SceneModel? scene;
   final VoidCallback onExit;
   final GameState? gameState;
+  final VoidCallback? onRestart;
 
   @override
   Widget build(BuildContext context) {
@@ -172,6 +178,9 @@ class EndingPanel extends StatelessWidget {
     final color = isDeath ? AppColors.bloodBright : AppColors.gold;
     final hasSceneEnding = scene != null && scene!.isEnding;
     final deathReason = gameState?.deathReason;
+    final companion = gameState == null
+        ? null
+        : Companion.fromFlags(gameState!.flags);
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 540),
@@ -203,7 +212,13 @@ class EndingPanel extends StatelessWidget {
                 style: const TextStyle(color: AppColors.parchmentDim),
               ),
               const SizedBox(height: 14),
-              if (hasSceneEnding)
+              if (hasSceneEnding) ...[
+                SceneBackdrop(
+                  backgroundId: scene!.backgroundId,
+                  assetPath: scene!.backgroundAssetPath,
+                  height: 150,
+                ),
+                const SizedBox(height: 14),
                 for (final line in scene!.dialogue)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
@@ -212,8 +227,8 @@ class EndingPanel extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: const TextStyle(height: 1.5),
                     ),
-                  )
-              else ...[
+                  ),
+              ] else ...[
                 if (deathReason != null) ...[
                   Text(
                     deathReason,
@@ -242,15 +257,30 @@ class EndingPanel extends StatelessWidget {
                     _Stat('📅 Gün', '${gameState!.currentDay}'),
                     _Stat('📜 Sahne', '${gameState!.visitedSceneIds.length}'),
                     _Stat('🪙 Altın', '${gameState!.gold}'),
+                    _Stat('✦ Yetenek', '${gameState!.skills.length}'),
                     _Stat('🏴 Bayrak', '${gameState!.flags.length}'),
+                    if (companion != null)
+                      _Stat(companion.emblem, companion.name),
                   ],
                 ),
               ],
               const SizedBox(height: 18),
-              FilledButton(
-                onPressed: onExit,
-                child: const Text('Ana Menüye Dön'),
-              ),
+              if (onRestart != null) ...[
+                FilledButton(
+                  key: const Key('ending_restart'),
+                  onPressed: onRestart,
+                  child: const Text('Yeni Yolculuğa Başla'),
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton(
+                  onPressed: onExit,
+                  child: const Text('Ana Menüye Dön'),
+                ),
+              ] else
+                FilledButton(
+                  onPressed: onExit,
+                  child: const Text('Ana Menüye Dön'),
+                ),
             ],
           ),
         ),

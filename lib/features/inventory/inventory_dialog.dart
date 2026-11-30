@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../core/app_theme.dart';
 import '../../core/audio_service.dart';
 import '../../core/game_state.dart';
+import '../../core/turkish_text.dart';
 import '../../models/item_model.dart';
 
 /// Parşömen paleti (açık zemin, koyu mürekkep).
@@ -356,7 +357,7 @@ class _EquipRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  slot.label.toUpperCase(),
+                  toTurkishUpper(slot.label),
                   style: const TextStyle(
                     color: ParchmentColors.inkDim,
                     fontSize: 10.5,
