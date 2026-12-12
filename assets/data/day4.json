@@ -16,19 +16,19 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Sınır kazıklarını arkanda bırakıyorsun ve ormanın ağzı seni yutuyor. Ağaçlar yukarıda birbirine kenetlenmiş; gün ışığı yaprakların arasından süzülüp yeşil, ağır bir sisle yere iniyor. Burada rüzgâr esmiyor. Ağaçların kendisi konuşuyor."
+          "text": "Sınır kazıklarını ardında bırakıyorsun ve ormanın ağzı seni yutuyor. Kara kabuklu gövdeler tepede birbirine kenetlenmiş; sabah ışığı yaprakların arasından süzülüp yeşil, ağır bir sisle toprağa iniyor. Burada rüzgâr esmiyor — ağaçların kendisi konuşuyor."
         },
         {
           "speaker": null,
-          "text": "Fısıltı her yolcuya kendi kaybettiği kişinin sesiyle sesleniyor. Sana bir kadın sesi sesleniyor: eski, yorgun, tanıdık. Adını söylemiyor; yalnızca 'geç kaldın' diyor. Avucundaki Kader Zarı fısıltıyla birlikte ısınıyor, sanki seslere cevap veriyor."
+          "text": "Fısıltı her yolcuya kaybettiği kişinin sesiyle uzanıyor. Sana bir kadın sesi dokunuyor: eski, yorgun, kanın kadar tanıdık. Adını söylemiyor; yalnızca 'geç kaldın' diyor. Avucundaki Kader Zarı sese karşılık verir gibi ısınıyor."
         },
         {
           "speaker": "Kendi Sesin",
-          "text": "Dördüncü gün. Burada gözlerine değil kulaklarına güvenme. Duyduğun her şey, daha önce duyduğun bir şeyin yankısı."
+          "text": "Dördüncü gün. Burada gözlerine değil, adımına güven. Duyduğun her söz, daha önce gömülmüş bir anının yankısı."
         },
         {
           "speaker": null,
-          "text": "Yüksek ağaç tepelerinden süzülen nemli serinlik omuzlarına çökerken ormanın derinlerinden neredeyse duyulmayan bir hışırtı yaklaşıyor. Yosun tutmuş taş sınır taşları artık ardında kaldı; bundan sonra bastığın her adım korunun kendi hafızasına yazılacak."
+          "text": "Nemli reçine ve çürük yaprak kokusu ciğerlerine çökerken yosunlu sınır taşları geride kalıyor. Bundan sonra bastığın her iz korunun hafızasına yazılacak."
         }
       ],
       "choices": [
@@ -81,7 +81,10 @@
               "text": "Cevap vermeyeceğim. Duymuş gibi yapmak, ona inanmak olur. Sen de yapma."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "koru_darya_sesi"
+          ]
         },
         {
           "id": "c01_pip_dinle",
@@ -107,7 +110,10 @@
               "text": "Sorma. Ben de söylemem. Yalnız yürü işte, ormanın çağırdığı yere değil."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "koru_pip_sesi"
+          ]
         },
         {
           "id": "c01_marn_dinle",
@@ -133,7 +139,64 @@
               "text": "Gülünç: orman bana eksik bakiyemi okuyor. Dinlemek zorunda değilim; yine de dinliyorum."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "koru_marn_sesi"
+          ]
+        },
+        {
+          "id": "c01_garrik_yanki_oldu",
+          "text": "Dalların arasından gelen çatlak bir erkek sesine kulak kabart.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s01_fisilti_korusu",
+          "required_flags": [
+            "garrik_oldu"
+          ],
+          "forbidden_flags": [
+            "garrik_kurtuldu"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Köprüdeki çiftçi Garrik'in sesi, boğazında su ve duman varmış gibi hırıltılı: 'Kızım hâlâ karşı kıyıda bekliyor, yolcu.'"
+            },
+            {
+              "speaker": null,
+              "text": "Yapraklar hışırdarken yutkunuyorsun; orman, geride bıraktığın ölümün ağırlığını omuzlarına yeniden koyuyor."
+            }
+          ]
+        },
+        {
+          "id": "c01_garrik_yanki_kurtuldu",
+          "text": "Yaprakların arasından süzülen tanıdık bir sesin peşine kulak ver.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s01_fisilti_korusu",
+          "required_flags": [
+            "garrik_kurtuldu"
+          ],
+          "forbidden_flags": [
+            "garrik_oldu"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Köprüdeki çiftçi Garrik'in yorgun ama sağ sesi dallardan süzülüyor: 'Sözünü tuttun, yolcu. Kızım artık yalnız değil.'"
+            },
+            {
+              "speaker": null,
+              "text": "Korunun zehirli uğultusu arasında ilk kez temiz bir anı göğsünü ısıtıyor."
+            }
+          ]
         },
         {
           "id": "c01_ilerle",
@@ -173,19 +236,19 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Patikanın bir kıvrımında sönmüş ama hâlâ ılık bir kamp ateşi var. Külün üstünde kararmış bir tencere, yanında içinden su damlayan bir deri tulum. Birisi buradan saatler önce kalkmış, aceleyle."
+          "text": "Patikanın bir kıvrımında sönmüş bir kamp ocağı duruyor. Kül taş gibi sertleşmiş, yıllar geçmiş gibi duruyor; ama elini yaklaştırınca içinden ılık bir buhar yükseliyor. Korunun hafızası, burada oturanın ısısını hâlâ bırakmamış."
         },
         {
           "speaker": null,
-          "text": "Ateşin yanındaki meşenin gövdesine, bıçakla kazınmış bir daire var: otuz altı yüzlü bir zarın düz çizimi, bir yüzü eğri çizilmiş. Dairenin altında aynı keskin, eğik el yazısıyla tek satır: 'İkinci kez aynı hatayı yapma.'"
+          "text": "Ocağın yanındaki meşenin gövdesine bıçakla kazınmış bir daire var: otuz altı yüzlü bir zarın düz çizimi, bir yüzü çatlak. Dairenin altında keskin, eğik bir el yazısıyla tek satır: 'Aynı hatayı bir kez daha yapma.'"
         },
         {
           "speaker": null,
-          "text": "Yazının şekli tanıdık. Hem de çok."
+          "text": "Yazının eğimi, harflerin sert sonu tanıdık. Hem de ürpertecek kadar."
         },
         {
           "speaker": null,
-          "text": "Külün kenarındaki toprağa sinmiş keskin katran ve ıslak yün kokusu hâlâ taze; kampı terk eden kişi gece olmadan buradan yalnızca birkaç saat önce ayrılmış olmalı. Ağaçların arasındaki sessizlik bile cevabı gizliyor gibi ağırlaşıyor."
+          "text": "Ocağın kenarında kararmış bir tencere ve delik bir deri tulum yatıyor; toprağa sinmiş keskin katran ve ıslak yün kokusu, buradan geçmiş eski bir yürüyüşün izini hâlâ taze tutuyor."
         }
       ],
       "choices": [
@@ -292,11 +355,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Sopanın ucuyla ılık külleri eşelediğinde dibinde yanmış bir bez şeridi ve kırık bir kemik parçası kalıntısı seçiliyor."
+              "text": "Sopanın ucuyla külleri eşelediğinde yanmış bir bez şeridiyle kırık bir kemik kıymığı ortaya çıkıyor; ocağın alt taşının kovuğunda ise yağlı beze sarılmış bir parça kurutulmuş et duruyor."
             },
             {
               "speaker": null,
-              "text": "Kampı kuran kişi karanlıkta bile iz bırakmamak için her şeyi yakıp aceleyle ormanın derinine yürümüş."
+              "text": "İs koksa da bozulmamış eti çantana alıyorsun; kampı bırakan kişi izini örtmeye çalışıp aceleyle ormanın derinine yürümüş."
             }
           ]
         },
@@ -374,7 +437,10 @@
               "text": "Buna hafıza mezarlığı derler. Yanlış: mezar kapanır. Bu orman kapanmaz."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "elden_koru_sirri"
+          ]
         },
         {
           "id": "c03_mira_sor",
@@ -391,14 +457,17 @@
           "response_dialogue": [
             {
               "speaker": "Elden",
-              "text": "Geçti. Haftalar önce. Adımları senin adımlarınla aynı ritimde. Benden köklerin altındaki sığınağı sordu, sonra bir ses duydu ve koştu."
+              "text": "Geçti. Adımları senin adımlarınla aynı ritimde — sanki aynı kandan yürüyüş. Benden köklerin altındaki sığınağı sordu, sonra dağ yönüne döndü."
             },
             {
               "speaker": "Elden",
-              "text": "Peşinden giden çok kişi oldu; dönen azdı. Ama bu orman her gelene aynı yolu iki kez gösterir: bir sağ, bir sol. Seçim sana kalır."
+              "text": "Peşinden giden çok oldu, dönen az. Bu orman her gelene iki iz açar; hangisini tutacağını sen seçeceksin."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "elden_mira_sorusu"
+          ]
         },
         {
           "id": "c03_su_ver",
@@ -450,7 +519,10 @@
               "text": "Bu yüzü tanıyorum. Bu yüz senin değil, ama senin gibi. Taş'ın sileceği tek yüz o."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "elden_maske_gordu"
+          ]
         },
         {
           "id": "c03_koru_ikrami",
@@ -604,19 +676,19 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Elden lavtasını tıngırdatıyor; tek telden çıkan ses ormanın içine doğru iki ayrı yöne yayılıyor. Açıklığın sonunda patika ikiye ayrılıyor: sağda köklerin arasından kıvrılıp aşağı inen karanlık bir geçit, solda ise ağaçların arasında zincir ve tekerlek izleri."
+          "text": "Elden kemik lavtasının tek telini çekiyor; boğuk titreşim açıklığın sonundaki iki ayrı patikaya doğru dağılıyor. Sağda köklerin arasından yerin altına kıvrılan karanlık bir kovuk, solda çamura kazınmış derin tekerlek ve zincir izleri uzanıyor."
         },
         {
           "speaker": "Elden",
-          "text": "Sağdaki: Kök Sığınağı. Çatlak yüzlü kadının geceyi geçirdiği yer; geride bıraktıkları hâlâ orada. Soldaki: Kül Müritleri'nin kafilesi. Kervan Kavşağı'ndan kaçan sivilleri Manastır'a götürüyorlar."
+          "text": "Sağdaki: Kök Sığınağı. Çatlak yüzlü kadının saklandığı yer; ardında bıraktıkları hâlâ orada. Soldaki: Kül Müritleri'nin kafilesi. Kervan Kavşağı'ndan kaçan sivilleri Manastır'a sürüklüyorlar."
         },
         {
           "speaker": "Elden",
-          "text": "İkisini birden yapamazsın. Gün yetmez, orman izin vermez. Ama iki yol da aynı kapıya varır: Fısıltı Korusu'nun öbür ucuna. Hangisini yürüyeceğine kendin karar ver."
+          "text": "İkisini birden tutamazsın. Gün buna yetmez, orman izin vermez. Ama iki yol da korunun öbür ucuna, aynı ağırlığa çıkar. Hangisinin bedelini taşıyacağına kendin karar ver."
         },
         {
           "speaker": null,
-          "text": "İki patikanın arasındaki yosunlu taşta derin tırnak izleri gibi çizikler seçiliyor; sanki daha önceki yolcular burada uzun süre duraksayıp karar verememiş. Rüzgâr iki yönden de farklı bir koku getiriyor: soldan yanık demir ve is, sağdan ise soğuk mağara toprağı."
+          "text": "İki yolun ortasındaki yosunlu taşta tırnak izi gibi eski çizikler var. Rüzgâr soldan yanık demir ve korku kokusu, sağdan soğuk mağara toprağı getiriyor."
         }
       ],
       "choices": [
@@ -687,11 +759,11 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Dev bir meşe, kökünden çatlamış; yıllar önce gökten düşen bir yıldırımla ortasından yarılmış gibi duruyor. Kalın gövdenin altında, birbirine dolanmış kök yumaklarının arasında karanlık bir mağara ağzı açılıyor. İçeriden soğumuş kül, bayat ekmek ve yanık şifalı ot kokusu sızıyor; sanki biri uzun süre soluğunu burada saklamış."
+          "text": "Dev bir meşe kökünden ikiye yarılmış; kalbinden yıldırım geçmiş gibi kara. Kalın kök yumaklarının altında karanlık bir kovuk açılıyor. İçeriden soğumuş kül, bayat ekmek ve yanık şifalı ot kokusu sızıyor."
         },
         {
           "speaker": null,
-          "text": "Girişin ıslak çamurunda iki çift ayak izi seçiliyor. Biri ince, küçük, aceleyle basılmış; diğeri senin botlarının iziyle santimi santimine aynı. Tabandaki aynı eski yırtık, aynı topuk aşınması. Ama sen bu ormana ilk kez adım attığından beri bu kovuğa hiç girmedin."
+          "text": "Eşikteki reçineli çamur, eski izleri mum gibi dondurmuş. İki çift ayak izi seçiliyor: biri ince, küçük, aceleci; diğeri senin bot tabanındaki yırtıkla ve topuk aşınmasıyla birebir aynı. Oysa bu ormana ilk kez bugün girdin."
         }
       ],
       "choices": [
@@ -717,7 +789,10 @@
               "text": "Bir önceki sen. Burada kalmış. Neden?"
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "koru_cift_iz"
+          ]
         },
         {
           "id": "c05_gir",
@@ -745,7 +820,7 @@
     {
       "id": "d4_s06_miranin_esyalari",
       "day": 4,
-      "title": "Mira'nın Eşyaları",
+      "title": "Sığınağın Eşyaları",
       "background_id": "kok_siginagi_ic",
       "character_id": null,
       "audio_id": "amb_orman_fisilti",
@@ -755,21 +830,21 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Mağara beklediğinden geniş: kök yumaklarının tavanı, yerde kuru yapraktan bir yatak, kenarda tek mumluk bir çıra. Bir kadın haftalarca burada saklanmış: kuru ekmek kabukları, kanlı bir bez, yarım kalmış bir harita. Hepsi dikkatle, biri bir an sonra dönecekmiş gibi düzenlenmiş."
+          "text": "Mağara beklediğinden geniş: kök yumaklarının altında kuru yapraktan bir yatak, kenarda erimiş tek bir mum çırası. Çatlak yüzlü kadın burada uzun günler saklanmış; kuru ekmek kabukları, kanlı bir bez ve kömürle çizilmiş yarım bir harita, sanki az sonra dönecekmiş gibi düzenli duruyor."
         },
         {
           "speaker": null,
-          "text": "Haritanın ortasında, kömürle çizilmiş siyah, uzun bir kule: Siyah Kule. Çizim titrek; çizen elin korktuğu belli. Kulenin dibinde küçük, düzgün harflerle yazılmış tek ad: 'Mira'."
+          "text": "Haritanın ortasında titrek ama inatçı çizgilerle yükselen kara bir yapı var: Siyah Kule. Çizimin en altına küçük, düzgün kömür harfleriyle tek bir ad yazılmış; tozlu loşlukta okumak için yakından eğilmek gerekiyor."
         },
         {
           "speaker": null,
-          "text": "Kuru yaprakların altından yükselen küf ve balmumu kokusu, haftalarca süren yalnız bir nöbetin izini taşıyor. Haritanın kenarındaki kömür izleri Mira'nın ellerinin geceler boyu soğuktan titrediğini ele veriyor; yine de her çizgi özenle tamamlanmış."
+          "text": "Kuru yaprakların altından yükselen küf ve balmumu kokusu, yalnız bir nöbetin ağırlığını taşıyor. Kömür çizgilerinin kenarındaki parmak izleri soğuktan titremiş bir eli ele veriyor."
         }
       ],
       "choices": [
         {
           "id": "c06_haritayi_incele",
-          "text": "Yarım haritaya yaklaşıp çizgileri takip et.",
+          "text": "Yarım haritaya eğilip çizgileri ve alttaki adı oku.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
@@ -777,15 +852,23 @@
           "required_flags": [],
           "required_gold": 0,
           "set_flags": [
-            "mira_haritasi_incelendi"
+            "mira_haritasi_incelendi",
+            "mira_adi_biliniyor"
           ],
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Harita Fısıltı Korusu'nu ve ötesindeki dağ geçidini gösteriyor. Geçidin üstünde dumanlı bir yapı çizilmiş: Kül Manastırı. Altına, kömürle, aceleyle: 'Arşiv burada. Kuleye giden yol buranın altından.'"
+              "text": "Kömür tozunun altındaki harfler netleşiyor: 'Mira'. Harita Fısıltı Korusu'nun ötesindeki dağ geçidini ve üstündeki Kül Manastırı'nı gösteriyor. Altında aceleyle: 'Arşiv burada. Kule'ye giden yol buranın altından.'"
+            },
+            {
+              "speaker": "Kendi Sesin",
+              "text": "Mira. Adını artık biliyorsun. Ama o hâlâ orada mı — ve hâlâ kanından bildiğin o kadın mı?"
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "mira_haritasi_incelendi"
+          ]
         },
         {
           "id": "c06_yatagi_incele",
@@ -802,10 +885,13 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Bez hâlâ ıslak. Kan değil; kan ve çam reçinesi karışımı. Mira yaralı, ama iyileşmeye uğraşıyor. Geçen kişi kaçmıyordu, hazırlanıyordu."
+              "text": "Bez hâlâ nemli: kurumuş kan ve çam reçinesi karışımı. Çatlak yüzlü kadın yaralıymış ama yarasını sarıp yoluna hazırlanmış; kaçmıyordu, bir şeye yetişmeye çalışıyordu."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "mira_yarasi_goruldu"
+          ]
         },
         {
           "id": "c06_gunluk_esle",
@@ -831,7 +917,10 @@
               "text": "İkiniz de aynı kuleyi çizmişsiniz. Ayrı ayrı. Aynı kâbus."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "mira_gunluk_eslesti"
+          ]
         },
         {
           "id": "c06_maske_kalibi",
@@ -856,11 +945,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Taşın altından bezle sarılmış, ikiye kırılıp kille yeniden yapıştırılmış küçük bir Taş Maske çıkıyor; çizgileri tıpkı kulenin duvarındaki yüzler gibi."
+              "text": "Taşın altından bezle sarılmış, ikiye kırılıp kille yeniden tutturulmuş küçük bir Taş Maske çıkıyor; sol yanağından aşağı inen ince yarık, rüyalarındaki o çatlak yüzle birebir aynı."
             },
             {
               "speaker": null,
-              "text": "Onu pelerininin iç cebine yerleştiriyorsun. Soğuk yüzeyi parmaklarına dokunduğunda uzaklarda bir yerde hafif bir çan sesi duyulur gibi oluyor."
+              "text": "Maskeyi pelerininin iç cebine yerleştiriyorsun. Soğuk yüzeyi parmaklarına değdiğinde uzaklarda boğuk bir çan sesi yankılanır gibi oluyor."
             }
           ]
         },
@@ -873,15 +962,17 @@
           "next_scene_id": "d4_s07_miranin_suretinde",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": [],
+          "set_flags": [
+            "mira_adi_biliniyor"
+          ],
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Mağaranın serin duvarını yoklayarak arka tarafa doğru ilerliyorsun; hava gitgide yeşil bir ışığa boyanıyor."
+              "text": "Çıkmadan önce haritanın dibindeki kömür harflere bir kez daha göz atıp adı zihnine kazıyorsun: Mira. Ardından mağaranın arka kovuğuna doğru ilerliyorsun."
             },
             {
               "speaker": null,
-              "text": "Köklerin ötesinde biri bekliyormuş gibi hafif bir soluk sesi yankılanıyor."
+              "text": "Köklerin ötesinde yeşil bir ışık sızıyor; sanki biri nefesini tutup seni bekliyor."
             }
           ]
         }
@@ -1007,7 +1098,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Sözler kafanda yankılanıyor, her biri farklı bir sesle. Dizlerinin bağı çözülüyor, yere çöküyorsun.",
+              "outcome_text": "Sözler kafatasında yankılanıyor, her biri başka bir tonda. Dizlerinin bağı çözülüp yere çöküyorsun; başını kaldırdığında sahte ışık sönmüş, geride yalnızca soğuk kök duvarı kalmış.",
               "stat_changes": {
                 "health": -12,
                 "fate_tokens": -1
@@ -1094,7 +1185,7 @@
       "day": 4,
       "title": "Kök Geçidi",
       "background_id": "kok_siginagi_ic",
-      "character_id": "mira_sanrisi",
+      "character_id": null,
       "audio_id": "amb_orman_fisilti",
       "is_ending": false,
       "ending_type": null,
@@ -1128,7 +1219,10 @@
               "text": "'Biz bunu daha önce de yaptık.' Çoğul. Sen ve Mira, yoksa sen ve bir önceki sen? Elin titriyor, ama zar avucunda sakin atıyor."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "mira_notu_okundu"
+          ]
         },
         {
           "id": "c08_kok_su",
@@ -1210,7 +1304,8 @@
           "required_gold": 0,
           "set_flags": [
             "kutu_acildi",
-            "kutu_maymuncukla_acildi"
+            "kutu_maymuncukla_acildi",
+            "fisilti_tilsimi_alindi"
           ],
           "required_unlocks": [
             "lockpick"
@@ -1221,11 +1316,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Maymuncuk Yadigârı'nın ince ucu kabuk bağlamış dişlilerin arasında yumuşacık dönüyor; kilit ses çıkarmadan açılıyor."
+              "text": "Maymuncuk Yadigârı'nın ince ucu kabuk bağlamış dişlilerin arasında yumuşacık dönüyor; kilit tek bir tıkla açılıyor."
             },
             {
               "speaker": null,
-              "text": "İçindeki sararmış kâğıt tomarını dikkatle alıp kovuğun çalışma köşesine geçiyorsun."
+              "text": "İçeriden sararmış bir kâğıt tomarı ile bez içine sarılı soğuk bir Fısıltı Tılsımı çıkıyor; ikisini de alıp kovuğun çalışma köşesine geçiyorsun."
             }
           ]
         },
@@ -1235,13 +1330,12 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Kilit açılırken pimin ucu avucunu deliyor; sandığın içinden küf ve kâğıt kokusu yükseliyor.",
+              "outcome_text": "Pimin paslı ucu kayıp avucunu deliyor; kan sızarken kilit inatla kapalı kalıyor, elini geri çekmek zorunda kalıyorsun.",
               "stat_changes": {
                 "health": -10
               },
               "next_scene_id": "d4_s10_kurbanlar_listesi",
               "set_flags": [
-                "kutu_acildi",
                 "kutu_yaralandi"
               ]
             },
@@ -1266,7 +1360,8 @@
               "stat_changes": {},
               "next_scene_id": "d4_s10_kurbanlar_listesi",
               "set_flags": [
-                "kutu_acildi"
+                "kutu_acildi",
+                "fisilti_tilsimi_alindi"
               ],
               "grant_items": [
                 "fisilti_tilsimi"
@@ -1280,7 +1375,8 @@
               "next_scene_id": "d4_s10_kurbanlar_listesi",
               "set_flags": [
                 "kutu_acildi",
-                "kutu_kese_bulundu"
+                "kutu_kese_bulundu",
+                "fisilti_tilsimi_alindi"
               ],
               "grant_items": [
                 "fisilti_tilsimi"
@@ -1362,11 +1458,11 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Mağaranın en kuytu kovuğunda yere dizilmiş defterler, dibine kadar erimiş üç mum ve ucu körelmiş bir kurşun kalem duruyor. Burası yalnızca saklanılan bir sığınak değil, geceler boyu hesap tutulmuş bir çalışma köşesi. Masanın işlevini gören düz kayanın üstündeki kâğıdın başında titrek ama kararlı bir el yazısı okunuyor: 'İlk kurbanlar. Taş'ın ilk otuz altısı.'"
+          "text": "Mağaranın en kuytu kovuğunda yere dizilmiş defterler, dibine kadar erimiş üç mum ve ucu körelmiş bir kurşun kalem duruyor. Burası yalnızca saklanılan bir sığınak değil, uzun saatler hesap tutulmuş bir çalışma köşesi. Düz kayanın üstündeki defter kapağında Mira'nın titrek ama kararlı yazısı okunuyor: 'Kefaret listesi. Taş'ın son otuz altı kurbanı.'"
         },
         {
           "speaker": null,
-          "text": "Sayfanın alt kenarı nemden kıvrılmış, köşelerindeki parmak izleri kurumuş toprak ve isle koyulaşmış. Bu satırları yazan kişi burada günlerce aç susuz kalmış, yine de her ismi tek tek kayda geçmekten vazgeçmemiş."
+          "text": "Sayfaların alt kenarları nemden kıvrılmış, köşelerindeki parmak izleri kurumuş toprak ve isle koyulaşmış. Bu satırları yazan el burada aç susuz kalmış, yine de her kayıp adı tek tek kayda geçmekten vazgeçmemiş."
         }
       ],
       "choices": [
@@ -1388,14 +1484,17 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Otuz altı isim, otuz altı mürekkep; Taş'ın son yüzyıldaki kurbanları. Yedinci satırda bir ad dikkatini çekiyor: Sevra'nın kız kardeşi; yedi yıl önce Kefe'den ayrılıp şehrin altındaki kuyuya inen rahibe. Adının yanında küçük, titrek bir not: 'Kendi isteğiyle gitti. Ama sevmedi.'"
+              "text": "Otuz altı satır, koyu mürekkeple işlenmiş: Taş'ın son kefaret kurbanları. Yedinci satırda bir kayıt dikkatini çekiyor — Sevra'nın yedi yıl önce Kefe'den ayrılıp kuyuya inen adsız kız kardeşi. Yanında Mira'nın ince notu: 'Kendi isteğiyle gitti dediler. Ama gözleri zorlandığını söylüyordu.'"
             },
             {
               "speaker": "Kendi Sesin",
-              "text": "Sevra bunu biliyor mu? Bilmiyorsa söylemek zorundasın. Biliyorsa bunu yıllardır taşıyor."
+              "text": "Yedinci kurban... Otuz altıncı yüz değil. Sevra bunu bilmiyorsa söylemek zorundasın; biliyorsa yedi yıldır bu yarayı susarak taşıyor."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "kurbanlar_listesi_okundu"
+          ]
         },
         {
           "id": "c10_cik",
@@ -1435,15 +1534,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Zincirlerin izi toprağa derin işlemiş: iki sıra tekerlek, onlarca çıplak ayak, ara ara düşmüş bir bez parçası. Ağaçlar burada alçak; dallar yolu kapatıyor, her adımda yüzüne çarpıyor. Uzaktan sürüklenen zincirlerin tıkırtısı geliyor, birinin ağlayıp hemen susturulduğu duyuluyor."
+          "text": "Zincirlerin izi çamura derin işlemiş: iki sıra tekerlek, onlarca çıplak ayak, ara ara düşmüş kanlı bir bez parçası. Dallar burada alçak; gölgeli patikada ilerlerken uzaktan sürüklenen demirlerin şakırtısı ve bastırılmış bir hıçkırık duyuluyor."
         },
         {
           "speaker": null,
-          "text": "Konvoyu kuşatan altı Kül Müridi, ikisi atlı, dördü yürüyor. Ortada, üstü örtülü iki araba. Ateş ışığı arabaların ardından görünüyor: kamp kurmaya hazırlanıyorlar."
+          "text": "Konvoyu kuşatan altı Kül Müridi var: ikisi atlı, dördü yaya. Ortada üstü bez örtülü iki araba ve arkalarına zincirlenmiş yorgun bir sıra insan. İlerideki ağaç açıklığında isli bir duman yükseliyor: öğle molası için durmaya hazırlanıyorlar."
         },
         {
           "speaker": null,
-          "text": "Çamurda sürüklenen zincir halkalarının bıraktığı izler yer yer keskinleşip kızıl lekelere karışıyor. Alçak dalların arasından sızan duman artık yalnızca ateşten değil, korkuyla tutulan soluklardan yükseliyor."
+          "text": "Çamurda sürüklenen halkaların izi yer yer kızıl lekelere karışmış. Alçak dalların arasından süzülen duman artık yalnızca ateşten değil, korkuyla tutulan soluklardan yükseliyor."
         }
       ],
       "choices": [
@@ -1462,14 +1561,17 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Altı mürit, ikisi atlı. Arabalarda en az on beş kişi: kadınlar, yaşlılar, bir iki çocuk. Müritlerin gözlerinde alışılmış, yorgun bir kararlılık var; bu işi çok yapmışlar, sevmiyorlar da."
+              "text": "Altı mürit, ikisi atlı. İki kapalı arabada ve arkadan yürütülen zincir sırasında otuzdan fazla insan: kadınlar, yaşlılar, birkaç çocuk. Müritlerin yüzünde alışılmış, yorgun bir sertlik var; bu işi çok yapmışlar, sevmiyorlar da."
             },
             {
               "speaker": "Kendi Sesin",
-              "text": "Hepsi gönüllü değil. Borç ve veba korkusu, çoğunu getirmiş."
+              "text": "Hepsi gönüllü değil. Borç ve veba korkusu çoğunu bu pelerinin altına sürmüş."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "konvoy_gozetlendi"
+          ]
         },
         {
           "id": "c11_izle",
@@ -1484,11 +1586,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Ağaç gövdelerinin gölgesinden ayrılmadan kafileyi sessizce adım adım takip ediyorsun."
+              "text": "Ağaç gövdelerinin koyu gölgesinden ayrılmadan kafileyi sessizce adım adım takip ediyorsun."
             },
             {
               "speaker": null,
-              "text": "İlerideki açıklıkta meşalelerin yakıldığı ve arabaların çember haline çekildiği görülüyor."
+              "text": "İlerideki açıklıkta arabaların çember hâlinde durdurulduğu ve atların çözüldüğü görülüyor."
             }
           ]
         }
@@ -1497,7 +1599,7 @@
     {
       "id": "d4_s12_konvoy_kampi",
       "day": 4,
-      "title": "Konvoy Kampı",
+      "title": "Konvoy Molası",
       "background_id": "koru_konvoy_kampi",
       "character_id": "murit_komutan_hesper",
       "audio_id": "amb_ates_citirtisi",
@@ -1507,19 +1609,19 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Müritler kampı bir ağaç halkasının içinde kuruyor. Arabalar ortada, tutsaklar zincirli; meşaleler dikilmiş. Komutanları, zırhının üstüne kül rengi bir pelerin atmış, çenesi traşlı bir kadın: Komutan Hesper. Tutsaklara tek tek bakıyor, listesine işaret koyuyor."
+          "text": "Müritler korunun koyu gölgesinde, ağaç halkasının içinde mola veriyor. Arabalar ortada, tutsaklar zincirli; su kaynatmak için cılız bir ateş yakılmış. Komutanları, zırhının üstüne kül rengi pelerin atmış, sert çeneli bir kadın: Komutan Hesper. Tutsaklara tek tek bakıp elindeki listeye çentik atıyor."
         },
         {
           "speaker": "Hesper",
-          "text": "Otuz iki isim. Manastır otuz altı bekliyor. Dört eksiğimiz var, yolcular. Dördü de sabaha kadar bulunacak, bu ormanda kaybolanlar fazla uzağa gidemez."
+          "text": "Otuz iki isim. Manastır otuz altı bekliyor. Dört eksiğimiz var. İkindi çökmeden yeniden yola çıkacağız; bu ormanda kaybolanlar fazla uzağa gidemez."
         },
         {
           "speaker": null,
-          "text": "Tutsaklardan biri yaşlı bir taş ustası: bir kolu kırık, sargısı kirli, nefesi kesik. Gözleri kapalı ama dudakları hareket ediyor; kendi kendine bir şey sayıyor."
+          "text": "Tutsaklardan biri yaşlı bir taş ustası: bir kolu kırık, sargısı kirli, nefesi kesik. Gözleri kapalı ama dudakları kıpırdıyor; taş dizer gibi kendi kendine bir şey sayıyor."
         },
         {
           "speaker": null,
-          "text": "Meşale alevlerinin titreşen halkasında zırhların soğuk parıltısı ve tutsakların yorgun omuzları seçiliyor. Kül Müritleri nöbeti ağır bir alışkanlıkla sürdürüyor; dikkatini tek bir hataya bile bırakmamak için her hareketi tartıyorsun."
+          "text": "Yaprakların arasından sızan solgun gün ışığı zırhların kenarında donuk parıltılar bırakıyor. Müritler nöbeti ağır bir alışkanlıkla sürdürüyor; tek bir hataya yer bırakmadan her adımı tartıyorsun."
         }
       ],
       "choices": [
@@ -1545,7 +1647,10 @@
               "text": "Ben bu emirden hoşlanmıyorum. Ama Başrahip'i dinlemeyenin kendisi listeye girer. Sorgulamak bir lüks."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "hesper_dinlendi"
+          ]
         },
         {
           "id": "c12_yarali_tutsak",
@@ -1569,14 +1674,14 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Gece karanlığında sargının ucunu açıyorsun; yaranın kenarı mor, iltihaplı. Panzehiri dikkatle damlatıyorsun. Yaşlı adamın gözleri açılıyor, sana bakıyor, hiçbir şey demeden tekrar kapanıyor."
+              "text": "Ağaç gölgelerinden süzülüp nöbetçi başını çevirdiği an kirli sargının ucunu aralıyor, morarmış iltihaplı yaraya panzehiri damlatıyorsun. Yaşlı adamın gözleri açılıyor, sana bakıyor, tek söz etmeden yeniden kapanıyor."
             }
           ],
           "stay_in_scene": true
         },
         {
           "id": "c12_plan_yap",
-          "text": "Sabaha kadar nasıl harekete geçeceğine karar ver.",
+          "text": "Nöbet gevşediğinde nasıl harekete geçeceğine karar ver.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
@@ -1587,11 +1692,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Çalıların ardında diz çöküp nöbet değişim saatlerini ve zincirlerin düğüm yerlerini zihnine kazıyorsun."
+              "text": "Çalıların ardında diz çöküp nöbetçilerin yerini ve zincir kilitlerinin düğüm noktalarını zihnine kazıyorsun."
             },
             {
               "speaker": null,
-              "text": "Ateşler yavaş yavaş közlenirken gece yarısı hamlesi için yerini alıyorsun."
+              "text": "Müritler atları sulayıp mola ateşini küllendirirken hamle için yerini alıyorsun."
             }
           ]
         }
@@ -1610,15 +1715,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Gece yarısını geçerken korunun uğultusu ağır bir uykuya dönüyor. Altı Kül Müridinden ikisi arabaların altında uyukluyor, ikisi meşalelerin ucunda nöbet bekliyor, ikisi de atların başını kolluyor. Komutan Hesper ateşin ötesindeki kütüğe oturmuş, elindeki listeyi hâlâ sönmek üzere olan közlerin ışığında inceliyor."
+          "text": "Öğleden sonranın ağır durgunluğu koruya çökerken ağaçların gölgesi iyice koyulaşıyor. Altı Kül Müridinden ikisi arabaların dibinde dinleniyor, ikisi açıklığın ucunda nöbet tutuyor, ikisi de atları suluyor. Komutan Hesper devrik bir kütüğe oturmuş, elindeki listeyi hâlâ sönmek üzere olan ocağın dumanı arasında inceliyor."
         },
         {
           "speaker": null,
-          "text": "Arabaların ardındaki tutsaklar zincir ses çıkarmamaya çalışarak birbirine sokulmuş; aralarındaki iki çocuk ağlamamak için dişlerini kollarına bastırıyor. Doğrudan kılıca sarılabilir, karanlıkta kilitleri tek tek yoklayabilir ya da yanındaki kozları kullanabilirsin; sabaha yalnızca birkaç saatin kaldı."
+          "text": "Arabaların ardındaki tutsaklar zincir şakırdatmamaya çalışarak birbirine sokulmuş; aralarındaki iki çocuk ağlamamak için dişlerini kollarına bastırıyor. Doğrudan saldırıya geçebilir, gölgeden süzülüp kilitleri yoklayabilir, yanındaki kozları kullanabilir ya da bu kavgadan çekilebilirsin."
         },
         {
           "speaker": null,
-          "text": "Alevlerin çıtırtısı korunun uğultusunu bastırırken demir kelepçelerin soğuk şakırtısı geceyi deliyor. Sabaha kalan son saatlerde yapacağın her hamle, zincire vurulmuş bu insanların yarınını çizecek."
+          "text": "Kuru dalların çıtırtısı korunun uğultusuna karışırken demir kelepçelerin soğuk sesi havayı kesiyor. Kafile yeniden yola çıkmadan önce yapacağın hamle, bu otuz iki insanın yarınını belirleyecek."
         }
       ],
       "choices": [
@@ -1628,11 +1733,11 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Nöbetçinin kılıcı koluna iniyor, ikinci mürit göğsüne yumruk atıyor. Yere yığılıyorsun; kamp alarm veriyor.",
+              "outcome_text": "Nöbetçinin darbesi koluna iniyor, ikinci mürit göğsüne yüklenip seni yere seriyor. Alarm borusu koruyu yırtarken müritler tutsakları arabalara tıkıp uzaklaşmaya başlıyor; canını zor kurtarıyorsun.",
               "stat_changes": {
                 "health": -18
               },
-              "next_scene_id": "d4_s14_zincirlerin_kirilmasi",
+              "next_scene_id": "d4_s14b_dagilan_konvoy",
               "set_flags": [
                 "konvoy_baskini_agir_yara",
                 "hesper_alarm_verdi"
@@ -1659,7 +1764,7 @@
               ]
             },
             "26-33": {
-              "outcome_text": "Kılıcın üçüncü savuruşta düşmanı deviriyor; Hesper yenilgiyi kabul edip geri çekiliyor.",
+              "outcome_text": "Üçüncü hamlede iki nöbetçiyi birden yere seriyorsun; Hesper daha fazla kan dökmemek için adamlarını geri çekiyor.",
               "stat_changes": {},
               "next_scene_id": "d4_s14_zincirlerin_kirilmasi",
               "set_flags": [
@@ -1668,7 +1773,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Nöbetçiler birbirine karışıyor; Hesper bile kılıcını bırakıyor: 'Bu emir yanlıştı' diyor. Kampın yarısı sana ağız açmıyor.",
+              "outcome_text": "Nöbetçiler birbirine karışıyor; Hesper bile silahını indiriyor: 'Bu emir yanlıştı' diyor. Kampın yarısı sana yol açıyor.",
               "stat_changes": {
                 "fate_tokens": 1
               },
@@ -1689,21 +1794,21 @@
         },
         {
           "id": "c13_gece_kilit",
-          "text": "Zincirleri gece karanlığında tek tek açmaya çalış.",
+          "text": "Gölgeden süzülüp zincir kilitlerini tek tek açmaya çalış.",
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Bir zincir şakırdıyor; nöbetçi başını çeviriyor. Kaçarken sırtına bir ok saplanıyor.",
+              "outcome_text": "Bir zincir halkası sertçe şakırdıyor; nöbetçi dönüp okunu salıyor. Sırtına saplanan okla çalılara yuvarlanırken kamp ayağa kalkıyor ve müritler kafileyi hızla yola sürüyor.",
               "stat_changes": {
                 "health": -14
               },
-              "next_scene_id": "d4_s14_zincirlerin_kirilmasi",
+              "next_scene_id": "d4_s14b_dagilan_konvoy",
               "set_flags": [
                 "konvoy_kilit_yakalandi"
               ]
             },
             "7-15": {
-              "outcome_text": "İki tutsağı kurtarıyorsun, ama üçüncü zincir inatla direniyor; geri çekiliyorsun.",
+              "outcome_text": "Yaşlı taş ustası ile yanındaki birkaç tutsağın zincirini açıyorsun ama sesler duyuluyor; kurtarabildiklerinle birlikte ağaçların arasına çekiliyorsun.",
               "stat_changes": {
                 "hunger": -4
               },
@@ -1729,7 +1834,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Kilitlerin hepsini açıp anahtar halkasını Hesper'in kemerine geri takıyorsun; sabaha kadar kimse fark etmiyor.",
+              "outcome_text": "Kilitlerin hepsini açıp anahtar halkasını Hesper'in kemerine geri takıyorsun; müritler dönene kadar tek bir tutsak bile kalmıyor.",
               "stat_changes": {
                 "gold": 10
               },
@@ -1766,11 +1871,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Maymuncuk Yadigârı karanlıkta ses çıkarmadan dönüyor; tutsakların bilek kelepçeleri bir bir açılıyor."
+              "text": "Maymuncuk Yadigârı gölgede ses çıkarmadan dönüyor; tutsakların bilek kelepçeleri bir bir çözülüyor."
             },
             {
               "speaker": null,
-              "text": "Hesper ve adamları ne olduğunu anlayamadan kurtulanlar ormanın karanlığına dağılıyor."
+              "text": "Hesper ve adamları ne olduğunu anlayamadan kurtulanlar ağaçların arasına dağılıyor."
             }
           ]
         },
@@ -1792,11 +1897,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Lonca'nın gümüş mührünü meşale ışığına tuttuğunda Hesper yüzünü ekşitse de Vael'le çatışmayı göze alamıyor."
+              "text": "Lonca'nın gümüş mührünü öne uzattığında Hesper yüzünü ekşitse de Vael'le açık çatışmayı göze alamıyor."
             },
             {
               "speaker": null,
-              "text": "Tutsak kafile kağıt üzerinde devralınıp karanlık ağaçların arasına salınıveriyor."
+              "text": "Tutsak kafile kâğıt üzerinde devralınıp ağaçların ardına salınıveriyor."
             }
           ]
         },
@@ -1825,7 +1930,7 @@
             },
             {
               "speaker": null,
-              "text": "İki nöbetçi daha kılıçlarına uzanamadan dizlerinin üstüne çöküyor; Hesper gecenin içinde izini kaybederken tutsakların zincirleri kırılıyor."
+              "text": "İki nöbetçi daha silahlarına uzanamadan dizlerinin üstüne çöküyor; Hesper ağaçların arasına çekilirken tutsakların zincirleri kırılıyor."
             }
           ]
         },
@@ -1848,11 +1953,11 @@
           "response_dialogue": [
             {
               "speaker": "Pip",
-              "text": "Altı paslı kilit mi? Gözüm kapalı bile açarım, yeter ki meşaleyi gölgeleyin."
+              "text": "Altı paslı kilit mi? Gözüm kapalı açarım, yeter ki nöbetçinin gözünü oyala."
             },
             {
               "speaker": null,
-              "text": "Pip ince teliyle demirleri tek tek susturuyor; sabaha doğru tutsakların tamamı tek bir ok bile atılmadan ağaçların ardına süzülüyor."
+              "text": "Pip ince teliyle demirleri tek tek susturuyor; tek bir ok bile atılmadan tutsakların tamamı ağaçların ardına süzülüyor."
             }
           ]
         },
@@ -1879,7 +1984,7 @@
             },
             {
               "speaker": null,
-              "text": "Hesper belgenin altındaki sayılara kaşlarını çatıp tutsak devrini kabul etmek zorunda kalıyor; kafile karanlıkta dağılıyor."
+              "text": "Hesper belgenin altındaki sayılara kaşlarını çatıp tutsak devrini kabul etmek zorunda kalıyor; kafile korunun içine dağılıyor."
             }
           ]
         },
@@ -1888,7 +1993,9 @@
           "text": "Kendi güvenliğini düşün; konvoyu kendi yoluna bırak.",
           "requires_dice": false,
           "dice_outcomes": null,
-          "stat_changes": {},
+          "stat_changes": {
+            "fate_tokens": -1
+          },
           "next_scene_id": "d4_s17_spor_batagi",
           "required_flags": [],
           "required_gold": 0,
@@ -1899,11 +2006,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Zincir seslerini ve çocukların fısıltılarını arkanda bırakıp sessizce çamurların arasına çekiliyorsun."
+              "text": "Zincir seslerini ve çocukların boğuk hıçkırıklarını arkanda bırakıp sessizce çamurların arasına çekiliyorsun. Arabalar yeniden teker döndürürken sırtında soğuk bir boşluk ağırlaşıyor."
             },
             {
               "speaker": null,
-              "text": "Bataklığa doğru yürürken geride kalan meşale dumanı vicdanın gibi peşini bırakmıyor."
+              "text": "Bataklığa doğru yürürken avucundaki Kader Zarı donuklaşıyor; canını korudun ama kaderinden bir payı o açıklıkta bıraktın."
             }
           ]
         }
@@ -1922,15 +2029,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Sabahın ilk gri ışığı yaprakların arasından sızarken kafile dağılmış, zincirler çamurun içinde sessizliğe gömülmüş. Kurtulan tutsaklar meşelerin arasında küçük kümeler halinde soluklanıyor; kimi sessizce omuz silkeliyor, kimi bileklerindeki demir yaralarını ovuşturuyor."
+          "text": "İkindi ışığı yaprakların arasından eğik sızarken kargaşa dinmiş, kırık zincirler çamura gömülmüş. Kurtarabildiğin tutsaklar meşelerin dibinde soluklanıyor; kimi bileklerindeki demir yaralarını ovuyor, kimi sessizce başını yere eğiyor."
         },
         {
           "speaker": null,
-          "text": "Çocuklardan biri elindeki kırık baklayı yere atıp yanına yaklaşıyor, tek kelime etmeden pelerininin ucuna tutunup oturuyor. Açlıktan çökmüş yanaklarına bakarken kendi çantandaki eksilen erzakları tartıyorsun; burada paylaşacağın her lokma bir hayatın yarım gününü daha kurtaracak."
+          "text": "Çocuklardan biri elindeki kırık baklayı yere bırakıp yanına sokuluyor, tek kelime etmeden pelerininin ucuna tutunuyor. Açlıktan çökmüş yanaklarına bakarken çantandaki eksilen erzakı tartıyorsun; burada paylaşacağın her lokma bir ömrü yarın sabaha taşır."
         },
         {
           "speaker": null,
-          "text": "Yıkılan kamp ateşinin etrafında nihayet korku yerine ince bir şaşkınlık ve derin soluklar dolaşıyor. Özgür kalan eller bileklerindeki demir yaralarını yoklarken hepsi gözlerini senin kararlı duruşuna çeviriyor."
+          "text": "Dağılmış mola ateşinin etrafında korkunun yerini kırılgan bir nefes alıyor. Özgür kalan gözler sana dönüyor; minnetten çok, hâlâ hayatta olmanın ağır şaşkınlığı var."
         }
       ],
       "choices": [
@@ -1973,7 +2080,8 @@
           "required_flags": [],
           "required_gold": 0,
           "set_flags": [
-            "konvoy_yaralilari_sarildi"
+            "konvoy_yaralilari_sarildi",
+            "merhamet_6"
           ],
           "response_dialogue": [
             {
@@ -1981,7 +2089,10 @@
               "text": "Kırık bezlerle yaraları sarıyorsun; kimisi acıdan inliyor, kimisi sessizce başını eğiyor. Hiçbiri sana teşekkür etmiyor; teşekkür etmeye çoktan yorulmuşlar."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "konvoy_yaralilari_sarildi"
+          ]
         },
         {
           "id": "c14_ikram",
@@ -2011,6 +2122,60 @@
           "stay_in_scene": true
         },
         {
+          "id": "c14_tilda_haber_iyi",
+          "text": "Kül Köyü şivesiyle konuşan yaşlı kadına küçük Tilda'yı sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s14_zincirlerin_kirilmasi",
+          "required_flags": [
+            "tilda_ya_yardim_edildi"
+          ],
+          "forbidden_flags": [
+            "tilda_gormezden_gelindi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Yaşlı kadın yüzünü kaldırıp seni tanır gibi süzüyor: 'Kül Köyü'nden sağ çıkan az oldu ama küçük Tilda ile annesi kurtuldu. O gün verdiğin yardım kadının ateşini kırdı; güneydeki halk kampına doğru gittiler.'"
+            },
+            {
+              "speaker": null,
+              "text": "Günün ağırlığı içinde ilk kez küçük bir iyiliğin rüzgâra savrulmadığını duyuyorsun."
+            }
+          ]
+        },
+        {
+          "id": "c14_tilda_haber_kotu",
+          "text": "Kül Köyü'nden gelen yaşlı kadına köyün ardında ne kaldığını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s14_zincirlerin_kirilmasi",
+          "required_flags": [
+            "tilda_gormezden_gelindi"
+          ],
+          "forbidden_flags": [
+            "tilda_ya_yardim_edildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Yaşlı kadın gözlerini çamura indiriyor: 'Kül Köyü'nde ateş kimi bulduysa aldı. Küçük Tilda'nın annesi o gece söndü; çocuk gözleri kuru, tek başına güneye düştü. Kimse el uzatmayınca toprak erken alır, yolcu.'"
+            },
+            {
+              "speaker": null,
+              "text": "Kadın başını çeviriyor; soracak başka sözün kalmıyor."
+            }
+          ]
+        },
+        {
           "id": "c14_tas_ustasina_git",
           "text": "Yaşlı taş ustasının yanına git.",
           "requires_dice": false,
@@ -2034,6 +2199,145 @@
       ]
     },
     {
+      "id": "d4_s14b_dagilan_konvoy",
+      "day": 4,
+      "title": "Dağılan Konvoy",
+      "background_id": "koru_konvoy_kampi",
+      "character_id": "tas_ustasi_halvard",
+      "audio_id": "amb_orman_fisilti",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Alarmın ardından koru kısa sürede boşalıyor. Müritler tutsakların neredeyse tamamını apar topar arabalara tıkıp kırbaç sesleriyle Manastır yoluna sürmüş; geride yalnızca ezilmiş otlar, sönük bir kül yığını ve derin tekerlek izleri kalmış."
+        },
+        {
+          "speaker": null,
+          "text": "Yaranı bastırarak doğrulmaya çalışırken çalıların dibinden kırık kolunu göğsüne sarmış yaşlı bir adam sürünerek çıkıyor. Adı Halvard; yıllarca Kül Manastırı'nın taşlarını yontmuş eski bir taş ustası."
+        },
+        {
+          "speaker": "Halvard",
+          "text": "Baskın bozuldu, kafileyi götürdüler... Yine de kargaşa bana kırık zincirden sıyrılıp çalılara yuvarlanacak yarım nefes verdi. Devriye artçısı dönmeden dağılmalıyız; ne soracaksan çabuk sor, yabancı."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c14b_mira_sor",
+          "text": "Halvard'a çatlak yüzlü bir kadını görüp görmediğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s14b_dagilan_konvoy",
+          "required_flags": [],
+          "forbidden_flags": [
+            "halvard_mira_gordu"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "mira_adi_biliniyor",
+            "mira_koru_notu",
+            "halvard_mira_gordu"
+          ],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Halvard",
+              "text": "Gördüm. Adı Mira'ydı. Manastır'ın altındaki Kemik Arşivi'ne indi; Siyah Kule'nin gizli geçidini arıyordu."
+            },
+            {
+              "speaker": "Halvard",
+              "text": "Yüzü korkmuyordu, yorgundu — yedinci kez aynı yükü taşıyan biri gibi. Hâlâ orada mı, hâlâ aynı kadın mı, bilmem."
+            }
+          ]
+        },
+        {
+          "id": "c14b_sevra_dosya",
+          "text": "Sevra'nın kız kardeşinin dosyasını Halvard'a göster.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s14b_dagilan_konvoy",
+          "required_flags": [
+            "sevra_kardesi_dosyasi_bulundu"
+          ],
+          "forbidden_flags": [
+            "sevra_kardes_gercegi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "sevra_kardes_gercegi",
+            "halvard_liste_dogruladi"
+          ],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Halvard",
+              "text": "Bu kayıt Manastır'da bir taş levhanın altında yazılı. Yedi yıl önce giden o rahibe, kefaret listesindeki yedinci kurban. Kendi isteğiyle gittiğini söylerler ama ben buna hiç inanmadım."
+            },
+            {
+              "speaker": "Halvard",
+              "text": "Sevra bunu biliyorsa yedi yıldır susuyor. Bilmiyorsa söylemek ağır."
+            }
+          ]
+        },
+        {
+          "id": "c14b_sevra_bilgi",
+          "text": "Orlu'dan duyduğun Sevra'nın kız kardeşi bilgisini Halvard'a sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s14b_dagilan_konvoy",
+          "required_flags": [
+            "orlu_sevra_kardesi_bilgisi"
+          ],
+          "forbidden_flags": [
+            "sevra_kardes_gercegi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "sevra_kardes_gercegi",
+            "halvard_liste_dogruladi"
+          ],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Halvard",
+              "text": "Orlu yarısını doğru söylemiş. Gerisi Manastır'daki taş levhada yazılı."
+            },
+            {
+              "speaker": "Halvard",
+              "text": "Sevra'nın kız kardeşi isteyerek gitmedi; yedi yıl önce ona isteyerek gitti dedirttiler."
+            }
+          ]
+        },
+        {
+          "id": "c14b_devam",
+          "text": "Yaranı sarıp Halvard'la ayrıl ve bataklığa doğru ilerle.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s17_spor_batagi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "mira_adi_biliniyor"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Halvard",
+              "text": "Arşiv haritam arabalarda kaldı, sana verecek kâğıdım yok. Ama aradığın o çatlak yüzlü kadının adını unutma: Mira. Manastır'ın altında izini bu adla ara."
+            },
+            {
+              "speaker": null,
+              "text": "Halvard batı patikasına doğru sendeleyerek uzaklaşırken, kurtaramadığın otuz iki kişinin ağırlığıyla yeşil spor sisinin içine yürüyorsun."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "d4_s15_yasli_tas_ustasi",
       "day": 4,
       "title": "Yaşlı Taş Ustası",
@@ -2046,15 +2350,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Yaşlı taş ustası sırtını kalın bir gürgen köküne vermiş, kırık kolunu bez parçalarıyla göğsüne sarmış dinleniyor. Adı Halvard; tam otuz yıl Kül Manastırı'nın siyah taşlarını yontmuş, beş yıl önce neyin harcını kardığını anlayınca kaçtığı için o günden beri aranıyormuş."
+          "text": "Yaşlı taş ustası sırtını kalın bir gürgen köküne vermiş, kırık kolunu bez parçalarıyla göğsüne sarmış soluklanıyor. Adı Halvard; tam otuz yıl Kül Manastırı'nın siyah taşlarını yontmuş, beş yıl önce neyin harcını kardığını anlayınca kaçtığı için o günden beri aranıyormuş."
         },
         {
           "speaker": "Halvard",
-          "text": "Beni o zincirlerden çıkardın, yabancı. Manastır taşının tozunu yıllarca soluyan adam unutmayı bilmez; sana bir kefaret borcum var. Kimi, neyi arıyorsan şimdi sor; şafak sökmeden dağılacağız."
+          "text": "Beni o zincirlerden çıkardın, yabancı. Manastır taşının tozunu yıllarca soluyan adam unutmayı bilmez; sana bir borcum var. Kimi, neyi arıyorsan şimdi sor; müritler takviyeyle dönmeden, gün inmeden dağılacağız."
         },
         {
           "speaker": null,
-          "text": "Halvard konuşurken kırık koluna rağmen sesi taş ustası çekici kadar sert ve tok çıkıyor. Gözlerinin derininde yıllarca manastırın alt mahzenlerinde gördüğü şeylerin karanlık gölgesi hiç silinmeden duruyor."
+          "text": "Halvard konuşurken kırık koluna rağmen sesi taş ustası çekici kadar tok çıkıyor. Gözlerinin derininde manastır mahzenlerinin silinmeyen gölgesi duruyor."
         }
       ],
       "choices": [
@@ -2068,20 +2372,24 @@
           "required_flags": [],
           "required_gold": 0,
           "set_flags": [
+            "mira_adi_biliniyor",
             "mira_koru_notu",
             "halvard_mira_gordu"
           ],
           "response_dialogue": [
             {
               "speaker": "Halvard",
-              "text": "Gördüm. Manastır'ın altındaki arşive indi. Kemik Arşivi'ne. Kulenin gizli geçidini arıyordu."
+              "text": "Gördüm. Adı Mira'ydı. Manastır'ın altındaki Kemik Arşivi'ne indi; Siyah Kule'nin gizli geçidini arıyordu."
             },
             {
               "speaker": "Halvard",
-              "text": "Yüzü korkmuyordu. Yorgundu. Bir kişinin yedinci kez aynı şeyi yaptığındaki yorgunluk gibi."
+              "text": "Yüzü korkmuyordu, yorgundu — yedinci kez aynı yolu yürüyen biri gibi. Hâlâ orada mı, hâlâ tanıdığın o kadın mı, kimse bilmez."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "halvard_mira_gordu"
+          ]
         },
         {
           "id": "c15_sevra_dosya",
@@ -2108,7 +2416,10 @@
               "text": "Sevra bunu biliyorsa yedi yıldır susuyor. Bilmiyorsa söylemek ağır."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "sevra_kardes_gercegi"
+          ]
         },
         {
           "id": "c15_sevra_bilgi",
@@ -2135,7 +2446,10 @@
               "text": "Sevra'nın kız kardeşi isteyerek gitmedi. Ona isteyerek gitti dedirttiler."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "sevra_kardes_gercegi"
+          ]
         },
         {
           "id": "c15_devam",
@@ -2146,15 +2460,17 @@
           "next_scene_id": "d4_s16_konvoyun_son_gecesi",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": [],
+          "set_flags": [
+            "mira_adi_biliniyor"
+          ],
           "response_dialogue": [
             {
               "speaker": "Halvard",
-              "text": "Yolun açık olsun evlat. Bu ormanın içi de dışı gibi soğuk, ama sen gözünü karartma."
+              "text": "Gitmeden şu adı aklında tut, evlat: aradığın o çatlak yüzlü kadının adı Mira'dır. Arşiv'in taşları onun adını fısıldıyor."
             },
             {
               "speaker": null,
-              "text": "Yaşlı ustayla baş selamı verip gecenin dinlenecek kuytusuna doğru yürüyorsun."
+              "text": "Yaşlı ustayla baş selamı verip dağılan kurtulanların son mola yerine doğru yürüyorsun."
             }
           ]
         }
@@ -2163,9 +2479,9 @@
     {
       "id": "d4_s16_konvoyun_son_gecesi",
       "day": 4,
-      "title": "Konvoyun Son Gecesi",
+      "title": "Konvoyun Son Molası",
       "background_id": "koru_konvoy_kampi",
-      "character_id": null,
+      "character_id": "tas_ustasi_halvard",
       "audio_id": "amb_ates_citirtisi",
       "is_ending": false,
       "ending_type": null,
@@ -2173,19 +2489,19 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Sabaha kadar küçük bir ateş yakıyorsunuz. Kurtulanlar ormanın içinde farklı yönlere dağılıyor; her biri sana bir bakış, bir baş eğişi bırakıp gidiyor. Halvard en sona kalıyor; yanında bir tomar kâğıt."
+          "text": "Kurtulanlar küçük gruplara bölünüp batı patikalarına dağılıyor; kırık zincirlerin izini sile sile güneydeki halk kamplarına doğru çekiliyorlar. Her biri sana sessiz bir baş eğişi bırakıp ağaçların ardında kayboluyor. En sona Halvard kalıyor; koltuğunun altında yağlı bir tomar kâğıt."
         },
         {
           "speaker": "Halvard",
-          "text": "Manastır'ın altına inmeyi düşünüyorsan Arşiv'in giriş haritası bu. Kullan ya da yak. Ama bilgi taşıdığın sürece, avlanılacaksın."
+          "text": "Manastır'ın altına, Mira'nın indiği Arşiv'e gideceksen giriş haritası bu. Kullan ya da yak; ama bilgi taşıdığın sürece avlanacaksın. Biz güneydeki halk kampında toplanacağız — gün gelip kapıya dayandığında borcumuzu orada öderiz."
         },
         {
           "speaker": null,
-          "text": "Ateş küllenirken Zar avucunda nabız gibi atıyor. Sanki birisi, çok uzaktan, aynı ritimle yürüyor."
+          "text": "İkindi rüzgârı son közleri savururken avucundaki Kader Zarı nabız gibi atıyor. Sanki çok uzaktan, taş duvarların ardından birinin kalbi aynı ritimle karşılık veriyor."
         },
         {
           "speaker": null,
-          "text": "Ağaç dalları arasında ağarmaya başlayan gökyüzü, önündeki gecenin sona erdiğini haber veriyor. Halvard son kez ocağın küllerini ayağıyla örtüp karanlığın içinden batı patikasına doğru yöneliyor."
+          "text": "Halvard ocağın küllerini çizmesiyle örtüp son kez elini göğsüne koyuyor ve batı patikasında gözden kayboluyor."
         }
       ],
       "choices": [
@@ -2205,11 +2521,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Halvard'ın ince çizimlerle doldurduğu haritayı katlayıp ceketinin iç cebine yerleştiriyorsun."
+              "text": "Halvard'ın ince çizimlerle doldurduğu Arşiv haritasını katlayıp iç cebine yerleştiriyorsun."
             },
             {
               "speaker": null,
-              "text": "Sabahın ağır sisi bataklığa inerken nihayet yeniden yola koyuluyorsun."
+              "text": "İkindi sisi bataklığa çökerken nihayet yeniden yola koyuluyorsun."
             }
           ]
         },
@@ -2231,7 +2547,10 @@
               "text": "Alevin çıtırtısı fısıltıyı bastırıyor. Orman bir an sessizleşiyor. Ateşin yanında oturmak, konuşmaktan daha çok şey söylüyor."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "konvoy_ates_basi"
+          ]
         }
       ]
     },
@@ -2248,25 +2567,25 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Ormanın kalbine yaklaştıkça hava ağırlaşıyor. Ağaçlar arasında yeşil bir sis yükseliyor; sızan sporlar gözünü yakıyor, ciğerlerini kazıyor. Her adımda yerden havalanan toz, parlak yeşil bir bulut."
+          "text": "Ormanın kalbine yaklaştıkça hava ağırlaşıyor. Ağaçların arasından parlak yeşil bir spor sisi yükseliyor; her nefeste gözünü yakıyor, boğazını kazıyor."
         },
         {
           "speaker": null,
-          "text": "Patikanın kenarında, yarı gömülü, bir ceset: tanıdık zırh, tanıdık botlar, tanıdık yırtık pelerin. Yüzü kemikleşmiş; ama göğsündeki altı derin çentik, kendi zırhındaki çentiklerle birebir aynı."
+          "text": "Patikanın kenarında, yosuna yarı gömülü kemikleşmiş bir ceset yatıyor: tanıdık yırtık yol pelerini, tabanında seninkiyle birebir aynı yırtığı taşıyan botlar. Kemikleşmiş göğsün üstündeki deri kayışta bıçakla kazınmış altı derin çentik var; kemerinin altında yağlı bir beze sarılı katlı bir not seçiliyor."
         },
         {
           "speaker": "Kendi Sesin",
-          "text": "Bu bir yankı. Bu bir uyarı. Buraya daha önce geldin; ve bir önceki sen geçemedi."
+          "text": "Bu bir sanrı değil. Kulede ve surda gördüğün o ikiz figür, peşindeki ayak sesleri... Hepsi önceki döngüdeki senin yankındı. Ve altıncı sen buradan geçemedi."
         },
         {
           "speaker": null,
-          "text": "Ayaklarının altında ezilen çürük yosunlar her adımda soğuk su fışkırtıyor. Zehirli yeşil sis göz kapaklarına ağır bir perde gibi inerken yerdeki eski zırhın göğsündeki kesiklere bakmaktan kendini alamıyorsun."
+          "text": "Çürük yosunlar botlarının altında soğuk su fışkırtıyor. Zehirli yeşil sis görüşünü daraltırken kendi bedeninin altıncı kalıntısına bakmaktan kendini alamıyorsun."
         }
       ],
       "choices": [
         {
           "id": "c17_cesede_dokun",
-          "text": "Cesedin zırhındaki altı çentiği incele.",
+          "text": "Cesedin kayışındaki altı çentiği incele ve yağlı bezdeki notu oku.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
@@ -2274,23 +2593,31 @@
           "required_flags": [],
           "required_gold": 0,
           "set_flags": [
-            "kendi_cesedi_gorulmus"
+            "kendi_cesedi_gorulmus",
+            "onceki_dongu_notu_okundu"
           ],
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Çentikler tek tek, aynı el tarafından kazınmış. Son çentik taze: zırhın üstünde reçine gibi parlıyor. Cesedin avucunda kemik bir zar var; ama yüzlerinden biri ezilmiş."
+              "text": "Kayıştaki altı çentik aynı bıçaktan çıkmış; avucunun içinde yüzü ezilmiş bir kemik zar dağılmış. Yağlı bezin içindeki kâğıtta kendi eğik el yazın duruyor."
             },
             {
               "speaker": "Kendi Sesin",
-              "text": "Altı. Yedinci sen sensin. Bunu aklından çıkarma."
+              "text": "'Altıncı denemem burada bitti. Yedinci sen, dinle: son gün Siyah Kule'nin tepesinde Taş sana döngüyü kurtuluş, merhamet diye sunacak. İnanma. Her döngü bir yolcuyu kapı yapar, Taş'ı besler. Kaç kez daha döneceksin?'"
+            },
+            {
+              "speaker": null,
+              "text": "Kâğıdı katlayıp koynuna yerleştiriyorsun; artık hem peşindeki ayak seslerinin kim olduğunu hem de bu döngünün yedinci olduğunu biliyorsun."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "onceki_dongu_notu_okundu"
+          ]
         },
         {
           "id": "c17_darya_ceset",
-          "text": "Darya'ya yerdeki zırhlı cesedi göster.",
+          "text": "Darya'ya yerdeki kemikleşmiş cesedi göster.",
           "next_scene_id": "d4_s17_spor_batagi",
           "required_flags": [
             "yoldas_darya"
@@ -2310,7 +2637,7 @@
           "response_dialogue": [
             {
               "speaker": "Darya",
-              "text": "Bu zırhın kesikleri... Seninle aynı boyda, aynı çentikler. Orman aklımızla oynamıyor, değil mi?"
+              "text": "Bu pelerinin kesimi, şu botların yırtığı... Seninle aynı boyda, kayışında altı çentik. Orman aklımızla oynamıyor, değil mi?"
             },
             {
               "speaker": null,
@@ -2375,6 +2702,30 @@
             {
               "speaker": null,
               "text": "Marn titreyen elini bezle örtüp sayfa kenarına aceleyle birkaç işaret koyuyor."
+            }
+          ]
+        },
+        {
+          "id": "c17_konvoy_vicdani",
+          "text": "Spor sisinin içinden gelen uzak zincir yankısına kulak ver.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s17_spor_batagi",
+          "required_flags": [
+            "konvoy_birakildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Yeşil sisin içinde geride bıraktığın konvoyun demir şakırtısı ve çocukların boğuk sesi yankılanıyor."
+            },
+            {
+              "speaker": "Kendi Sesin",
+              "text": "Kurtarabilecekken sırtını döndün. Koru bunu unutmaz; Taş da unutmaz."
             }
           ]
         },
@@ -2461,7 +2812,7 @@
             },
             {
               "speaker": null,
-              "text": "Kendi zırhını taşıyan o eski cesedi ardında bırakırken adımların hızlanıyor."
+              "text": "Kendi izini taşıyan o eski cesedi ardında bırakırken adımların hızlanıyor."
             }
           ]
         },
@@ -2473,7 +2824,8 @@
           "stat_changes": {},
           "next_scene_id": "d4_s18_yoldas_ikilemi",
           "required_flags": [
-            "mira_haritasi_incelendi"
+            "mira_haritasi_incelendi",
+            "mira_adi_biliniyor"
           ],
           "required_gold": 0,
           "set_flags": [
@@ -2526,7 +2878,7 @@
     {
       "id": "d4_s18_yoldas_ikilemi",
       "day": 4,
-      "title": "Gece Konuşması",
+      "title": "Alacakaranlık Molası",
       "background_id": "koru_kamp_gecesi",
       "character_id": null,
       "audio_id": "amb_ates_citirtisi",
@@ -2536,15 +2888,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Yeşil spor bulutu nihayet ardında kaldı. Kuru bir kaya kovuğunun önünde küçük bir ateş yakıyorsun; bu kuytuda korunun fısıltısı bile birkaç adım ötede kesiliyor. Gün boyu içine işleyen yorgunluk, omuzlarından aşağı ağır bir pelerin gibi iniyor."
+          "text": "Yeşil spor bulutu ardında kaldı. Gün korunun tepelerinde solarken kuru bir kaya kovuğunun önünde küçük bir mola ateşi yakıyorsun; bu kuytuda ağaçların fısıltısı bile birkaç adım ötede kesiliyor. Gün boyu içine işleyen yorgunluk omuzlarına çöküyor."
         },
         {
           "speaker": null,
-          "text": "Ama bu ormanın asıl oyunu gece başlar: ağaçlar her yolcunun en derin sırrını çekip ateşin ortasına atar. Kimisi suskunluğa gömülür, kimisi itirafın eşiğinde kıvranır, kimisi de kendi sesiyle baş başa kalır."
+          "text": "Ama korunun asıl oyunu ışık çekilirken başlar: ağaçlar her yolcunun sakladığı sırrı çekip ateşin ortasına atar. Kimisi suskunluğa gömülür, kimisi itirafın eşiğinde kıvranır, kimisi de kendi sesiyle baş başa kalır."
         },
         {
           "speaker": null,
-          "text": "Çatlayan kuru dallar alevin ortasında kısa kıvılcımlar saçarken ormanın derinlerinden gece kuşu bile ötmüyor. Bu sessiz bekleyişte herkesin taşıdığı sır ateşin sıcağıyla yüzeye çıkmak üzere."
+          "text": "Kuru dallar alevin içinde kısa kıvılcımlar saçarken ormanın derininden tek bir kuş sesi bile gelmiyor. Akşam ayazı inerken herkesin taşıdığı yük ateşin sıcağıyla yüzeye çıkmak üzere."
         }
       ],
       "choices": [
@@ -2586,11 +2938,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Çantana eğilen küçük gölgenin bileğinden yumuşak ama kesin bir hareketle yakalıyorsun."
+              "text": "Ateşin öte yanında küçük bir gölgenin çantanın kayışına doğru eğildiğini fark ediyorsun."
             },
             {
               "speaker": null,
-              "text": "Pip alev ışığında gözlerini kaçırıyor; kesen avucunun içinde titriyor."
+              "text": "Ses çıkarmadan ayağa kalkıp yanına yaklaşıyorsun; Pip'in omuzları kaskatı kesiliyor."
             }
           ]
         },
@@ -2642,7 +2994,7 @@
         },
         {
           "id": "c18_nobet",
-          "text": "Kimseyi rahatsız etme; geceyi nöbetle geçir.",
+          "text": "Kimseyi rahatsız etme; ateşi örtüp karanlık basmadan yola koyul.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
@@ -2658,11 +3010,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Kimseyi uyandırmadan sırtını kayaya yaslayıp nöbete geçiyorsun; gece ağır ama sessiz akıyor."
+              "text": "Kimseyi konuşturmadan közleri toprakla örtüp korunun çıkışına doğru yürümeye başlıyorsun; aranızda soğuk bir suskunluk asılı kalıyor."
             },
             {
               "speaker": null,
-              "text": "Şafak sökmeye yakın toprağın derininden sert bir çatlama sesi yükseliyor."
+              "text": "Alacakaranlık koyulaşırken ilerideki toprağın derininden sert bir çatlama sesi yükseliyor."
             }
           ]
         }
@@ -2681,19 +3033,19 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Darya'nın yüzü ateşin ışığında taş gibi. Elinde bileği kadar kalın bir kemer tokası; üstünde mühür: eski paralı birliğinin işareti. Sporlardan ve konvoydan sonra bu orman ona ne söylediyse, sonunda kemerini çözmüş."
+          "text": "Darya'nın yüzü ateşin ışığında taş gibi. Elinde bileği kadar kalın bir kemer tokası; üstünde eski paralı birliğinin mührü. Spor bataklığından ve korunun fısıltılarından sonra bu orman ona ne söylediyse, sonunda kemerini çözmüş."
         },
         {
           "speaker": "Darya",
-          "text": "On iki yıl önce Kül Ovası'nda bir köy yandı. Bunu önce emirle yaptık, sonra emri unuttuk. Bir kadın çıkıp bana baktı; gözlerini hâlâ görüyorum."
+          "text": "On iki yıl önce Kül Ovası'nda bir köy yandı. Önce emirle yaptık, sonra emri unuttuk. Alevlerin içinden bir kadın çıkıp bana baktı; gözlerini hâlâ görüyorum."
         },
         {
           "speaker": "Darya",
-          "text": "Bu akşam onu fısıltının içinde duydum. 'Yargıla beni' dedi. Sen yargıla, yolcu. Ya da yanımda dur. Hangisini yaparsan yap, kabul ederim."
+          "text": "Az önce onu yaprakların arasında duydum. 'Yargıla beni' dedi. Sen yargıla, yolcu. Ya da yanımda dur. Hangisini seçersen kabul ederim."
         },
         {
           "speaker": null,
-          "text": "Ateşin közleri hafifçe çökerken ikinizin arasındaki sessizlik geçmişin bütün küllerini de beraberinde getiriyor. Korunun soğuk rüzgârı kararını duymak için soluğunu tutmuş gibi bekler."
+          "text": "Ateşin közleri çökerken aranızdaki sessizlik geçmişin bütün küllerini önüne seriyor. Korunun serin rüzgârı hükmünü duymak için duraksamış gibi."
         }
       ],
       "choices": [
@@ -2719,7 +3071,10 @@
               "text": "Bir yıl sonra askerliği bıraktım. Kılıcımı korumaya sürdüm. Kefaret ödenmez, ama ağırlığı paylaşılır."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "darya_hikayesi_dinlendi_koru"
+          ]
         },
         {
           "id": "c19d_savun",
@@ -2737,11 +3092,11 @@
           "response_dialogue": [
             {
               "speaker": "Darya",
-              "text": "Kimse bana böyle bakmamıştı. O köyün külleri hâlâ üstümde, ama senin yanında temiz bir sebep var."
+              "text": "Kimse bana böyle bakmamıştı. O köyün külleri hâlâ omuzlarımda; senin yanında yürürsem bunun vebalini de bölüşeceksin. Ama kılıcım artık yalnızca seni koruyacak."
             },
             {
               "speaker": null,
-              "text": "Darya kemerini yeniden kuşanıp ateşin başına geçiyor; o gece gözleri ilk kez sakin."
+              "text": "Darya kemerini yeniden kuşanıyor; fısıltıların arasından yargılayıcı bir uğultu geçse de gözleri ilk kez sakin."
             }
           ]
         },
@@ -2769,7 +3124,7 @@
             },
             {
               "speaker": null,
-              "text": "Darya eşyalarını sırtlanıp şafak sökmeden karanlığın içinde kayboluyor; ateşte yalnızca tek başına kalıyorsun."
+              "text": "Darya eşyalarını sırtlanıp karanlık iyice basmadan ağaçların arasında kayboluyor; vicdanın temiz ama en güçlü kılıcını geride bıraktın."
             }
           ]
         }
@@ -2788,15 +3143,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Uyku öncesi ateş küllenirken Pip'in parmaklarının çantanın kayışında kıpırdadığını görüyorsun. Hareketlendiğin an küçük hırsız taş kesiliyor; avucunda sıkı sıkı tuttuğu şey senin deri altın kesen. Alevlerin titrek ışığı yüzüne vurduğunda gözlerinde hem korku hem de küçücük bir gururun kırıntısı okunuyor."
+          "text": "Bileğinden yumuşak ama kesin bir hareketle yakaladığın an küçük hırsız taş kesiliyor; avucunda sıkı sıkı tuttuğu şey senin deri altın kesen. Ateşin titrek ışığı yüzüne vurduğunda gözlerinde hem korku hem de kırık bir gurur okunuyor."
         },
         {
           "speaker": "Pip",
-          "text": "Çalmak... yani evet, çalıyordum ama kendim için değil. Şehirde, Kervan Kavşağı'nın arka sokaklarında küçük kız kardeşim var. Ciğerleri sönüyor, ilacı Lonca tefecilerinde; on beş altın etmezse sabaha çıkmaz."
+          "text": "Çalıyordum... evet, ama kendim için değil. Kervan Kavşağı'ndan kaçarken küçük kız kardeşimi yangından çıkan bir kervancıya bıraktım. Ciğerleri sönüyor; ilacı ve bakımı için on beş altın sözü verdim, bir sonraki mola yerinde adamı parayı almazsa onu sokağa bırakır."
         },
         {
           "speaker": "Pip",
-          "text": "Beni kovarsan gıkım çıkmaz, hak ettin. Ama bil ki ömrüm boyunca ilk kez başkasının kesesine uzanırken ellerim böyle titredi."
+          "text": "Kovarsan gıkım çıkmaz, hak ettin. Ama bil ki ömrümde ilk kez başkasının kesesine uzanırken ellerim böyle titredi."
         }
       ],
       "choices": [
@@ -2815,14 +3170,17 @@
           "response_dialogue": [
             {
               "speaker": "Pip",
-              "text": "Adı Fen. Yedi yaşında. Ateşi düşmüyor, doktor tüccarın hayvanlarına bakıyor, bizi dinlemiyor."
+              "text": "Adı Fen. Yedi yaşında. Ateşi düşmüyor, hekimler tüccarın hayvanlarına bakıyordu, bizi dinlemiyorlardı."
             },
             {
               "speaker": "Pip",
-              "text": "Çalışıyorum. Her gün. Ama bu şehirde çocuk çalışmasının fiyatı yok."
+              "text": "Çalıştım, her gün çalıştım. Ama o şehirde çocuk emeğinin fiyatı yoktu."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "pip_kardesi_sorusu"
+          ]
         },
         {
           "id": "c19p_altin_paylas",
@@ -2843,11 +3201,11 @@
           "response_dialogue": [
             {
               "speaker": "Pip",
-              "text": "On beş altın... Gerçekten mi? Beni satmadın mı? Öyleyse Kule'nin en sıkı kapısını bile senin için açacağım, söz!"
+              "text": "On beş altın... Gerçekten mi? Dağ geçidindeki kaçakçılarla hemen yollayacağım bunu! Beni satmadın; Kule'nin en sıkı kilidini bile senin için açacağım, söz!"
             },
             {
               "speaker": null,
-              "text": "Pip paraları gömleğinin içine dikerken yüzündeki korku yerini sarsılmaz bir sadakate bırakıyor."
+              "text": "Kesen hafifliyor ama Pip paraları gömleğinin içine dikerken yüzündeki korku yerini sarsılmaz bir sadakate bırakıyor."
             }
           ]
         },
@@ -2866,11 +3224,11 @@
           "response_dialogue": [
             {
               "speaker": "Pip",
-              "text": "Altını vermesen de elimi kesmedin... Seni unutmayacağım yolcu."
+              "text": "Altını vermesen de elimi kesmedin... Seni unutmayacağım yolcu. Yine de Fen için bir yol bulmak zorundayım."
             },
             {
               "speaker": null,
-              "text": "Keseni geri alıyorsun; Pip başını eğip ateşin öte yanına çekiliyor, arada sırada yine suçlu gözlerle sana bakıyor."
+              "text": "Keseni geri alıyorsun; Pip başını eğip ateşin öte yanına çekiliyor, aranızda kırık bir sessizlik kalıyor."
             }
           ]
         },
@@ -2893,11 +3251,11 @@
           "response_dialogue": [
             {
               "speaker": "Pip",
-              "text": "Peki. Zaten yalnız yürümeye alışkınım; sen de kendi şansını koru."
+              "text": "Peki. Zaten yalnız yürümeye alışkınım; sen de kendi keseni kolla."
             },
             {
               "speaker": null,
-              "text": "Pip keseni ayaklarının dibine fırlatıp ağaç gölgelerinin arasına koşarak uzaklaşıyor."
+              "text": "Pip keseni ayaklarının dibine bırakıp ağaç gölgelerinin arasına koşarak uzaklaşıyor; bir çocuğu bu koruya tek başına salmanın soğukluğu içine oturuyor."
             }
           ]
         }
@@ -2916,15 +3274,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Marn kalın deri defterini dizlerinin üstünde kapatmış; mürekkep lekeli parmakları köşesinde duruyor. Gözlüğünü çıkarıp küçük alevlerin oynadığı közlere dalıyor; omuzlarının çöküşünden belli ki haftalardır sırtında taşıdığı bir yükü indirmeye hazırlanıyor."
+          "text": "Marn kalın deri defterini dizlerinin üstünde kapatmış; mürekkep lekeli parmakları köşesinde duruyor. Gözlüğünü çıkarıp közlere dalıyor; omuzlarının çöküşünden Kervan Kavşağı'ndan beri sırtında taşıdığı bir yükü indirmeye hazırlandığı belli."
         },
         {
           "speaker": "Marn",
-          "text": "Bunlar Vael'e gönderdiğim gizli raporların kopyalarıydı. Her akşam iki satır: kaçıncı günde nerede olduğun, cebindeki taş, yüzündeki ifade. Eski borcumu silsin diye Lonca hesabına çalışıyordum."
+          "text": "Bunlar Vael'e ulaştırmak için tuttuğum gizli notlar. Kervan Kavşağı'na girdiğin andan beri: hangi tezgâha uğradığın, cebindeki taş, koruya hangi yoldan saptığın. Eski borcumu silsin diye Lonca hesabına yazıyordum."
         },
         {
           "speaker": "Marn",
-          "text": "Ama Fısıltı Korusu'nda o zarın sesini duyunca anladım; biz bir tüccarın hesabını değil, başka birinin kaderini yazıyoruz. Artık tek harf yazmıyorum. İstersen kalırım, istersen burada ayrılırız."
+          "text": "Ama bu koruda zarın ağırlığını görünce anladım; biz bir tüccarın hesabını değil, başka bir kaderi taşıyoruz. Artık tek harf yazmıyorum. İstersen kalırım, istersen burada ayrılırız."
         }
       ],
       "choices": [
@@ -2943,14 +3301,37 @@
           "response_dialogue": [
             {
               "speaker": "Marn",
-              "text": "Her satırda kendi adın geçiyor. Hâlâ okuyabiliyorum: Kervan Kavşağı'na girdiğin saat, hangi tezgâha uğradığın."
+              "text": "Her satırda senin tarifin geçiyor: çatlak yüzlü zarın taşıyıcısı, Kervan Kavşağı'na girdiğin saat, kiminle konuştuğun."
             },
             {
               "speaker": "Marn",
-              "text": "Hepsini yakacağım. Ama senin onayınla."
+              "text": "Hepsini gözünün önünde yakacağım. Ama senin kararınla."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "marn_defteri_okundu"
+          ]
+        },
+        {
+          "id": "c19m_vael_ifsa",
+          "text": "Vael'i şehirde zaten ifşa ettiğini hatırlat.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s19c_marn_raporu",
+          "required_flags": [
+            "vael_ihanet_etti"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Marn",
+              "text": "Biliyorum. Lonca'nın eli yandı, Vael'in borç defterleri duman oldu. Ama korku eski bir alışkanlık — elim yine de not düşmeye devam etti."
+            }
+          ]
         },
         {
           "id": "c19m_guven",
@@ -2968,11 +3349,11 @@
           "response_dialogue": [
             {
               "speaker": "Marn",
-              "text": "Küllerin arasında kalıyor işte. Bundan sonra kimsenin değil, senin gerçeğinin tanığıyım."
+              "text": "Küllerin arasında kalıyor işte. Bundan sonra Lonca'nın değil, senin gerçeğinin tanığıyım."
             },
             {
               "speaker": null,
-              "text": "Sayfalar alev alırken aranızdaki gergin duvar yıkılıyor; şafakta ikiniz de daha hafifsiniz."
+              "text": "Sayfalar alev alırken Vael'e daha önce giden izlerin riskini göze alıyorsun; yine de ateş sönerken aranızdaki duvar yıkılmış."
             }
           ]
         },
@@ -2999,7 +3380,7 @@
             },
             {
               "speaker": null,
-              "text": "Marn defterini çantasına koyup sessizce doğu patikasına doğru uzaklaşıyor."
+              "text": "Marn defterini çantasına koyup doğu patikasına doğru uzaklaşıyor; sızıntıyı kestin ama Manastır'ın önünde en keskin aklı kaybettin."
             }
           ]
         }
@@ -3008,7 +3389,7 @@
     {
       "id": "d4_s19d_yalniz_gece",
       "day": 4,
-      "title": "Yalnız Gece",
+      "title": "Yalnız Ateş",
       "background_id": "koru_kamp_gecesi",
       "character_id": null,
       "audio_id": "amb_ruya_fisilti",
@@ -3018,15 +3399,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Ateşin başında kimseler yok. Korunun uğultusu bile kesilmiş; kulağına yalnızca kendi soluk alışların ve küllerin çatlama sesi geliyor. Alevlerin karşısındaki gölgeler duvarlara çarpıp uzuyor, sonra kısalıp kendi şeklini alıyor. Karanlığın içinden konuşan ses birebir senin sesin."
+          "text": "Ateşin başında kimseler yok. Korunun uğultusu bile kesilmiş; kulağına yalnızca kendi soluk alışların ve küllerin çatlama sesi geliyor. Alevlerin karşısındaki gölgen kayaya çarpıp uzuyor, sonra kısalıp kendi şeklini alıyor. Karanlığın içinden konuşan ses birebir senin sesin."
         },
         {
           "speaker": "Kendi Sesin",
-          "text": "Yedinci kez aynı ateşin başındasın. Her seferinde kimseden yardım almadan yürüdün, her seferinde kendi ağırlığının altında tek başına kırıldın. Yine aynı yoldan mı gideceksin?"
+          "text": "Yedinci kez aynı ateşin başındasın. Her seferinde kimseden yardım almadan yürüdün, her seferinde kendi ağırlığının altında tek başına kırıldın. Bu döngüyü nasıl kıracaksın?"
         },
         {
           "speaker": null,
-          "text": "Ses ne yargılıyor ne de yol gösteriyor; yalnızca yüzyıllardır cevabını bekleyen soğuk bir soru gibi ateşin üstünde asılı kalıyor."
+          "text": "Ses ne yargılıyor ne yol gösteriyor; yalnızca yıllardır cevabını bekleyen soğuk bir soru gibi alevlerin üstünde asılı kalıyor."
         }
       ],
       "choices": [
@@ -3052,7 +3433,10 @@
               "text": "Bu seferki farklı olabilir. Ama bunun için bir şeyi farklı yapmalısın."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "yalniz_ses_dinlendi"
+          ]
         },
         {
           "id": "c19y_cevap",
@@ -3075,7 +3459,7 @@
             },
             {
               "speaker": null,
-              "text": "Ses gecenin içinde dağılıyor; avucundaki Kader Zarı her zamankinden biraz daha parlak ısınıyor."
+              "text": "Ses alacakaranlığın içinde dağılıyor; avucundaki Kader Zarı her zamankinden biraz daha sıcak atıyor."
             }
           ]
         },
@@ -3104,7 +3488,7 @@
             },
             {
               "speaker": null,
-              "text": "Rünleri söndürdüğünde alev yeniden duruluyor; şafağa kadar zihnin berraklaşıyor."
+              "text": "Rünleri söndürdüğünde alev duruluyor; karanlık derinleşirken zihnin berraklaşıyor."
             }
           ]
         }
@@ -3123,11 +3507,11 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Sabaha doğru zemin sallanıyor. Önündeki toprak çatlıyor ve içinden kemik gibi beyaz, kalın kökler fışkırıyor. Kökler birbirine dolanıp bir gövde oluşturuyor: kafa yerinde yuvarlak bir düğüm, kolları yerine uzun, sivri dallar."
+          "text": "Alacakaranlık koyulaşırken zemin sallanıyor. Önündeki toprak çatlıyor ve içinden kemik gibi beyaz, kalın kökler fışkırıyor. Kökler birbirine dolanıp bir gövde kuruyor: baş yerinde yuvarlak bir düğüm, kollar yerine uzun, sivri dallar."
         },
         {
           "speaker": null,
-          "text": "Koru Bekçisi. Fısıltının kaynağı, hafıza mezarlığının koruyucusu. Her sene biri onu aşmaya çalışmış, çoğu kemik olmuş. Bedeni yürürken ağaçlar eğiliyor; kendi gölgesini bile yutuyor."
+          "text": "Koru Bekçisi. Fısıltının kaynağı, hafıza mezarlığının koruyucusu. Her döngüde biri onu aşmaya çalışmış, çoğu köklerin altında kalmış. Gövdesi doğrulurken ağaçlar eğiliyor."
         },
         {
           "speaker": "Bekçi",
@@ -3135,7 +3519,7 @@
         },
         {
           "speaker": null,
-          "text": "Beyaz köklerin arasındaki karanlıktan yükselen reçine ve eski toprak kokusu başını döndürüyor. Dalların her hareketinde orman zemini hafifçe uğulduyor; bu yaratığı aşmadan geçide adım atamayacaksın."
+          "text": "Beyaz köklerin arasındaki yarıktan yükselen keskin reçine ve eski toprak kokusu başını döndürüyor. Bu eşiği aşmadan korudan çıkamayacaksın."
         }
       ],
       "choices": [
@@ -3162,21 +3546,25 @@
             },
             {
               "speaker": null,
-              "text": "Tek başına değil, güvenle bağlandığın bir elin gücüyle canavarın ölü gövdesini yarıp geçiyorsunuz."
+              "text": "Tek başına değil, güvenle bağlandığın bir elin gücüyle kök ağını yarıp geçide çıkıyorsunuz."
             }
+          ],
+          "forbidden_flags": [
+            "yoldas_kaybedildi",
+            "yalniz_yolcu"
           ]
         },
         {
           "id": "c20_kilicla",
-          "text": "Bekçi'nin kök kollarına kılıçla saldır.",
+          "text": "Bekçi'nin kök kollarına doğrudan saldır.",
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Bekçi'nin dalı seni yere seriyor; kemikler çatırdıyor, nefesin kesiliyor.",
+              "outcome_text": "Bekçi'nin kalın dalı seni yere seriyor; kaburgaların çatırdıyor, kanlar içinde sürünerek kök geçidinden dışarı kendini atıyorsun.",
               "stat_changes": {
                 "health": -28
               },
-              "next_scene_id": "d4_s21_kokun_bedeli",
+              "next_scene_id": "d4_s21b_koklerden_kacis",
               "set_flags": [
                 "bekci_agir_yara"
               ]
@@ -3201,7 +3589,7 @@
               ]
             },
             "26-33": {
-              "outcome_text": "Kılıcın gövdenin ortasındaki düğümü yarıyor; Bekçi yere yığılıyor.",
+              "outcome_text": "Keskin darben gövdenin ortasındaki düğümü yarıyor; Bekçi inleyerek dizlerinin üstüne çöküyor.",
               "stat_changes": {
                 "health": -2
               },
@@ -3211,7 +3599,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Düğümün içinde kemik bir kalp titriyor; kılıcının ucu ona hafifçe dokunuyor ve Bekçi sana saygıyla eğiliyor.",
+              "outcome_text": "Düğümün içinde kemik bir kalp titriyor; silahının ucu ona hafifçe dokunuyor ve Bekçi bir yolcuyu tanımış gibi saygıyla eğiliyor.",
               "stat_changes": {
                 "fate_tokens": 1
               },
@@ -3235,11 +3623,11 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Bir kök ayak bileğini yakalıyor; yere kapanıp sürükleniyorsun, çok kan kaybediyorsun.",
+              "outcome_text": "Bir kök ayak bileğini yakalayıp seni taşlara sürüklüyor; çok kan kaybederek son anda kök sınırından dışarı yuvarlanıyorsun.",
               "stat_changes": {
                 "health": -22
               },
-              "next_scene_id": "d4_s21_kokun_bedeli",
+              "next_scene_id": "d4_s21b_koklerden_kacis",
               "set_flags": [
                 "bekci_agir_yara"
               ]
@@ -3295,12 +3683,12 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Çizgiler gözünün önünde dönüyor; Bekçi'nin sesi kafatasının içinde yankılanıyor, burnundan kan akıyor.",
+              "outcome_text": "Çizgiler gözünün önünde dönüyor; Bekçi'nin sesi kafatasında yankılanıyor, burnundan kan akarken sendeleyerek geçitten dışarı atıyorsun kendini.",
               "stat_changes": {
                 "health": -20,
                 "fate_tokens": -1
               },
-              "next_scene_id": "d4_s21_kokun_bedeli",
+              "next_scene_id": "d4_s21b_koklerden_kacis",
               "set_flags": [
                 "bekci_agir_yara"
               ]
@@ -3364,15 +3752,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Koru Bekçisi'nin düğümlü beyaz gövdesi keskin bir çatırtıyla yarılarak yavaşça dağılıyor; kuru lifler toprakla birleşirken ormanın boğucu fısıltısı da birden susuyor. Ayaklarının dibinde yalnızca kemik beyazı kökler ve nefesini tutmuş ağır bir sessizlik kalıyor."
+          "text": "Geçidi aştığın anda Koru Bekçisi'nin beyaz kök gövdesi ardında hareketsiz kalıyor; ister kırılmış, ister geri çekilmiş, ister gölgesinden sızılmış olsun, korunun eşiği seni artık tutamıyor. Ormanın boğucu fısıltısı bıçak gibi kesiliyor."
         },
         {
           "speaker": null,
-          "text": "Kök yığınının tam kalbinde ince, zümrüt yeşili bir damar hâlâ nabız gibi atıyor; Bekçi'nin özü damla damla dışarı sızıyor. Çatlaktan yükselen keskin reçine ve taze yağmur kokusu yaralarını bile sızlatıyor."
+          "text": "Yarılmış toprağın kenarında, geçidin sarsıntısıyla kopmuş kalın bir kökün ucundan zümrüt yeşili reçineli bir öz damla damla sızıyor. Yükselen keskin çam ve taze yağmur kokusu yaralarını bile sızlatıyor."
         },
         {
           "speaker": null,
-          "text": "Yeşil damardan sızan ışık yavaşça sönerken bütün ormanın üzerindeki ağır sis tabakası da ilk kez inceliyor. Kırılan beyaz köklerin kokusu hâlâ keskin ama tehdit artık ardında kalmış."
+          "text": "Yeşil damarın ışıltısı yavaşça sönerken bütün ormanın üstündeki ağır sis tabakası da ilk kez inceliyor. Tehdit ardında kaldı; önünde korunun çıkışı görünüyor."
         }
       ],
       "choices": [
@@ -3398,7 +3786,7 @@
             },
             {
               "speaker": null,
-              "text": "Şişeyi kapattığın an kemik kökler son bir kez sarsılıp tamamen çöküyor."
+              "text": "Şişeyi kapattığın an yarılmış kökler son bir kez ürperip toprağın altına çekiliyor."
             }
           ]
         },
@@ -3420,7 +3808,10 @@
               "text": "Köklerin arasından sesler akıyor: yüzlerce yolcunun vedaları, yarım kalmış cümleleri. Hepsinde aynı kelime tekrarlanıyor: 'yedinci'."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "koru_kok_hafizasi"
+          ]
         },
         {
           "id": "c21_ilerle",
@@ -3435,11 +3826,78 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Beyaz kök enkazının üstünden atlayıp yeniden patikaya basıyorsun; orman artık seni tutamıyor."
+              "text": "Beyaz kök geçidini ardında bırakıp yeniden patikaya basıyorsun; orman artık seni tutamıyor."
             },
             {
               "speaker": null,
               "text": "Ağaç gövdeleri birer birer arkada kalırken önünden serin dağ rüzgârı esmeye başlıyor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_s21b_koklerden_kacis",
+      "day": 4,
+      "title": "Köklerden Kaçış",
+      "background_id": "koru_kemik_kokleri",
+      "character_id": null,
+      "audio_id": "amb_orman_fisilti",
+      "is_ending": false,
+      "ending_type": null,
+      "skip_scene_drain": false,
+      "dialogue": [
+        {
+          "speaker": null,
+          "text": "Kanlar içinde sendeleyerek kök geçidinden dışarı kendini atıyorsun. Koru Bekçisi yenilmedi, seni bırakmadı — yalnızca korunun sınır çizgisini aştığın için beyaz dallar ardında hışırdayarak geri çekiliyor."
+        },
+        {
+          "speaker": null,
+          "text": "Köklerin özüne uzanacak ne gücün ne vaktin var. Her nefeste göğsün sızlıyor, ama en azından fısıltının boğucu halkası nihayet kırıldı."
+        },
+        {
+          "speaker": null,
+          "text": "Önündeki ağaçlar seyrekleşiyor; soğuk dağ rüzgârı yüzündeki kanı ve teri kurutarak seni korunun dışına çağırıyor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c21b_dinle",
+          "text": "Ardında kapanan köklerin son uğultusuna kulak ver.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s21b_koklerden_kacis",
+          "required_flags": [],
+          "forbidden_flags": [
+            "koru_kok_hafizasi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "koru_kok_hafizasi"
+          ],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kapanan köklerin arasından yüzlerce eski yolcunun yarım vedası yükseliyor; hepsinde aynı kelime yankılanıyor: 'yedinci'."
+            }
+          ]
+        },
+        {
+          "id": "c21b_ilerle",
+          "text": "Yaralarını bastırıp korunun çıkışına doğru yürü.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s22_koru_biter",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Dişlerini sıkıp karanlık ağaç duvarını ardında bırakıyorsun; serin dağ havası ciğerlerine doluyor."
             }
           ]
         }
@@ -3458,15 +3916,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Ağaç gövdeleri bir bir seyrekleşiyor, birbirine kenetlenmiş kalın dallar başının üstünden çekiliyor. Yaprak perdesi aralandıkça yukarıdaki gökyüzü kendini gösteriyor: kurşuni, soğuk, yıldızsız ama sonunda açık bir kubbe. Saatlerdir ilk kez göğsüne isli değil, serin bir dağ havası doluyor."
+          "text": "Ağaç gövdeleri bir bir seyrekleşiyor, başının üstündeki kara dallar nihayet açılıyor. Yukarıda kurşuni, yıldızsız, akşam karanlığına dönen açık bir gökyüzü uzanıyor. Saatler sonra ilk kez göğsüne isli sis değil, bıçak gibi serin bir dağ havası doluyor."
         },
         {
           "speaker": null,
-          "text": "Korunun zehirli fısıltısı arkandaki karanlık ağaçların arasında kalıyor. Önünde ise çıplak, keskin kayalardan oluşan dik bir yamaç yükseliyor; tepede gökyüzünü yaran karanlık siluet gittikçe yaklaşıyor."
+          "text": "Korunun zehirli fısıltısı ardındaki karanlık duvarın içinde kalıyor. Önünde çıplak, keskin kayalardan oluşan dik bir yamaç yükseliyor; tepede gökyüzünü yaran karanlık siluet ve ince bir duman sütunu seçiliyor."
         },
         {
           "speaker": null,
-          "text": "Ağaç gölgelerinden tamamen çıkıp açık havaya bastığında rüzgâr saçlarını ve pelerinini savuruyor. Uzaktaki siyah kaya sırtının ardında yaklaşan büyük hesaplaşmanın soğuğu şimdiden yüzüne çarpıyor."
+          "text": "Açık havaya adım attığında rüzgâr pelerinini savuruyor. Yaklaşan büyük hesaplaşmanın soğuğu şimdiden yüzüne çarpıyor."
         }
       ],
       "choices": [
@@ -3488,7 +3946,10 @@
               "text": "Ağaçlar tek bir duvar gibi duruyor; içlerinden tek bir fısıltı bile gelmiyor. Orman seni hatırlıyor, ama sana bir şey borçlu değil artık."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "koru_geriye_bakildi"
+          ]
         },
         {
           "id": "c22_dere",
@@ -3517,6 +3978,30 @@
           "stay_in_scene": true
         },
         {
+          "id": "c22_yoldas_yasi",
+          "text": "Yanındaki boşluğa dönüp bir an duraksıyorsun.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s22_koru_biter",
+          "required_flags": [
+            "yoldas_kaybedildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Alışkanlıkla omzunun üzerinden yanına bakıyorsun — rüzgâr yalnızca boş patikayı süpürüyor. Az önce yollarını ayırdığın yoldaşın yokluğu, dağ ayazından daha keskin."
+            },
+            {
+              "speaker": null,
+              "text": "Yol uzun ve bundan sonrasını tek başına yürüyeceksin."
+            }
+          ]
+        },
+        {
           "id": "c22_ilerle",
           "text": "Yamaca doğru yürümeye devam et.",
           "requires_dice": false,
@@ -3543,7 +4028,7 @@
       "id": "d4_s23_elden_veda",
       "day": 4,
       "title": "Elden'in Veda Şarkısı",
-      "background_id": "koru_rehber_kulubesi",
+      "background_id": "koru_cikisi",
       "character_id": "kor_ozan_elden",
       "audio_id": "amb_orman_yol",
       "is_ending": false,
@@ -3552,15 +4037,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Yamacın eteğindeki son bodur çalının dibinden yavaş, tek telli bir ezgi yükseliyor. Kör Ozan Elden düz bir kayanın üstüne oturmuş, rüzgâra karşı lavtasını kucağında tutuyor. Korudan senin önünden nasıl geçip buraya vardığını sormuyorsun bile; bazı insanlar yolun kendisidir."
+          "text": "Yamacın eteğindeki son bodur çalının dibinden yavaş, tek telli bir ezgi yükseliyor. Kör Ozan Elden düz bir kayanın üstüne oturmuş, rüzgâra karşı kemik lavtasını kucağında tutuyor. Korudan senin önünden nasıl geçip buraya vardığını sormuyorsun bile; bazı insanlar yolun kendisidir."
         },
         {
           "speaker": "Elden",
-          "text": "Son şarkımı vedaya sakladım, yolcu. İyi dinle: Manastır'ın gözetimi altındaki bir rahibe yedi yıldır tek bir kayıp isim için nefes alıyor. O ismi doğru yerde söylersen, taşa kesmiş kalpleri bile çözersin."
+          "text": "Son şarkımı vedaya sakladım, yolcu. İyi dinle: Manastır'ın gözetimi altındaki bir rahibe yedi yıldır tek bir kayıp isim için nefes alıyor. O gerçeği doğru yerde söylersen, taşa kesmiş kalpleri bile çözersin."
         },
         {
           "speaker": null,
-          "text": "Kör ozanın kemik lavtasından çıkan her yavaş nota, geçip geldiğin korunun bütün ağırlığını hafifleterek havaya karışıyor. Sözleri bittiğinde tepedeki manastır yoluna doğru ilk kez daha net görerek bakıyorsun."
+          "text": "Kemik lavtadan çıkan her ağır nota, korudan sırtında getirdiğin yükü bir anlığına hafifletiyor. Tepedeki karanlık manastır yoluna ilk kez daha berrak bakıyorsun."
         }
       ],
       "choices": [
@@ -3577,7 +4062,8 @@
           "required_gold": 0,
           "set_flags": [
             "sevra_kardes_gercegi",
-            "elden_liste_dogruladi"
+            "elden_liste_dogruladi",
+            "mira_adi_biliniyor"
           ],
           "forbidden_flags": [
             "sevra_kardes_gercegi"
@@ -3585,11 +4071,11 @@
           "response_dialogue": [
             {
               "speaker": "Elden",
-              "text": "Evet. Yedi yıl önce Kefe'den ayrılıp kuyuya inen o rahibe, Taş'ın otuz altısı içinde yedinci. Otuz altıncı yüz ise başka bir kadının: seninle aynı kandan olanın. Sevra bunu tam bilmiyor; yarısını biliyor. Yarısını taşımak, hiç taşımamaktan ağır."
+              "text": "Evet. Yedi yıl önce Kefe'den ayrılıp kuyuya inen o adsız rahibe, Taş'ın kefaret listesindeki yedinci kurban. Otuz altıncı yüz ise başka bir kadının: seninle aynı kandan olanın — Mira'nın. Sevra gerçeğin yarısını biliyor; yarısını taşımak, hiç taşımamaktan ağırdır."
             },
             {
               "speaker": "Elden",
-              "text": "Bu bilgiyi ona yalnız söyleme. Yanındaki kanıtı da göster."
+              "text": "Bu gerçeği ona yalnız söyleme. Yanındaki kanıtı da göster."
             }
           ],
           "stay_in_scene": true
@@ -3601,7 +4087,9 @@
           "dice_outcomes": null,
           "stat_changes": {},
           "next_scene_id": "d4_s23_elden_veda",
-          "required_flags": [],
+          "required_flags": [
+            "mira_adi_biliniyor"
+          ],
           "required_gold": 0,
           "set_flags": [
             "elden_mira_son_bilgi"
@@ -3612,7 +4100,35 @@
               "text": "Manastır'ın altındaki arşive indi. Çıktığını görmedim. Ama oradan çıkmak da kolay değil; kapılar bir yönde açılır."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "elden_mira_son_bilgi"
+          ]
+        },
+        {
+          "id": "c23_kadin_son",
+          "text": "Çatlak yüzlü kadın hakkında bildiği son şeyi sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s23_elden_veda",
+          "required_flags": [],
+          "forbidden_flags": [
+            "mira_adi_biliniyor",
+            "elden_mira_son_bilgi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "elden_mira_son_bilgi",
+            "mira_adi_biliniyor"
+          ],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Elden",
+              "text": "Adı Mira'dır, yolcu. Manastır'ın altındaki Kemik Arşivi'ne indi. Çıktığını görmedim; oranın kapıları yalnız tek yöne açılır."
+            }
+          ]
         },
         {
           "id": "c23_veda",
@@ -3623,11 +4139,13 @@
           "next_scene_id": "d4_s24_manastirin_golgesi",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": [],
+          "set_flags": [
+            "mira_adi_biliniyor"
+          ],
           "response_dialogue": [
             {
               "speaker": "Elden",
-              "text": "Şarkının son notasını unutma, yolcu. Taş kalpleri çözecek isim artık senin dilinde."
+              "text": "Şarkının son notasını unutma, yolcu: Manastır'ın altında aradığın o çatlak yüzlü kadının adı Mira'dır. Taş kalpleri çözecek gerçek de o adın ardında."
             },
             {
               "speaker": null,
@@ -3677,40 +4195,116 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Üç mürit, her biri birbirinden elli adım uzakta. Gece değişimi güneş batarken; yani bir saat sonra. Yamaç boyunca gölge yok; ama bir kaya çukuru var."
+              "text": "Üç mürit, her biri birbirinden elli adım uzakta. Nöbet değişimi bir saat sonra. Yamaç boyunca gölge az ama ileride sığınılabilecek dar bir kaya çukuru var."
             }
           ],
-          "stay_in_scene": true
+          "stay_in_scene": true,
+          "forbidden_flags": [
+            "manastir_devriyesi_gozetlendi"
+          ]
         },
         {
-          "id": "c24_yoldas_gozlem",
-          "text": "Yoldaşına aşağıda devriye gezen müritlerin sayısını saydır.",
-          "next_scene_id": "d4_s24_manastirin_golgesi",
-          "required_flags": [],
-          "required_gold": 0,
+          "id": "c24_darya_gozlem",
+          "text": "Darya'yla birlikte aşağıdaki mürit devriyesinin düzenini ölç.",
           "requires_dice": false,
           "dice_tag": null,
           "dice_outcomes": null,
           "stat_changes": {
             "health": 2
           },
+          "next_scene_id": "d4_s24_manastirin_golgesi",
+          "required_flags": [
+            "yoldas_darya"
+          ],
+          "forbidden_flags": [
+            "yalniz_yolcu",
+            "manastir_devriyesi_sayildi",
+            "yoldas_kaybedildi",
+            "darya_ayrildi"
+          ],
+          "required_gold": 0,
           "set_flags": [
             "manastir_devriyesi_sayildi"
           ],
           "stay_in_scene": true,
-          "forbidden_flags": [
-            "yalniz_yolcu",
-            "manastir_devriyesi_sayildi",
-            "yoldas_kaybedildi"
-          ],
           "response_dialogue": [
             {
-              "speaker": null,
-              "text": "Yanında yürüyen gölge sırtını kayaya yaslayıp aşağıdaki meşalelerin aralıklarını ölçüyor."
+              "speaker": "Darya",
+              "text": "Üç kişi, adımları gevşek. En arkadaki sola aksıyor — çatışmaya girersek önce o düşer."
             },
             {
               "speaker": null,
-              "text": "Üçer kişilik nöbet halkalarını çıkardığınızda soluklanıp sırtındaki gerginliği biraz olsun atıyorsun."
+              "text": "Darya'nın soğukkanlı hesabı sırtındaki gerginliği biraz olsun hafifletiyor."
+            }
+          ]
+        },
+        {
+          "id": "c24_pip_gozlem",
+          "text": "Pip'e aşağıdaki meşalelerin aralıklarını saydır.",
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": 2
+          },
+          "next_scene_id": "d4_s24_manastirin_golgesi",
+          "required_flags": [
+            "yoldas_pip"
+          ],
+          "forbidden_flags": [
+            "yalniz_yolcu",
+            "manastir_devriyesi_sayildi",
+            "yoldas_kaybedildi",
+            "pip_kovuldu"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "manastir_devriyesi_sayildi"
+          ],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Pip",
+              "text": "Üç fener, her dönüşte yirmi saniye kör nokta bırakıyorlar. Çukura kayarsak gölgemiz bile seçilmez."
+            },
+            {
+              "speaker": null,
+              "text": "Pip'in keskin gözüyle kör noktayı çıkardığınızda soluklanıp sırtını dinlendiriyorsun."
+            }
+          ]
+        },
+        {
+          "id": "c24_marn_gozlem",
+          "text": "Marn'ın nöbet aralıklarını hesaplamasını bekle.",
+          "requires_dice": false,
+          "dice_tag": null,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": 2
+          },
+          "next_scene_id": "d4_s24_manastirin_golgesi",
+          "required_flags": [
+            "yoldas_marn"
+          ],
+          "forbidden_flags": [
+            "yalniz_yolcu",
+            "manastir_devriyesi_sayildi",
+            "yoldas_kaybedildi",
+            "marn_ayrildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "manastir_devriyesi_sayildi"
+          ],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Marn",
+              "text": "Üç kişilik devriye, ellişer adım arayla. Rüzgâr kuzeyden esiyor; sesimizi yutacak ama kokumuzu aşağı taşır."
+            },
+            {
+              "speaker": null,
+              "text": "Marn'ın ölçülü hesabı sayesinde bir nefes alıp planını netleştiriyorsun."
             }
           ]
         },
@@ -3750,15 +4344,15 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Patika ince bir kar çizgisine ulaşıyor. İki yanındaki siyah kayalıklar sert rüzgârı uğultulu bir boruya çevirmiş; donmuş toprak her adımda botlarının altında kayıyor. Dağın bu yüksekliğinde su ya kayalarda donmuş ya da acı külle kirlenmiş; kuruyan boğazın her nefeste sızlıyor."
+          "text": "Patika ince bir kar çizgisine tırmanırken gece çöküyor. İki yandaki kara kayalıklar ayaz rüzgârı uğultulu bir boruya çevirmiş; donmuş toprak her adımda botlarının altında kayıyor. Dağın bu yüksekliğinde su ya buz tutmuş ya acı külle kirlenmiş; kuruyan boğazın her solukta sızlıyor."
         },
         {
           "speaker": null,
-          "text": "Rüzgârdan korunaklı bir kaya kovuğunun içinde eski bir konaklamanın izleri kalmış: kararmış odun parçaları, yırtık bir yün battaniye ve taşa tebeşirle çizilmiş küçük bir yön oku. Ok dosdoğru yukarı, geçidin ağzına işaret ediyor."
+          "text": "Rüzgârdan korunaklı bir kaya kovuğunda eski bir mola izi duruyor: kararmış odunlar, yırtık bir yün battaniye ve taşa kömürle çizilmiş küçük bir yön oku. Okun hemen yanında yarım bir terazi çizgisi var — Mira'nın elinden çıkmış, dosdoğru yukarıdaki geçit ağzını gösteriyor."
         },
         {
           "speaker": null,
-          "text": "Kar çizgisinin üstünde esen sert rüzgâr kulaklarında uğuldarken donmuş kayaların arasında tutunacak çıkıntı bile zor bulunuyor. Eski kamp kalıntısı, senden önce burada soluklanan birinin hâlâ umut taşıdığını hatırlatıyor."
+          "text": "Tepeden, Kül Manastırı'nın burçlarından gece çanının boğuk sesi süzülüyor. Ayaz kemiklerine işlerken kamp kurmadan önce bu son tırmanışı çıkarman gerek."
         }
       ],
       "choices": [
@@ -3839,11 +4433,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Kaba yün battaniyeyi omuzlarına sarıp donmuş geçit yoluna devam ediyorsun; soğuk yine de kemiklerine işliyor."
+              "text": "Eski bir hacının bıraktığı kaba yün battaniyeyi omuzlarına sarıp donmuş geçide tırmanıyorsun; soğuk yine de kemiklerine işliyor."
             },
             {
               "speaker": null,
-              "text": "Bir saatlik tırmanışın ardından geceyi geçirebileceğin kuytu bir kaya oyuğu buluyorsun."
+              "text": "Sarp tırmanışın sonunda rüzgârı kesen alçak bir kaya çıkıntısının altına sığınıyorsun."
             }
           ]
         },
@@ -3862,11 +4456,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "İnce giysilerinle buz gibi rüzgâra direnerek adımlarını sıklaştırıyorsun; nefesin ağzında donuyor."
+              "text": "İnce giysilerinle buz gibi rüzgâra direnerek adımlarını sıklaştırıyorsun; nefesin havada donuyor."
             },
             {
               "speaker": null,
-              "text": "Karanlık çökerken nihayet rüzgârdan gizlenen alçak bir kamp çukuruna varıyorsun."
+              "text": "Karanlık iyice koyulaşırken nihayet rüzgârdan gizlenen alçak bir kamp çukuruna varıyorsun."
             }
           ]
         }
@@ -3885,22 +4479,114 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Rüzgârı kesen alçak bir kaya çıkıntısının altında küçük, dumanı az bir kamp ateşi yakıyorsun. Başının üstünde bulutların yuttuğu yıldızsız bir gökyüzü, karşı yamaçta ise Kül Manastırı'nın bacalarından vuran kızıl alev yansımaları parlıyor."
+          "text": "Rüzgârı kesen alçak bir kaya çıkıntısının altında dumanı az bir kamp ateşi yakıyorsun. Başının üstünde bulutların yuttuğu yıldızsız bir gece, karşı yamaçta ise Kül Manastırı'nın kemik ocaklarından vuran kızıl alev yansımaları parlıyor."
         },
         {
           "speaker": null,
-          "text": "Korunun boğucu fısıltısı nihayet susmuş olsa da avucundaki Kader Zarı durulmuyor; kalp atışı gibi düzenli, yavaş ve güçlü bir ritimle ısınıyor, sanki surların içindeki başka birinin nabzına uyum sağlıyor."
+          "text": "Korunun boğucu fısıltısı nihayet sustu; ama avucundaki Kader Zarı durulmuyor. Kalp atışı gibi düzenli, yavaş ve inatçı bir ritimle ısınıyor — surların içindeki Mira'nın nabzına karşılık verir gibi."
         },
         {
           "speaker": "Kendi Sesin",
-          "text": "Dördüncü gün sona erdi. Fısıltı Korusu'nu aştın ama asıl sınav yarın siyah taşların ardında başlıyor. Manastır senin ayak seslerini şimdiden bekliyor."
+          "text": "Dördüncü gün sona erdi. Fısıltı Korusu'nu ve kendi altıncı gölgeni aştın; yarın siyah taşların ardında hem Sevra hem Mira hem de Başrahip bekliyor."
         },
         {
           "speaker": null,
-          "text": "Közlerin turuncu ışıltısı yüzünü ısıtırken sırtındaki yorgunluk biraz olsun çözülüyor. Yarın kara duvarların ardına adım attığında artık geri dönüşü olmayan büyük yüzleşmeye girmiş olacaksın."
+          "text": "Tam gözlerini közlere çevirecekken Manastır'ın en yüksek siyah burcunda tek bir soluk gri ışık yanıp sönüyor. Sanki biri yamaca bakıyor — ya da kapı çoktan senin için aralandı."
         }
       ],
       "choices": [
+        {
+          "id": "c26_yoldas_yoklugu",
+          "text": "Ateşin öte yanındaki boş yere bakıp bir an sus.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s26_gun4_sonu",
+          "required_flags": [
+            "yoldas_kaybedildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Közlerin karşısında kimse oturmuyor. Yoldaşsız kalmak yalnız bir kılıç eksikliği değil; gece ayazında paylaşacak tek bir sessizlik bile kalmamış."
+            }
+          ]
+        },
+        {
+          "id": "c26_darya_kamp",
+          "text": "Ateşin başında Darya'ya yarın için ne düşündüğünü sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s26_gun4_sonu",
+          "required_flags": [
+            "yoldas_darya"
+          ],
+          "forbidden_flags": [
+            "yoldas_kaybedildi",
+            "darya_ayrildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Darya",
+              "text": "O surlar kalın ama taş yorulur, insan da yorulur. Yarın kapıdan girerken arkan bende, yolcu."
+            }
+          ]
+        },
+        {
+          "id": "c26_pip_kamp",
+          "text": "Ateşe yaklaşan Pip'e üşüyüp üşümediğini sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s26_gun4_sonu",
+          "required_flags": [
+            "yoldas_pip"
+          ],
+          "forbidden_flags": [
+            "yoldas_kaybedildi",
+            "pip_kovuldu"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Pip",
+              "text": "Donuyorum ama dert etme. Yarın o kara manastırın kilidi ne kadar büyükse, açması o kadar eğlenceli olur."
+            }
+          ]
+        },
+        {
+          "id": "c26_marn_kamp",
+          "text": "Köz ışığında gözlüğünü silen Marn'la son bir söz paylaş.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s26_gun4_sonu",
+          "required_flags": [
+            "yoldas_marn"
+          ],
+          "forbidden_flags": [
+            "yoldas_kaybedildi",
+            "marn_ayrildi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Marn",
+              "text": "Yedi döngü, otuz altı yüz... Yarın Kemik Arşivi'nde bütün eksik sayıları bulacağız. Biraz uyu, yarın zihnimiz açık olmalı."
+            }
+          ]
+        },
         {
           "id": "c26_dinlen",
           "text": "Ateşin başında sırtını kayaya yasla ve uyu.",
@@ -3912,6 +4598,16 @@
           "required_gold": 0,
           "set_flags": [
             "dorduncu_gun_tamamlandi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Sırtını soğuk kayaya yaslayıp gözlerini kapatıyorsun; kısa uykunda gri ovada dönen taş küre bir an belirip soluyor."
+            },
+            {
+              "speaker": null,
+              "text": "Şafak ayazıyla uyandığında közler sönmüş; Kül Manastırı'nın siyah yamacı hemen üstünde yükseliyor."
+            }
           ]
         },
         {
@@ -4163,7 +4859,7 @@
       "day": 4,
       "title": "Devriye Pususu",
       "background_id": "kul_manastiri_yamaci",
-      "character_id": "murit_komutan_hesper",
+      "character_id": null,
       "audio_id": "amb_pusu_sessizlik",
       "is_ending": false,
       "ending_type": null,
@@ -4189,7 +4885,7 @@
       "choices": [
         {
           "id": "c24b_dovus",
-          "text": "Kılıcını çek ve en yakındakine karşılık ver.",
+          "text": "Silahına sarıl ve en yakındakine karşılık ver.",
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
@@ -4223,7 +4919,7 @@
               ]
             },
             "26-33": {
-              "outcome_text": "Kılıcın birinin kemik kılıcını kırıyor; ikisi geri çekiliyor.",
+              "outcome_text": "Keskin bir darbeyle en öndekinin kemik kılıcını kırıyorsun; diğer ikisi geri çekilip yolu bırakıyor.",
               "stat_changes": {},
               "next_scene_id": "d4_s25_dag_gecidi_yolu",
               "set_flags": [
@@ -4333,7 +5029,7 @@
               "set_flags": []
             },
             "16-25": {
-              "outcome_text": "Mürit tespihini kontrol edip yol veriyor.",
+              "outcome_text": "Mürit soğuk bakışlarla üstünü süzüp dua sözüne kanaat getiriyor ve başıyla yol veriyor.",
               "stat_changes": {},
               "next_scene_id": "d4_s25_dag_gecidi_yolu",
               "set_flags": [
@@ -4369,6 +5065,58 @@
           "required_flags": [],
           "required_gold": 0,
           "set_flags": []
+        },
+        {
+          "id": "c24b_kul_damgasi",
+          "text": "Bileğindeki Kül Damgası'nı meşale ışığına tut.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "health": -3
+          },
+          "next_scene_id": "d4_s25_dag_gecidi_yolu",
+          "required_flags": [
+            "kul_damgasi_alindi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "devriye_atlatildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "En öndeki mürit kül rengi damgayı görünce kemik kılıcını indirip kenara çekiliyor. Üçü de tek söz etmeden geçit veriyor."
+            },
+            {
+              "speaker": null,
+              "text": "Ama damga bileğinde kor gibi sızlıyor — Manastır'ın tepesindeki kör göz artık yamaca yaklaştığını hissediyor."
+            }
+          ]
+        },
+        {
+          "id": "c24b_tespih_goster",
+          "text": "Sevra'nın verdiği kemik tespih parçasını avucunda göster.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d4_s25_dag_gecidi_yolu",
+          "required_flags": [
+            "tespih_parcasi_alindi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "devriye_atlatildi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Mürit",
+              "text": "Kefe'nin kemik boncuğu... Başrahip'e haber gitmeden yürü, hacı. Bugün yeterince kan aktı."
+            },
+            {
+              "speaker": null,
+              "text": "Müritler kılıçlarını indirip kayaların gölgesine çekiliyor."
+            }
+          ]
         }
       ]
     }
