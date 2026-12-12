@@ -280,23 +280,23 @@
         },
         {
           "id": "c3_tildaya_yardim",
-          "text": "Tilda'ya 8 altın ver; haçlı kapının eşiğinden paraları eline bırak.",
+          "text": "Tilda'ya bir ekmek parası ver; haçlı kapının eşiğinde sikkeleri eline bırak.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
-            "gold": -8,
+            "gold": -3,
             "health": -3
           },
           "next_scene_id": "d1_s04_kuyu_basi",
           "required_flags": [],
-          "required_gold": 8,
+          "required_gold": 3,
           "set_flags": [
             "tilda_ya_yardim_edildi"
           ],
           "response_dialogue": [
             {
               "speaker": "Tilda",
-              "text": "Sekiz altın... Annem bu akşam ekmek yiyecek. Dinle: kuyuda ipin son dört metresi çürük. Kovayı salma, taş kenarından yavaşça çek."
+              "text": "Üç altın... Annem bu akşam ekmek yiyecek. Dinle: kuyuda ipin son dört metresi çürük. Kovayı salma, taş kenarından yavaşça çek."
             },
             {
               "speaker": null,
@@ -306,7 +306,7 @@
         },
         {
           "id": "c3_gormezden_gel",
-          "text": "Başını çevirip yürü; altınını da canını da bu haçlı kapıda riske atma.",
+          "text": "Başını çevir ve yürümeye devam et.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},

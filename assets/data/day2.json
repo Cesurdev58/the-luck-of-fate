@@ -6052,6 +6052,35 @@
       ],
       "choices": [
         {
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "required_gold": 0,
+          "stay_in_scene": true,
+          "id": "c21b_kok_sok",
+          "text": "Su yolunun kıyısındaki çamura gömülü sazlık köklerini sökerek kemir.",
+          "stat_changes": {
+            "hunger": 10,
+            "thirst": 6,
+            "health": -2
+          },
+          "set_flags": [
+            "kozmetik_sazlik_koku"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kökler acı ve lifli; çamurun tadı dişlerinin arasında kalıyor. Midene inen şey yemekten çok bir söz gibi: biraz daha yürüyebilirsin."
+            },
+            {
+              "speaker": null,
+              "text": "Arkandaki sazlıkta bir dal kırılıyor. Durup dinlemeye cesaret edemeden yeniden yola koyuluyorsun."
+            }
+          ],
+          "next_scene_id": "d2_s21b_arka_kacis"
+        },
+        {
           "id": "c21b_geriye_bak",
           "text": "Kıyıda soluklanıp geriye, şapele bak.",
           "requires_dice": false,

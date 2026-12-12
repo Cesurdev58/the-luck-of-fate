@@ -995,6 +995,34 @@
       ],
       "choices": [
         {
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "required_gold": 0,
+          "stay_in_scene": true,
+          "id": "c03_asevi",
+          "text": "Lonca aşevinin önündeki kuyruğa gir.",
+          "stat_changes": {
+            "hunger": 16,
+            "thirst": 6
+          },
+          "set_flags": [
+            "kozmetik_asevi_kuyrugu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Aşçı Kadın",
+              "text": "Yüzünü kaldırma, kaşığı uzat. Lonca bedava dağıtmaz; bu çorbanın bedelini senin yerine bir başkası ödedi."
+            },
+            {
+              "speaker": null,
+              "text": "Kemikli, tuzlu, ılık. Kuyruğun sonundaki çocuğun kâsesi boş kalıyor; onun payını içtiğini düşünmemeye çalışıyorsun."
+            }
+          ],
+          "next_scene_id": "d3_s03_altin_meydan"
+        },
+        {
           "id": "c03_pip_yakala",
           "text": "Çocuğun peşinden ara sokaklara dal.",
           "requires_dice": true,
@@ -1479,7 +1507,7 @@
           "stat_changes": {},
           "next_scene_id": null,
           "required_flags": [],
-          "required_gold": 7,
+          "required_gold": 0,
           "set_flags": [],
           "dice_tag": "social"
         },
@@ -1988,7 +2016,7 @@
           "stat_changes": {},
           "next_scene_id": null,
           "required_flags": [],
-          "required_gold": 12,
+          "required_gold": 0,
           "set_flags": [],
           "dice_tag": "social"
         },
@@ -2389,7 +2417,7 @@
           "stat_changes": {},
           "next_scene_id": null,
           "required_flags": [],
-          "required_gold": 5,
+          "required_gold": 0,
           "set_flags": [],
           "dice_tag": "social"
         },

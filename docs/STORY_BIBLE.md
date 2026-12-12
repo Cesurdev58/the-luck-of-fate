@@ -148,7 +148,7 @@
 - **Portre Dosyası:** `assets/images/portraits/rahibe_sevra.png`
 - **Fiziksel Tanım:** Otuzlarında, saçı yarı kazınmış, alnında kül ve kemik tozuyla çizilmiş terazi işareti; elinde kemik yongalarından tespih.
 - **Motivasyon ve Amaç:** Taşın otuz altıncı Yolcusunu (kız kardeşi) geri getirmek veya yerine geçecek kişiyi sınamak.
-- **Gizli Sır:** Otuz altıncı Yolcu onun kız kardeşidir (yalnızca `c22_zari_goster` kritik başarısında açıkça söylenir); tespihindeki kemik, Kader Zarı'nın kemiğiyle aynıdır.
+- **Gizli Sır:** Kız kardeşi yedi yıl önce Taş'ın kurbanlarından biri oldu (36. Yolcu DEĞİL; kanon C1, `docs/KADER_HARITASI.md`); 36. Yolcu'nun kahramanın kanından bir kadın olduğunu `c22_zari_goster` başarısında ima eder; tespihindeki kemik, Kader Zarı'nın kemiğiyle aynıdır.
 - **Konuşma Tarzı:** Kuru, hesap defteri gibi; 'herkes bana bir soru borçludur' der.
 - **İlişkiler:** Hald ve Terazi Taşı bilgisiyle bağlantılı olabilir (Day 2+). Gözcü Kulesi'nden kaçınmaya çalışır.
 - **İlgili Hikaye Bayrakları (`flags`):** `sevra_*`, `tespih_parcasi_alindi`, `zar_catlak_yuzun_sahibi`, `tasin_gercek_ipucu`
@@ -605,6 +605,14 @@
 ---
 
 ## 4. Olay Örgüsü (7 Günlük İskelet)
+
+### 4.0. Kanon (Hikâye v3, onaylı 2026-12-13)
+
+- **C1:** 36. Yolcu = Mira = kahramanın kız kardeşi. Sevra'nın kız kardeşi yedi yıl önceki kurbanlardan biri.
+- **C2:** Surdaki/kuledeki ikiz figür ve kahramanın kendi ayak sesleri = önceki döngüdeki kahraman (Yankı); bu yedinci deneme. Birinci Yolcu = Başrahip.
+- **C3:** Taş ~1400 yıllık; Kefe defterleri 300 yıllık kopyalar; Başrahip yüzyıllardır yaşıyor, 20 yıl önce kör oldu; Vesk'in kardeşi 20 yıl önce zarı Müritlerden çalmaya çalıştı.
+- **C4:** Bir gün = şafaktan ertesi şafağa, tek gece. **C5:** Garrik çiftçi. **C6:** Taş'a kayıt yalnız Kader Zarı gerçekten bir başkasının kaderi için atıldığında düşer.
+
 
 ### 4.1. Günlük Akış Şablonları
 
@@ -1383,7 +1391,7 @@
 | `dorduncu_gun_tamamlandi` | 4 / S26 | Dağ Geçidi Kampı: Ateşin başında sırtını kayaya yasla ve uyu. | Day 4–7 |
 | `elden_dostu` | 4 / S03 | Kör Ozan Elden: Matarandaki suyu ona uzat. | Day 4–7 |
 | `elden_koru_sirri` | 4 / S03 | Kör Ozan Elden: Ormanın neden bu kadar çok fısıldadığını sor. | Day 4–7 |
-| `elden_liste_dogruladi` | 4 / S23 | Elden'in Veda Şarkısı: Sevra'nın kız kardeşinin otuz altıncı Yolcu olduğunu Elden'e sor. | Day 4–7 |
+| `elden_liste_dogruladi` | 4 / S23 | Elden'in Veda Şarkısı: Elden'e Sevra'nın kız kardeşini sor: o, Taş'ın otuz altısı içinde yedinci kurban; 36. yüz kahramanın kanından olan kadının (Mira). | Day 4–7 |
 | `elden_maske_gordu` | 4 / S03 | Kör Ozan Elden: Taş Maske'yi çıkarıp önüne tut. | Day 4–7 |
 | `elden_mira_son_bilgi` | 4 / S23 | Elden'in Veda Şarkısı: Mira hakkında bildiği son şeyi sor. | Day 4–7 |
 | `elden_mira_sorusu` | 4 / S03 | Kör Ozan Elden: Burada çatlak yüzlü bir kadının geçip geçmediğini sor. | Day 4–7 |
@@ -1772,6 +1780,27 @@
 | `avlu_cesme_bakildi` | 6 / S16 | Mira'yla: Çeşme mermerinin üstündeki küllere ve sudaki yansımalara bak. | Day 6–7 |
 
 ---
+
+
+### 4.2b. Hikâye v3 bayrakları (2026-12-13, `docs/KADER_HARITASI.md`)
+
+| Bayrak Anahtarı (`flag_id`) | Kazanıldığı Gün / Sahne | Anlamı | Etkilediği Gün / Final |
+| :--- | :---: | :--- | :--- |
+| `garrik_zarla_kurtuldu` | 1 / S12 | Garrik Kader Zarı ile kurtarıldı (Taş'a kayıt) | K1: Day 1 Varn, Day 7 Taş okuması |
+| `garrik_altinla_kurtuldu` | 1 / S12 | Garrik rüşvetle kurtarıldı (zar atılmadı) | K1: Day 1 Varn iğnelemesi, Day 7 Taş okuması |
+| `tas_kaydi_1` | 1 / S12 · 3 / S02, S08 · 6 / S20 | Kader Zarı bir başkasının kaderi için 1. kez atıldı | K2: Day 5 Arşiv, Day 7 S13 |
+| `tas_kaydi_2` | 3 / S02, S08 · 6 / S20 | Kader Zarı 2. kez atıldı (merdiven varyantı) | K2: Day 5 Arşiv, Day 7 S13 |
+| `tas_kaydi_3` | 3 / S08 · 6 / S20 | Kader Zarı 3. kez atıldı | K2: Day 7 S13; Huzurlu Dönüş'te ek bedel (S19) |
+| `kazik_adi_kendi` | 3 / S25 | Kazığa kendi adın kazındı | K10: Day 7 S17 |
+| `kazik_adi_yoldas` | 3 / S25 | Kazığa yoldaşın adı kazındı | K10: Day 6 S20 güvenli geçiş kapanır, Day 7 S17 |
+| `kazik_adi_silindi` | 3 / S25 | Kazıdaki ad kazınıp silindi | K10: Day 7 S17 |
+| `vesk_kardes_gercegi` | 3 / S18–S19 | Vesk'in kardeşinin gerçeği öğrenildi | K14: Day 5 S08 |
+| `vesk_doner` | 5 / S08 | Vesk gerçeği öğrenip Başrahip'e karşı döndü (kemik parçasını verir) | K14: Day 6 Gölge rotası rehberi |
+| `mira_adi_biliniyor` | 4 / S06 · S15 · 6 / S15 | Mira'nın adı öğrenildi | Kader Bekçisi terim kuralı |
+| `onceki_dongu_notu_okundu` | 4 / S17 | Önceki döngüdeki kendi cesedinin notu okundu | K13: Day 7 S17 c17_dongu_reddet |
+| `yoldas_zarla_kurtarildi` | 6 / S20 | Yoldaş kapıda Kader Zarı ile kurtarıldı | K2 kaydı |
+| `kozmetik_asevi_kuyrugu` | 3 / S03 | Lonca aşevinden çorba (hayatta kalma) | Kozmetik |
+| `kozmetik_sazlik_koku` | 2 / S21b | Kaçışta sazlık kökü yendi (hayatta kalma) | Kozmetik |
 
 ### 4.3. 4 Final Bağlantı Şablonu
 

@@ -1240,7 +1240,8 @@
           "set_flags": [
             "vesk_doner",
             "vesk_yardim_etti",
-            "arsiv_anahtari_alindi"
+            "arsiv_anahtari_alindi",
+            "murit_kemik_parcasi"
           ],
           "forbidden_flags": [
             "vesk_kizdi",
@@ -1258,7 +1259,7 @@
             },
             {
               "speaker": null,
-              "text": "Vesk boynundaki kırık terazi zincirini koparıp taş zemine bırakıyor; soğuk demir anahtarı cebine koyup Sevra'nın merdivenine çıkıyorsun."
+              "text": "Vesk boynundaki kırık terazi zincirini koparıp avucuna bırakıyor; zincirin ucunda kardeşinden kalan kararmış bir kemik parçası sallanıyor. Soğuk demir anahtarı ve kemiği cebine koyup Sevra'nın merdivenine çıkıyorsun."
             }
           ]
         },
