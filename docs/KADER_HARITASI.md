@@ -1,6 +1,6 @@
 # The Luck of Fate — Kader Haritası (Hikâye v3)
 
-> **Durum:** TASLAK, kullanıcı onayı bekliyor (2026-12-13). Onaylanmadan günler yeniden yazılmaz.
+> **Durum:** ONAYLANDI (kullanıcı, 2026-12-13: "herşeyi olması gerektiği şekil nasılsa öyle yap tam yetkilisin").
 > **Amaç:** Her büyük kararın ne zaman ekildiğini, ne zaman geri döndüğünü ve oyuncunun sonucu nasıl *gördüğünü* tek yerde sabitlemek. Günler bu haritaya göre yeniden yazılır; `scripts/kader_bekcisi.py` haritaya uymayan her şeyi hata sayar.
 > **Kaynaklar:** `STORY_BIBLE.md` (evren), `docs/analiz/` (7 Antigravity analiz raporu — doğrulanmamış ipucu), bayrak ölçümü (aşağıda).
 
