@@ -1,4 +1,4 @@
-/// Aktif Yoldaş (Companion) için gotik rozet.
+/// Aktif Yoldaş (Companion) satırı: sahne başlığının altında sade bir künye.
 library;
 
 import 'package:flutter/material.dart';
@@ -16,59 +16,25 @@ class CompanionBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Row(
       key: const Key('companion_badge'),
-      padding: const EdgeInsets.fromLTRB(4, 3, 12, 3),
-      decoration: BoxDecoration(
-        color: AppColors.obsidian,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.gold, width: 1.4),
-        boxShadow: const [
-          BoxShadow(color: AppColors.blood, blurRadius: 6, spreadRadius: -1),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 26,
-            height: 26,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.blood,
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.goldDim),
-            ),
-            child: Text(companion.emblem, style: const TextStyle(fontSize: 13)),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      children: [
+        Text('Yoldaş', style: AppType.label(size: 12, color: AppColors.parchmentDim)),
+        const SizedBox(width: 8),
+        Text(toTurkishUpper(companion.name), style: AppType.label(size: 13, color: AppColors.gold, spacing: 1.6)),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            companion.expertise,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppType.body(size: 14, color: AppColors.parchmentDim, style: FontStyle.italic, height: 1.2),
           ),
-          const SizedBox(width: 8),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                toTurkishUpper(companion.name),
-                style: const TextStyle(
-                  color: AppColors.gold,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.6,
-                  height: 1.1,
-                ),
-              ),
-              Text(
-                companion.expertise,
-                style: const TextStyle(
-                  color: AppColors.parchmentDim,
-                  fontSize: 10,
-                  fontStyle: FontStyle.italic,
-                  height: 1.2,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

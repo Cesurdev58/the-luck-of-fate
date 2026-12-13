@@ -3,7 +3,7 @@ library;
 
 enum SkillBranch {
   kilic('kilic', 'Kılıç', '⚔'),
-  golge('golge', 'Gölge', '🗡'),
+  golge('golge', 'Gölge', '🎭'),
   irfan('irfan', 'İrfan', '📖');
 
   const SkillBranch(this.key, this.label, this.emblem);

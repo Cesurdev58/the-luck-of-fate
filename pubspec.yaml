@@ -66,6 +66,29 @@ flutter:
     - assets/audio/
     - assets/audio/bgm/
 
+  # Yazı tipleri (SIL Open Font License 1.1 — lisanslar assets/fonts/OFL-*.txt)
+  fonts:
+    - family: EB Garamond
+      fonts:
+        - asset: assets/fonts/EBGaramond-400.ttf
+        - asset: assets/fonts/EBGaramond-400i.ttf
+          style: italic
+        - asset: assets/fonts/EBGaramond-500.ttf
+          weight: 500
+        - asset: assets/fonts/EBGaramond-500i.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/EBGaramond-600.ttf
+          weight: 600
+        - asset: assets/fonts/EBGaramond-700.ttf
+          weight: 700
+    - family: IM Fell English SC
+      fonts:
+        - asset: assets/fonts/IMFellEnglishSC-400.ttf
+    - family: Pirata One
+      fonts:
+        - asset: assets/fonts/PirataOne-400.ttf
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

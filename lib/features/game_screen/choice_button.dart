@@ -22,6 +22,9 @@ List<String> statHints(StatChanges c, {bool onlyCosts = false}) {
   ];
 }
 
+const _roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+/// Kitap tarzı seçim satırı: solda Roma rakamı (zarlıda kan kırmızısı), metin, altında küçük künye.
 class ChoiceButton extends StatelessWidget {
   const ChoiceButton({
     super.key,
@@ -29,6 +32,7 @@ class ChoiceButton extends StatelessWidget {
     required this.enabled,
     required this.onPressed,
     this.bonus = 0,
+    this.index,
   });
 
   final ChoiceModel choice;
@@ -37,6 +41,9 @@ class ChoiceButton extends StatelessWidget {
 
   /// Ekipman + yoldaş + yetenek toplam pasif zar bonusu (0 ise gösterilmez).
   final int bonus;
+
+  /// Listedeki sıra (0'dan); Roma rakamı olarak gösterilir.
+  final int? index;
 
   @override
   Widget build(BuildContext context) {
@@ -49,144 +56,75 @@ class ChoiceButton extends StatelessWidget {
           ]
         : const <ItemModel>[];
     final reqItems = [
-      for (final id in {...choice.requiredItems, ...choice.consumeItems})
-        ItemCatalog.byId(id),
+      for (final id in {...choice.requiredItems, ...choice.consumeItems}) ItemCatalog.byId(id),
     ].whereType<ItemModel>().toList();
+
+    final dim = AppType.body(size: 14, color: AppColors.parchmentDim, style: FontStyle.italic, height: 1.3);
+    final meta = <InlineSpan>[];
+    void add(String t, [Color? c]) {
+      if (meta.isNotEmpty) meta.add(TextSpan(text: '  ·  ', style: dim.copyWith(color: AppColors.goldDim)));
+      meta.add(TextSpan(text: t, style: c == null ? dim : dim.copyWith(color: c)));
+    }
+
+    if (choice.requiresDice) {
+      add(bonus != 0 ? '[d36 Zar At · ${bonus > 0 ? '+' : ''}$bonus Bonus]' : '[d36 Zar At]', AppColors.bloodBright);
+    }
+    for (final h in hints) {
+      add('($h)', h.startsWith('-') ? AppColors.bloodBright : AppColors.gold);
+    }
+    for (final g in grants) {
+      add(g.name, AppColors.gold);
+    }
+    for (final req in reqItems) {
+      final consumes = choice.consumeItems.contains(req.id);
+      add(consumes ? 'Harcar: ${req.name}' : 'Gerekli: ${req.name}', consumes ? AppColors.bloodBright : null);
+    }
+    for (final sk in choice.requiredSkills) {
+      add('◆ ${SkillCatalog.byId(sk)?.name ?? sk}');
+    }
+    for (final ul in choice.requiredUnlocks) {
+      add(ul == 'lockpick' ? 'Maymuncuk' : ul, AppColors.gold);
+    }
+    if (choice.requiredGold > 0) add('Gerekli: ${choice.requiredGold} Altın');
+
+    final marker = index == null ? '❧' : '${_roman[index! % _roman.length]}.';
+    final markerColor = choice.requiresDice ? AppColors.bloodBright : AppColors.gold;
+
     return Opacity(
-      opacity: enabled ? 1 : 0.5,
+      opacity: enabled ? 1 : 0.42,
       child: Material(
-        color: AppColors.charcoal,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6),
-          side: BorderSide(
-            color: choice.requiresDice ? AppColors.blood : AppColors.gold,
-            width: 1.5,
-          ),
-        ),
+        type: MaterialType.transparency,
         child: InkWell(
-          borderRadius: BorderRadius.circular(6),
           onTap: enabled ? onPressed : null,
+          splashColor: AppColors.gold.withValues(alpha: 0.08),
+          highlightColor: AppColors.gold.withValues(alpha: 0.05),
           child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
+            padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  choice.text,
-                  style: const TextStyle(
-                    fontSize: 14.5,
-                    height: 1.35,
-                    color: AppColors.parchment,
+                SizedBox(
+                  width: 38,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(marker, style: AppType.label(size: 16, color: markerColor, spacing: 0.5)),
                   ),
                 ),
-                if (choice.requiresDice ||
-                    hints.isNotEmpty ||
-                    grants.isNotEmpty ||
-                    reqItems.isNotEmpty ||
-                    choice.requiredSkills.isNotEmpty ||
-                    choice.requiredUnlocks.isNotEmpty ||
-                    choice.requiredGold > 0) ...[
-                  const SizedBox(height: 7),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 4,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (choice.requiresDice)
-                        _Badge(
-                          bonus != 0
-                              ? '🎲 [d36 Zar At · ${bonus > 0 ? '+' : ''}$bonus Bonus]'
-                              : '🎲 [d36 Zar At]',
-                          fill: AppColors.blood,
-                          text: AppColors.parchment,
-                        ),
-                      for (final h in hints)
-                        _Badge(
-                          '($h)',
-                          fill: Colors.transparent,
-                          text: h.startsWith('-')
-                              ? AppColors.bloodBright
-                              : AppColors.gold,
-                          border: AppColors.goldDim,
-                        ),
-                      for (final g in grants)
-                        _Badge(
-                          '${g.emoji} ${g.name}',
-                          fill: Colors.transparent,
-                          text: AppColors.gold,
-                          border: AppColors.goldDim,
-                        ),
-                      for (final req in reqItems)
-                        _Badge(
-                          choice.consumeItems.contains(req.id)
-                              ? '${req.emoji} Harcar: ${req.name}'
-                              : '${req.emoji} Gerekli: ${req.name}',
-                          fill: Colors.transparent,
-                          text: choice.consumeItems.contains(req.id)
-                              ? AppColors.bloodBright
-                              : AppColors.parchmentDim,
-                          border: AppColors.goldDim,
-                        ),
-                      for (final sk in choice.requiredSkills)
-                        _Badge(
-                          '✦ ${SkillCatalog.byId(sk)?.name ?? sk}',
-                          fill: Colors.transparent,
-                          text: AppColors.parchmentDim,
-                          border: AppColors.goldDim,
-                        ),
-                      for (final ul in choice.requiredUnlocks)
-                        _Badge(
-                          '🗝 ${ul == 'lockpick' ? 'Maymuncuk' : ul}',
-                          fill: Colors.transparent,
-                          text: AppColors.gold,
-                          border: AppColors.goldDim,
-                        ),
-                      if (choice.requiredGold > 0)
-                        _Badge(
-                          'Gerekli: ${choice.requiredGold} Altın',
-                          fill: Colors.transparent,
-                          text: AppColors.parchmentDim,
-                          border: AppColors.goldDim,
-                        ),
+                      Text(choice.text, style: AppType.body(size: 17, height: 1.38)),
+                      if (meta.isNotEmpty) ...[
+                        const SizedBox(height: 3),
+                        Text.rich(TextSpan(children: meta)),
+                      ],
                     ],
                   ),
-                ],
+                ),
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Badge extends StatelessWidget {
-  const _Badge(
-    this.label, {
-    required this.fill,
-    required this.text,
-    this.border,
-  });
-
-  final String label;
-  final Color fill;
-  final Color text;
-  final Color? border;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: fill,
-        borderRadius: BorderRadius.circular(10),
-        border: border == null ? null : Border.all(color: border!),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 11.5,
-          color: text,
-          fontWeight: FontWeight.w700,
         ),
       ),
     );

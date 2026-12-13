@@ -27,8 +27,8 @@ class SettingsDialog extends StatelessWidget {
       backgroundColor: AppColors.charcoal,
       insetPadding: const EdgeInsets.all(16),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-        side: const BorderSide(color: AppColors.gold, width: 2),
+        borderRadius: BorderRadius.circular(3),
+        side: const BorderSide(color: AppColors.hairline),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 440),
@@ -40,15 +40,10 @@ class SettingsDialog extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'AYARLAR',
+                Text(
+                  'Ayarlar',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.gold,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 3,
-                  ),
+                  style: AppType.title(size: 28, color: AppColors.gold),
                 ),
                 const Divider(height: 22, color: AppColors.goldDim),
                 _VolumeSlider(

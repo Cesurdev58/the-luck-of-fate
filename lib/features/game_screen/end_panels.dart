@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import '../widgets/glyphs.dart';
 import '../../core/game_state.dart';
 import '../../models/companion_model.dart';
 import '../../models/scene_model.dart';
@@ -46,8 +47,8 @@ class ChapterEndCard extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             color: AppColors.charcoal,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: AppColors.gold, width: 2),
+            borderRadius: BorderRadius.circular(3),
+            border: Border.all(color: AppColors.hairline),
             boxShadow: const [BoxShadow(color: Colors.black, blurRadius: 18)],
           ),
           child: Column(
@@ -135,23 +136,20 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text.rich(
-      TextSpan(
-        children: [
+    final (glyph, text) = splitLeadingEmoji(label);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (glyph != null) ...[GlyphIcon(glyph, size: 15, color: AppColors.gold), const SizedBox(width: 6)],
+        Text.rich(
           TextSpan(
-            text: '$label: ',
-            style: const TextStyle(color: AppColors.parchmentDim, fontSize: 13),
+            children: [
+              TextSpan(text: text.isEmpty ? '' : '$text  ', style: AppType.body(size: 15, color: AppColors.parchmentDim)),
+              TextSpan(text: value, style: AppType.body(size: 16).copyWith(fontWeight: FontWeight.w600)),
+            ],
           ),
-          TextSpan(
-            text: value,
-            style: const TextStyle(
-              color: AppColors.gold,
-              fontWeight: FontWeight.w800,
-              fontSize: 13,
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -185,33 +183,23 @@ class EndingPanel extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 540),
         child: Container(
-          padding: const EdgeInsets.all(22),
-          decoration: BoxDecoration(
-            color: AppColors.charcoal,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: color, width: 2),
-          ),
+          padding: const EdgeInsets.symmetric(vertical: 10),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                isDeath ? 'KADER SENİ ALDI' : 'FİNAL',
+                isDeath ? 'Kader Seni Aldı' : 'Final',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: color,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 3,
-                ),
+                style: AppType.label(size: 16, color: color, spacing: 3),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 6),
               Text(
                 ending.label,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.parchmentDim),
+                style: TextStyle(fontFamily: kLogoFont, fontSize: 44, height: 1.05, color: isDeath ? AppColors.bloodBright : AppColors.parchment),
               ),
-              const SizedBox(height: 14),
+              const OrnamentDivider(padding: 14),
               if (hasSceneEnding) ...[
                 SceneBackdrop(
                   backgroundId: scene!.backgroundId,
@@ -260,7 +248,7 @@ class EndingPanel extends StatelessWidget {
                     _Stat('✦ Yetenek', '${gameState!.skills.length}'),
                     _Stat('🏴 Bayrak', '${gameState!.flags.length}'),
                     if (companion != null)
-                      _Stat(companion.emblem, companion.name),
+                      _Stat('Yoldaş', companion.name),
                   ],
                 ),
               ],
