@@ -55,7 +55,7 @@ void main() {
     }
     expect(days[5]!.scenes.length, inInclusiveRange(24, 30));
     expect(days[6]!.scenes.length, inInclusiveRange(20, 30));
-    expect(days[4]!.scenes.length, 31);
+    expect(days[4]!.scenes.length, 33); // v3: iki başarısızlık varyantı
     expect(days[7]!.scenes.length, inInclusiveRange(20, 40));
   });
 

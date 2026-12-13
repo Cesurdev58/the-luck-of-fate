@@ -1152,6 +1152,11 @@
               "speaker": null,
               "text": "Ordugâha tek adım daha atarsan anlaşma değil, ok yağmuru karşılayacak; Lonca rotası sana tamamen kapalı."
             }
+          ],
+          "forbidden_flags": [
+            "rota_lonca",
+            "rota_halk",
+            "rota_golge"
           ]
         },
         {
@@ -4511,6 +4516,10 @@
         {
           "speaker": null,
           "text": "Ağır granit kapı arkanızdan taş yuvaya oturuyor ama dışarıdaki müritlerin mızrak uçları hâlâ son aralığı zorluyor. Savaş çığlıkları kapanan taşın ardında giderek boğuluyor."
+        },
+        {
+          "speaker": null,
+          "text": "Taşın soğuğu sırtına dayanırken nefesini sayıyorsun. Eşikte kalan her şey, kalan her ses ve her yüz, artık kapının öteki yanında; buradan sonra yalnız yukarısı var."
         },
         {
           "speaker": "Mira",

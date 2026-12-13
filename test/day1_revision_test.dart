@@ -50,12 +50,12 @@ void main() {
   late DayChapterModel day1;
   setUpAll(() => day1 = _read(1));
 
-  test('30 sahne (27 eski + 3 paralel); eski kimlikler birebir korunur; d2_s01 tek bölüm dışı hedef', () {
-    expect(day1.scenes.length, 30);
+  test('31 sahne (27 eski + 3 paralel + v3 d1_s06b); eski kimlikler birebir korunur; d2_s01 tek bölüm dışı hedef', () {
+    expect(day1.scenes.length, 31); // v3: +d1_s06b_han_esigi (pazarlık 1–6 varyantı)
     expect(day1.entrySceneId, 'd1_s01_kan_ter_uyanis');
     const expected = [
       'd1_s01_kan_ter_uyanis', 'd1_s02_kulube_esigi', 'd1_s03_isaretli_sokak', 'd1_s04_kuyu_basi',
-      'd1_s05_yanik_saban_hani', 'd1_s06_hanci_borganin_anlattiklari', 'd1_s07_yasli_hald',
+      'd1_s05_yanik_saban_hani', 'd1_s06_hanci_borganin_anlattiklari', 'd1_s06b_han_esigi', 'd1_s07_yasli_hald',
       'd1_s08_terazi_tasinin_hikayesi', 'd1_s09_mezar_arabasi', 'd1_s10_terk_degirmen', 'd1_s10b_arka_patika',
       'd1_s11_sis_yolu_kuyrugu', 'd1_s12_kopru_karakolu', 'd1_s13_ilk_bedel', 'd1_s14_sinir_karakolu',
       'd1_s15_varn_minnet', 'd1_s15_varn_soguk', 'd1_s15_varn_yarim', 'd1_s16_kopru_gecisi',

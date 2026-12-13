@@ -13,7 +13,12 @@ ChoiceModel _c(DayChapterModel ch, String scene, String id) => ch.findScene(scen
 
 Iterable<(String, StatChanges)> _golds(DayChapterModel ch) sync* {
   for (final s in ch.scenes) {
+    final ids = s.choices.map((c) => c.id).toSet();
     for (final c in s.choices) {
+      // Hikâye v3 Taş defteri merdiveni (c08_kader_zari / _2 / _3): varyantlar birbirini
+      // required/forbidden ile dışlar, oyuncu yalnız birini görür → ekonomi bir kez sayılır.
+      final m = RegExp(r'^(.+)_\d$').firstMatch(c.id ?? '');
+      if (m != null && ids.contains(m.group(1))) continue;
       yield ('${s.id}/${c.id}', c.statChanges);
       for (final o in c.diceOutcomes?.values ?? const <DiceOutcome>[]) {
         yield ('${s.id}/${c.id}', o.statChanges);

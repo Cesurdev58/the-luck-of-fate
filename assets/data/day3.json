@@ -1020,7 +1020,7 @@
               "text": "Kemikli, tuzlu, ılık. Kuyruğun sonundaki çocuğun kâsesi boş kalıyor; onun payını içtiğini düşünmemeye çalışıyorsun."
             }
           ],
-          "next_scene_id": "d3_s03_altin_meydan"
+          "next_scene_id": "d3_s03b_meydan_isleri"
         },
         {
           "id": "c03_pip_yakala",
@@ -1099,7 +1099,7 @@
           "required_gold": 0,
           "id": "c03_pip_seslen",
           "text": "Yük arabasının üstünden seni izleyen çocuğa seslen ve kesenin gittiği yönü sor.",
-          "next_scene_id": "d3_s03_altin_meydan",
+          "next_scene_id": "d3_s03b_meydan_isleri",
           "set_flags": [
             "pip_yon_gosterdi"
           ],
@@ -3305,7 +3305,9 @@
           "next_scene_id": "d3_s11_lonca_kethudasi",
           "required_flags": [],
           "required_gold": 0,
-          "set_flags": [],
+          "set_flags": [
+            "darya_ilgi"
+          ],
           "response_dialogue": [
             {
               "speaker": "Darya",
@@ -3928,8 +3930,7 @@
               "speaker": null,
               "text": "Pip tek bir göz kırpışla yeniden senin yanında; elleri boş, gözleri zafer dolu."
             }
-          ],
-          "stay_in_scene": true
+          ]
         },
         {
           "id": "c11_marn",
@@ -4559,12 +4560,20 @@
           "text": "Kapının iki yanında iki muhafız kıpırtısız duruyor. Gözleri açık ama boş; sanki ardında başka biri izliyor. Kapının demirine kazınmış terazi, cebindeki zarın kırık yüzüne ürpertici biçimde benziyor."
         },
         {
+          "speaker": null,
+          "text": "Mahzenin kubbesinde yüzlerce küçük ayna, kandil ışığını bir araya toplayıp kapının üzerine düşürüyor. Işık kemik oymaların içinden akıyor ve otuz altı ince çizgi bırakıyor; biri yarıda kırılmış."
+        },
+        {
           "speaker": "Kendi Sesin",
           "text": "Yukarıda kimse seni duymaz. Ama burada, toprağın altında, her şey seni duyar."
         },
         {
           "speaker": null,
           "text": "Kapı üç ayrı kilitle mühürlü: altın, kemik ve ses. Muhafızlardan biri ağzını kıpırdatmadan adlar fısıldıyor; dudaklarının gölgesi rüyandaki dönen taşı andırıyor."
+        },
+        {
+          "speaker": null,
+          "text": "Kapının üstündeki kemik oyması tek bir sözcük taşıyor: ARŞİV. Harflerin aralarındaki toz yıllardır kimsenin buradan geçmediğini söylüyor, ama zemindeki taze çizikler başka bir şey anlatıyor."
         }
       ],
       "choices": [
@@ -5356,6 +5365,10 @@
         {
           "speaker": null,
           "text": "Çivilerdeki kemik parçaları kandil ışığında titriyor; mırıltıları tek bir cümlede birleşiyor: 'Biz hepimiz yedinci günde bitirdik.'"
+        },
+        {
+          "speaker": null,
+          "text": "Masanın altında, taşın yarığında, çok eski kurumuş bir çiçek duruyor: biri buraya aşk için gelmiş, sevdiğini aramış, bulamamış."
         }
       ],
       "choices": [
@@ -5981,6 +5994,29 @@
       ],
       "choices": [
         {
+          "id": "c18_vael_sehir",
+          "text": "Vael'e bu şehrin kıtlığa rağmen nasıl ayakta kaldığını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d3_s19_kul_muritleri_baskini",
+          "required_flags": [],
+          "forbidden_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "stay_in_scene": true,
+          "response_dialogue": [
+            {
+              "speaker": "Vael",
+              "text": "Kıtlık her şehri öldürmez, yolcu. Bazılarını zengin eder. Biz ekmeği değil, ekmeğin nerede olduğunu bilmeyi satıyoruz."
+            },
+            {
+              "speaker": "Vael",
+              "text": "Surların dışındakiler aç; içeridekiler borçlu. Borçlu insan isyan etmez, yalnızca bekler."
+            }
+          ]
+        },
+        {
           "id": "c18_vael_oda",
           "text": "Vael'e bu gizli odanın amacını sor.",
           "requires_dice": false,
@@ -6360,7 +6396,15 @@
         },
         {
           "speaker": "Vesk",
-          "text": "Çatlak yüz. Bu şehre geldiğin gün, ben şehri yaktım. Ateş şehri temizlemez, yalnız gerçek adını söyletir. Yedinci günde açılacak kapı bir yer değil, bir karardır; zarı ver de gürültü bitsin."
+          "text": "Çatlak yüz. Bu şehre geldiğin gün, ben şehri yaktım. Ama zar bana ait değil, Taş'a ait. Ver, bu sokaklar daha az yansın."
+        },
+        {
+          "speaker": "Vesk",
+          "text": "Yalan söylüyorum elbet; sen vermeden de yanacaklar. Ama sen verirsen daha az acı çekerler."
+        },
+        {
+          "speaker": null,
+          "text": "Tartının zinciri Vesk'in bileğinde dönerken ucunda küçük, kararmış bir kemik parçası sallanıyor. Ona her baktığında gözündeki huşu bir anlığına başka bir şeye, yasa benzer bir şeye dönüşüyor."
         },
         {
           "speaker": null,
@@ -6368,6 +6412,28 @@
         }
       ],
       "choices": [
+        {
+          "id": "c19_vesk_kapi",
+          "text": "Vesk'e yedinci günde açılacak kapının ne olduğunu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d3_s21_kanalizasyon_girisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Vesk",
+              "text": "Kapı bir yer değil, bir karar. Karar da taşıyıcının ağzından çıkar."
+            },
+            {
+              "speaker": "Vesk",
+              "text": "Gürültüyü temizlemek, kapıyı dinlemenin tek yolu."
+            }
+          ],
+          "stay_in_scene": true
+        },
         {
           "id": "c19_vesk_kardes",
           "text": "Alevlerin arasından Vesk'e yirmi yıl önce kaybolan kardeşini sor.",
@@ -6388,6 +6454,28 @@
             {
               "speaker": null,
               "text": "Vesk zincirli tartısını sıkarken bileğinden sarkan eski kurban mührünü görüyorsun: Başrahip'in kör olmadan önce bastığı o mühür. Kardeşi kaçmamıştı; Taş'a kurban edilmişti."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c19_vesk_ates",
+          "text": "Vesk'e şehri neden yaktığını sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d3_s21_kanalizasyon_girisi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Vesk",
+              "text": "Ateş bir şehri temizlemez; yalnızca söyletir. Yanarken herkes gerçek adını söyler."
+            },
+            {
+              "speaker": "Vesk",
+              "text": "Sen de söyleyeceksin."
             }
           ],
           "stay_in_scene": true
@@ -8453,9 +8541,9 @@
               "set_flags": []
             },
             "16-25": {
-              "outcome_text": "Ysolde başını eğip iki ürünü birden on iki altına bırakıyor.",
+              "outcome_text": "Ysolde başını eğip iki ürünü birden yirmi altına bırakıyor.",
               "stat_changes": {
-                "gold": -12
+                "gold": -20
               },
               "next_scene_id": "d3_s25_fisilti_korusu_siniri",
               "set_flags": [
@@ -8729,12 +8817,20 @@
           "text": "Otuz altıncı kazık taze ve hiç tanımadığın bir ağaçtan; kabuğu insan teni gibi sıcak. Sen bakarken yüzeyinde rüzgârla harfler beliriyor — ama ad henüz yarım, senden bir karar bekliyor. Ağaçlar tek bir sesle, senin sesinle fısıldıyor."
         },
         {
+          "speaker": null,
+          "text": "Otuz altıncı kazığın dibinde veda taşı yok; yerinde yalnız nemli, kazınmaya hazır bir toprak. Sanki birinin elini bekliyor."
+        },
+        {
           "speaker": "Orman",
           "text": "Bedel ödenmeden eşik açılmaz. Bir ad yazılmalı; ya senin, ya yanındakinin. Adı silmeye kalkarsan kanın konuşur."
         },
         {
           "speaker": null,
           "text": "Tam o anda arkandan, korunun sisli yolundan ağır, tanıdık ayak sesleri yaklaşıyor. Kendi adımların. Önceki altı denemenin yankısı sırtında."
+        },
+        {
+          "speaker": null,
+          "text": "Korunun ilk ağaçları sana doğru eğiliyor; dallarının arasından sızan sis, şafak öncesinin son karanlığını yutuyor. Geri dönmek için çok geç, içeri girmek için çok erken."
         }
       ],
       "choices": [

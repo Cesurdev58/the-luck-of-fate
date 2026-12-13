@@ -4501,7 +4501,7 @@
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
-          "next_scene_id": "d4_s26_gun4_sonu",
+          "next_scene_id": "d5_s01_kul_yamaci",
           "required_flags": [
             "yoldas_kaybedildi"
           ],
@@ -4521,7 +4521,7 @@
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
-          "next_scene_id": "d4_s26_gun4_sonu",
+          "next_scene_id": "d5_s01_kul_yamaci",
           "required_flags": [
             "yoldas_darya"
           ],
@@ -4545,7 +4545,7 @@
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
-          "next_scene_id": "d4_s26_gun4_sonu",
+          "next_scene_id": "d5_s01_kul_yamaci",
           "required_flags": [
             "yoldas_pip"
           ],
@@ -4569,7 +4569,7 @@
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
-          "next_scene_id": "d4_s26_gun4_sonu",
+          "next_scene_id": "d5_s01_kul_yamaci",
           "required_flags": [
             "yoldas_marn"
           ],
@@ -5069,54 +5069,129 @@
         {
           "id": "c24b_kul_damgasi",
           "text": "Bileğindeki Kül Damgası'nı meşale ışığına tut.",
-          "requires_dice": false,
-          "dice_outcomes": null,
-          "stat_changes": {
-            "health": -3
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Damga meşale ışığında kor gibi parlıyor ama en öndeki mürit onu tanımıyor; sahte sanıp kılıcının yassı yüzüyle bileğine vuruyor. Yine de diğerleri ürküp yol açıyor.",
+              "stat_changes": {
+                "health": -8
+              },
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_yakaladi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Mürit damgaya uzun uzun bakıyor, sonra tükürüp kenara çekiliyor. Damga bileğinde sızlıyor; Manastır'ın kör gözü yaklaştığını hissetti.",
+              "stat_changes": {
+                "health": -3
+              },
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_atlatildi"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "En öndeki mürit kül rengi damgayı görünce kemik kılıcını indiriyor; üçü de tek söz etmeden geçit veriyor.",
+              "stat_changes": {},
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_atlatildi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Müritler damgayı görünce başlarını eğiyor; biri mataradan bir yudum su uzatıyor.",
+              "stat_changes": {
+                "thirst": 6
+              },
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_atlatildi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Genç mürit damgana dokunup fısıldıyor: 'Vesk'in işaretini taşıyan biri... Manastırın baca yolu bu gece nöbetsiz.' Gözlerini kaçırıp karanlığa çekiliyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_atlatildi",
+                "murit_tereddut_koru"
+              ]
+            }
           },
-          "next_scene_id": "d4_s25_dag_gecidi_yolu",
+          "stat_changes": {},
+          "next_scene_id": null,
           "required_flags": [
             "kul_damgasi_alindi"
           ],
           "required_gold": 0,
-          "set_flags": [
-            "devriye_atlatildi"
-          ],
-          "response_dialogue": [
-            {
-              "speaker": null,
-              "text": "En öndeki mürit kül rengi damgayı görünce kemik kılıcını indirip kenara çekiliyor. Üçü de tek söz etmeden geçit veriyor."
-            },
-            {
-              "speaker": null,
-              "text": "Ama damga bileğinde kor gibi sızlıyor — Manastır'ın tepesindeki kör göz artık yamaca yaklaştığını hissediyor."
-            }
-          ]
+          "set_flags": [],
+          "dice_tag": "social"
         },
         {
           "id": "c24b_tespih_goster",
           "text": "Sevra'nın verdiği kemik tespih parçasını avucunda göster.",
-          "requires_dice": false,
-          "dice_outcomes": null,
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Mürit tespih parçasını avucundan kapıp çamura fırlatıyor: 'Kefe öldü, hacı.' Sopayı kaburgalarında hissederek eğilip parçayı geri alıyor, geçidin dibinden yürüyorsun.",
+              "stat_changes": {
+                "health": -7
+              },
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_yakaladi"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Müritler kemik boncuğa şüpheyle bakıyor; biri seni omzundan itip yola savuruyor.",
+              "stat_changes": {
+                "health": -2
+              },
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_atlatildi"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "'Kefe'nin kemik boncuğu... Başrahip'e haber gitmeden yürü, hacı. Bugün yeterince kan aktı.' Müritler kayaların gölgesine çekiliyor.",
+              "stat_changes": {},
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_atlatildi"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Yaşlı mürit boncuğu görünce dizlerinin üstüne çöküp alnını taşa değdiriyor; diğerleri ne yapacaklarını bilemeden yol açıyor.",
+              "stat_changes": {},
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_atlatildi"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Mürit boncuğu tanıyor ve sesini alçaltıyor: 'Sevra hâlâ içeride, değil mi?' Sana yarım somun bırakıp yolu gösteriyor.",
+              "stat_changes": {
+                "hunger": 12,
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d4_s25_dag_gecidi_yolu",
+              "set_flags": [
+                "devriye_atlatildi",
+                "murit_tereddut_koru"
+              ]
+            }
+          },
           "stat_changes": {},
-          "next_scene_id": "d4_s25_dag_gecidi_yolu",
+          "next_scene_id": null,
           "required_flags": [
             "tespih_parcasi_alindi"
           ],
           "required_gold": 0,
-          "set_flags": [
-            "devriye_atlatildi"
-          ],
-          "response_dialogue": [
-            {
-              "speaker": "Mürit",
-              "text": "Kefe'nin kemik boncuğu... Başrahip'e haber gitmeden yürü, hacı. Bugün yeterince kan aktı."
-            },
-            {
-              "speaker": null,
-              "text": "Müritler kılıçlarını indirip kayaların gölgesine çekiliyor."
-            }
-          ]
+          "set_flags": [],
+          "dice_tag": "social"
         }
       ]
     }

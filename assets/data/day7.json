@@ -787,27 +787,60 @@
       "choices": [
         {
           "id": "c05_kul_damgasi",
-          "text": "Kolundaki Kül Damgası'nı Taş Muhafızı'na göster.",
-          "requires_dice": false,
-          "dice_outcomes": null,
+          "text": "Kolundaki Kül Damgası'nı Taş Muhafızı'na göster ve yanından yürü.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Damga granit devin soğuğunda yanmaya başlıyor. 'Müritlerin mührünü ihanetle kirletenin borcu iki kattır.' Taş yumruk iki kez iniyor; merdivene sürünerek ulaşıyorsun.",
+              "stat_changes": {
+                "health": -24
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": [
+                "muhafiz_agir_yara"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Taş miğfer damgaya eğiliyor, sonra granit kol savruluyor. Darbe omzunu buluyor ama Muhafız seni bir an mürit sanıp duraksıyor; o duraksamada geçiyorsun.",
+              "stat_changes": {
+                "health": -12
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": []
+            },
+            "16-25": {
+              "outcome_text": "Muhafız damgayı tanıyor ve yana çekiliyor; ama taş gözleri sırtında, borcun ileride sorulacağını biliyorsun.",
+              "stat_changes": {
+                "health": -3
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": []
+            },
+            "26-33": {
+              "outcome_text": "Damga kül grisi bir ışıkla parlıyor; Muhafız kılıcını basamağa dayayıp başını eğiyor. Yanından sessizce geçiyorsun.",
+              "stat_changes": {},
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": []
+            },
+            "34-36": {
+              "outcome_text": "Damganın ışığında Muhafız'ın göğsündeki levha okunur hâle geliyor; Başrahip'in silinmiş adını ezberleyip geçiyorsun.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s06_basrahip_yolu",
+              "set_flags": [
+                "muhafiz_levha_gorulmus"
+              ]
+            }
+          },
           "stat_changes": {},
-          "next_scene_id": "d7_s05_tas_muhafizi",
+          "next_scene_id": null,
           "required_flags": [
             "kul_damgasi_alindi"
           ],
           "required_gold": 0,
           "set_flags": [],
-          "stay_in_scene": true,
-          "response_dialogue": [
-            {
-              "speaker": null,
-              "text": "Kolundaki kül grisi terazi izi granit devin soğuğunda birden yanmaya başlıyor; taş miğfer hafifçe yana eğiliyor."
-            },
-            {
-              "speaker": "Taş Muhafızı",
-              "text": "Vesk'in damgasını teninde taşıyıp da kuleye kılıçla mı çıktın? Müritlerin mührünü ihanetle kirletenin borcu iki kattır."
-            }
-          ]
+          "dice_tag": "lore"
         },
         {
           "id": "c05_atil",

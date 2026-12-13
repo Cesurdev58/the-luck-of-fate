@@ -227,6 +227,8 @@ void main() {
     await tester.tap(choice);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
+    // Hikâye v3: gün sonu seçimi artık 2 satırlık cevap gösteriyor; kamp cevaptan sonra açılır.
+    await _playResponse(tester);
     await _leaveCamp(tester);
 
     expect(state.currentSceneId, 'd4_s01_fisilti_korusu');
@@ -258,6 +260,8 @@ void main() {
     await tester.tap(choice);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
+    // Hikâye v3: gün sonu seçimi artık 2 satırlık cevap gösteriyor; kamp cevaptan sonra açılır.
+    await _playResponse(tester);
     await _leaveCamp(tester);
 
     expect(state.currentSceneId, 'd5_s01_kul_yamaci');

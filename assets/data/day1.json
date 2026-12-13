@@ -204,7 +204,7 @@
         },
         {
           "speaker": "Tilda",
-          "text": "Annem ateşli, ekmekle ot lazım. Sekiz altın yeter. Verirsen kuyudan sağ salim su çekmenin yolunu gösteririm; vermezsen de bir şey demem, herkes kapısını kapatıyor zaten."
+          "text": "Annem ateşli, ekmek lazım. Üç altın yeter. Verirsen kuyudan sağ salim su çekmenin yolunu gösteririm; vermezsen de bir şey demem, herkes böyle yapıyor."
         }
       ],
       "choices": [
@@ -927,6 +927,10 @@
             {
               "speaker": null,
               "text": "Han kapısı arkandan sertçe kapanıp sürgüleniyor. Kül rüzgârının içinde kilisenin eğik çan kulesine doğru yürüyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Hanın kapısı arkandan çarpılıyor; içerideki kahkaha bir an kesilip yeniden başlıyor. Çamurlu sokakta yalnız kendi adımların ve uzaktan gelen çan sesi kalıyor."
             }
           ]
         }
