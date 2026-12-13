@@ -32,7 +32,6 @@ const Map<String, String> backgroundAliases = {
   'altin_kadeh_hani': 'han_ici',
   'han_avlusu': 'han_ici',
   'kader_masasi_salonu': 'han_ici',
-  'bilgi_simsari_odasi': 'han_ici',
   'yanan_lonca_salonu': 'yanan_sokaklar',
   'vael_gizli_odasi': 'lonca_salonu',
   'lonca_ambari': 'lonca_mahzeni',
