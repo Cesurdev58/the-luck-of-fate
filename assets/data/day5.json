@@ -2599,6 +2599,35 @@
           "stay_in_scene": true
         },
         {
+          "id": "c15_kismi_defter",
+          "text": "Şapel'de yarım okuyabildiğin kehaneti kil tabletlerdeki satırlarla tamamla.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d5_s14_tablet_salonu",
+          "required_flags": [
+            "defter_kismen_okundu"
+          ],
+          "required_gold": 0,
+          "forbidden_flags": [
+            "defter_okundu"
+          ],
+          "set_flags": [
+            "defter_okundu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Şapel'de gözlerin kararmadan önce yakaladığın yarım satırlar burada, bin dört yüz yıllık kilde eksiksiz duruyor."
+            },
+            {
+              "speaker": null,
+              "text": "Boşlukları tek tek dolduruyorsun: 'Zarı taşıyan yedinci günde ya kapıyı açar ya kapı olur.'"
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
           "id": "c15_kefe_defteri",
           "text": "Batık Şapel'de okuduğun Kefe Defteri kehanetini kil tabletlerle eşleştir.",
           "requires_dice": false,
@@ -3132,7 +3161,8 @@
               "stat_changes": {},
               "next_scene_id": "d5_s17_vael_muhru",
               "set_flags": [
-                "arsiv_gercegi_kismi"
+                "arsiv_gercegi_cozuldu",
+                "ilk_muhur_cozuldu"
               ]
             },
             "34-36": {

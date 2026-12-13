@@ -5278,6 +5278,37 @@
           "stay_in_scene": true
         },
         {
+          "id": "c19_defteri_yavas",
+          "text": "Mumu dibine kadar yak; defteri acele etmeden, satır satır baştan sona oku.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": -6,
+            "thirst": -10,
+            "health": -4
+          },
+          "next_scene_id": "d2_s20_sapel_gecesi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "defter_okundu",
+            "yedinci_gun_kapisi"
+          ],
+          "forbidden_flags": [
+            "defter_okundu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Saatler geçiyor; mum eriyip taşa yapışıyor, boğazın kuruyor, gözlerin yanıyor. Ama son sayfaya varıyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Kemik tozunun altından solgun bir satır beliriyor: 'Zarı taşıyan yedinci günde ya kapıyı açar ya kapı olur.'"
+            }
+          ]
+        },
+        {
           "id": "c19_sise_al",
           "text": "Raftaki şişelerden bir parşömen çal ve oradan ayrıl.",
           "requires_dice": false,
@@ -5895,12 +5926,13 @@
               ]
             },
             "16-25": {
-              "outcome_text": "Vesk avucuna soğuk kül grisi bir terazi damgası bastırıp çekiliyor: 'Kül Damgası kapıları açar ama izimizi de taşır. Yedinci günde tekrar.'",
+              "outcome_text": "Vesk avucuna soğuk kül grisi bir terazi damgası bastırıyor, sonra tereddütle cebinden bir kemik zar parçası çıkarıp eline bırakıyor: 'Kül Damgası kapıları açar ama izimizi de taşır. Bunu da al; birinin taşıması gerek. Yedinci günde tekrar.'",
               "stat_changes": {},
               "next_scene_id": "d2_s22_pusudan_sonra",
               "set_flags": [
                 "vesk_zari_gordu",
-                "kul_damgasi_alindi"
+                "kul_damgasi_alindi",
+                "murit_kemik_parcasi"
               ]
             },
             "26-33": {

@@ -3593,6 +3593,35 @@
       ],
       "choices": [
         {
+          "id": "c17_levha_mira",
+          "text": "Manastırdaki obsidyen levhada çözemediğin son sütunu Mira'ya anlat.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d6_s17_gecmisin_perdesi",
+          "required_flags": [
+            "arsiv_gercegi_kismi"
+          ],
+          "required_gold": 0,
+          "forbidden_flags": [
+            "arsiv_gercegi_cozuldu"
+          ],
+          "set_flags": [
+            "arsiv_gercegi_cozuldu"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Mira gözlerini kapatıp dudaklarını oynatıyor; sanki yıllar önce o sütunu kendi eliyle kazımış gibi."
+            },
+            {
+              "speaker": null,
+              "text": "Mira: 'Son satır kayıp değil, saklı. Kafes kapalı; anahtar yolcudadır. Yani sende, kardeşim.'"
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
           "id": "c17_kemikler",
           "text": "Üç kemik parçasını Mira'nın önüne koy.",
           "requires_dice": false,
