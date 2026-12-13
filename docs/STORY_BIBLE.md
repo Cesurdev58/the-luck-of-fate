@@ -1598,7 +1598,10 @@
 | `basrahip_zayifladi` | 7 / S08 | Gölge Yolu: Zincirlerin yarısı kesiliyor. | Day 7–7 |
 | `basrahip_zirhi_catladi` | 7 / S07 | Kılıç Yolu: Zırh çatlıyor; yaralı ama ayaktasın. | Day 7–7 |
 | `basrahip_zirhi_kirildi` | 7 / S07 | Kılıç Yolu: Kılıcın çatlağa giriyor; zırh parçalanıyor. | Day 7–7 |
-| `bedelli_zafer` | 7 / S18 | Kafesin Sınavı: Kafes çatlıyor ama bedel ağır: yarı yaralı, bir şeyini feda ediyorsun. | Day 7–7 |
+| `bedelli_zafer` | 7 / S18 | (v3 dengesiyle kullanılmıyor; yerini `kafes_catladi` aldı) | — |
+| `dongu_reddedildi` | 7 / S17 | Son Karar: döngüyü reddettin; İrade Sınavı'nda geri dönüş yok (7–15 ölüm, 16+ Huzur). | Day 7–7 |
+| `irade_yetmedi` | 7 / S19 | İradenin Sınavı (16–25): sunak çatlıyor ama Taş seni bir sabaha daha geri çekiyor (Döngü). | Day 7–7 |
+| `kafes_catladi` | 7 / S18 | Kafesin Sınavı (16–25): kafes çatlar ama kırılmaz; Mira'yla çıkarsın (Huzur). | Day 7–7 |
 | `darya_son_soz` | 7 / S15 | Yoldaşın Son Sözü: Darya'ya son sözünü sor. | Day 7–7 |
 | `irade_bedelli` | 7 / S19 | İradenin Sınavı: Sunak çatlıyor; bedel ağır ama ayaktasın. | Day 7–7 |
 | `irade_yenildi` | 7 / S19 | İradenin Sınavı: Taş'ın sesi kafatasını eziyor; dizlerin çöküyor, zar elinden düşüyor. | Day 7–7 |
@@ -1805,13 +1808,13 @@
 ### 4.3. 4 Final Bağlantı Şablonu
 
 - **1. Ölüm (`death` — `d7_s20` / `20d` / `20p` / `20m`):**
-  - *Tetikleme Koşulları:* Herhangi bir günde `health <= 0` ya da `d7_s17_son_karar` içinde `c17_feda` (`final_olum`), ya da `d7_s18_kafes_sinavi` / `d7_s19_irade_sinavi` kritik başarısızlığı (`1–6`).
+  - *Tetikleme Koşulları:* Herhangi bir günde `health <= 0` ya da `d7_s17_son_karar` içinde `c17_feda` (`final_olum`), ya da `d7_s18_kafes_sinavi` başarısızlığı (`1–15`), `d7_s19_irade_sinavi` kritik başarısızlığı (`1–6`; döngüyü reddettiysen `1–15`).
   - *Anlatı Çerçevesi:* Yolcu kendini Hüküm Taşı'na veya Drakmor'a kurban eder; Mira (ve varsa yoldaşları Darya, Pip veya Marn) kuleden çıkar ve otuz altıncının adı sisin içinde yaşatılır.
 - **2. Sonsuz Döngü (`endless_loop` — `d7_s21` / `21d` / `21p` / `21m`):**
   - *Tetikleme Koşulları:* `d7_s17_son_karar` içinde `c17_dongu` (`final_dongu`) ya da `d7_s18` / `d7_s19` zar sınavında yetersiz atış (`7–15`).
   - *Anlatı Çerçevesi:* Hüküm kapanır; Taş anıları siler. Yolcu avucunda 36 yüzlü sıcak kemik zar ve cebinde yarın tarihli kendi uyarısıyla yeni bir döngünün eşiğinde uyanır.
 - **3. Huzurlu Dönüş (`peaceful_return` — `d7_s22` / `22d` / `22p` / `22m`):**
-  - *Tetikleme Koşulları:* `d7_s17_son_karar` içinde `c17_huzur*` rotası (`mira_iz_bulundu`, `kule_maskesi_bulundu` + bir kanıt bayrağı, `gaddar_secim_koru` / `gaddar_secim_vael` yok) sonrası `d7_s19_irade_sinavi` (`16–36`, `final_huzur`).
+  - *Tetikleme Koşulları:* `d7_s17_son_karar` içinde `c17_huzur*` rotası (`mira_iz_bulundu`, `kule_maskesi_bulundu` + bir kanıt bayrağı, `gaddar_secim_koru` / `gaddar_secim_vael` yok) sonrası `d7_s19_irade_sinavi` (`26–36`, `final_huzur`; `16–25` Döngü). Ayrıca `c17_dongu_reddet` → İrade `16–36` ve Kafes `16–25` (kafes çatlar, Mira'yla çıkılır).
   - *Anlatı Çerçevesi:* Zar sunağın kenarında parçalanır, Kule çöker. Drakmor'un sisi ve kıtlığı sona erer; Mira ve hayatta kalanlarla birlikte yeşil vadiye inilir.
 - **4. Asıl Hikaye Başlıyor (`true_story_begins` — `d7_s23` / `23d` / `23p` / `23m`):**
   - *Tetikleme Koşulları:* `d6_s17` üç kemik parçası (`gercek_final_kilidi_acildi`) + 5. Gün Arşiv çözümü (`arsiv_gercegi_cozuldu`) + (`yoldas_sadik` veya `irfan_run_okuyucu`) ile `d7_s17_son_karar` (`c17_kafes_sadik` / `c17_kafes_run`) → `d7_s18_kafes_sinavi` (`16–36`, `final_gercek`).

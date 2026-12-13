@@ -3009,7 +3009,9 @@
             "onceki_dongu_notu_okundu"
           ],
           "required_gold": 0,
-          "set_flags": [],
+          "set_flags": [
+            "dongu_reddedildi"
+          ],
           "response_dialogue": [
             {
               "speaker": null,
@@ -3369,25 +3371,25 @@
               ]
             },
             "7-15": {
-              "outcome_text": "Taş geri tepiyor; Zar avucunda soğuyor. Gücün sana yetmiyor.",
+              "outcome_text": "Taş geri tepiyor; Zar avucunda buz kesilirken Kafes seni de içine çekiyor. Işık, son kez, sönüyor.",
               "stat_changes": {
-                "health": -16
+                "health": -40
               },
               "next_scene_id": "d7_s19b_son_atis_yankisi",
               "set_flags": [
                 "kafes_geri_tepti",
-                "final_dongu"
+                "final_olum"
               ]
             },
             "16-25": {
-              "outcome_text": "Kafes çatlıyor ama bedel ağır: yarı yaralı, bir şeyini feda ediyorsun.",
+              "outcome_text": "Kafes çatlıyor ama kırılmıyor. Çatlaktan uzanıp Mira'nın elini yakalıyorsun; Drakmor ardınızda kafeste kalıyor.",
               "stat_changes": {
                 "health": -22
               },
               "next_scene_id": "d7_s19b_son_atis_yankisi",
               "set_flags": [
-                "bedelli_zafer",
-                "final_gercek"
+                "kafes_catladi",
+                "final_huzur"
               ]
             },
             "26-33": {
@@ -3472,6 +3474,154 @@
               ]
             },
             "16-25": {
+              "outcome_text": "Sunak çatlıyor ama yıkılmıyor. Taş son anda bileğini yakalıyor ve seni bir sabaha daha geri çekiyor.",
+              "stat_changes": {
+                "health": -10
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "irade_yetmedi",
+                "final_dongu"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Sunak gürültüyle yıkılıyor.",
+              "stat_changes": {
+                "health": -4
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "sunak_yikildi",
+                "final_huzur"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Sunak kendi iradesiyle çöküyor; Taş susuyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "sunak_yikildi",
+                "tas_sustu",
+                "final_huzur"
+              ]
+            }
+          },
+          "stat_changes": {},
+          "next_scene_id": null,
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "tas_kaydi_3",
+            "dongu_reddedildi"
+          ]
+        },
+        {
+          "id": "c19_irade_tas_bedeli",
+          "text": "Taş'taki üç kaydının ağırlığını göğüsleyip sunağı yık.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Taş'ın sesi kafatasını eziyor; dizlerin çöküyor, zar elinden düşüyor.",
+              "stat_changes": {
+                "health": -30
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "irade_yenildi",
+                "final_olum"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Taş direniyor; zar avucunda soğuyup boşluğa çekiliyor. Döngü seni yeniden yutuyor — bir başka sabah, baştan denemek üzere.",
+              "stat_changes": {
+                "health": -12
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "irade_zayif",
+                "final_dongu"
+              ]
+            },
+            "16-25": {
+              "outcome_text": "Sunak çatlıyor ama yıkılmıyor. Taş son anda bileğini yakalıyor ve seni bir sabaha daha geri çekiyor.",
+              "stat_changes": {
+                "health": -10
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "irade_yetmedi",
+                "final_dongu"
+              ]
+            },
+            "26-33": {
+              "outcome_text": "Sunak gürültüyle yıkılıyor.",
+              "stat_changes": {
+                "health": -4
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "sunak_yikildi",
+                "final_huzur"
+              ]
+            },
+            "34-36": {
+              "outcome_text": "Sunak kendi iradesiyle çöküyor; Taş susuyor.",
+              "stat_changes": {
+                "fate_tokens": 1
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "sunak_yikildi",
+                "tas_sustu",
+                "final_huzur"
+              ]
+            }
+          },
+          "stat_changes": {
+            "health": -12,
+            "fate_tokens": -1
+          },
+          "next_scene_id": null,
+          "required_flags": [
+            "tas_kaydi_3"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "forbidden_flags": [
+            "dongu_reddedildi"
+          ]
+        },
+        {
+          "id": "c19_irade_reddet",
+          "text": "Döngüye dönüş yolunu ardında yakarak sunağı yık.",
+          "requires_dice": true,
+          "dice_outcomes": {
+            "1-6": {
+              "outcome_text": "Taş'ın sesi kafatasını eziyor; dizlerin çöküyor, zar elinden düşüyor.",
+              "stat_changes": {
+                "health": -30
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "irade_yenildi",
+                "final_olum"
+              ]
+            },
+            "7-15": {
+              "outcome_text": "Taş direniyor. Döngüyü reddettin; bu kez seni bir sabaha daha geri vermiyor.",
+              "stat_changes": {
+                "health": -30
+              },
+              "next_scene_id": "d7_s19b_son_atis_yankisi",
+              "set_flags": [
+                "irade_yenildi",
+                "final_olum"
+              ]
+            },
+            "16-25": {
               "outcome_text": "Sunak çatlıyor; bedel ağır ama ayaktasın.",
               "stat_changes": {
                 "health": -10
@@ -3506,10 +3656,11 @@
               ]
             }
           },
-          "dice_tag": "social",
           "stat_changes": {},
           "next_scene_id": null,
-          "required_flags": [],
+          "required_flags": [
+            "dongu_reddedildi"
+          ],
           "required_gold": 0,
           "set_flags": [],
           "forbidden_flags": [
@@ -3517,8 +3668,8 @@
           ]
         },
         {
-          "id": "c19_irade_tas_bedeli",
-          "text": "Taş'taki üç kaydının ağırlığını göğüsleyip sunağı yık.",
+          "id": "c19_irade_reddet_tas_bedeli",
+          "text": "Döngüyü ardında yakıp Taş'taki üç kaydının ağırlığıyla sunağı yık.",
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
@@ -3533,14 +3684,14 @@
               ]
             },
             "7-15": {
-              "outcome_text": "Taş direniyor; zar avucunda soğuyup boşluğa çekiliyor. Döngü seni yeniden yutuyor — bir başka sabah, baştan denemek üzere.",
+              "outcome_text": "Taş direniyor. Döngüyü reddettin; bu kez seni bir sabaha daha geri vermiyor.",
               "stat_changes": {
-                "health": -12
+                "health": -30
               },
               "next_scene_id": "d7_s19b_son_atis_yankisi",
               "set_flags": [
-                "irade_zayif",
-                "final_dongu"
+                "irade_yenildi",
+                "final_olum"
               ]
             },
             "16-25": {
@@ -3584,11 +3735,11 @@
           },
           "next_scene_id": null,
           "required_flags": [
+            "dongu_reddedildi",
             "tas_kaydi_3"
           ],
           "required_gold": 0,
-          "set_flags": [],
-          "dice_tag": "social"
+          "set_flags": []
         }
       ]
     },

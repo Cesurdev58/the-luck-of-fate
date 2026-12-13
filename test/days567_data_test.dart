@@ -83,15 +83,42 @@ void main() {
     expect(c('c17_kafes_run').requiredSkills, ['irfan_run_okuyucu']);
   });
 
-  test('Gerçek final zarı: kritik başarısızlık ölüm, başarısızlık döngü, diğerleri gerçek final (köprü bayraklarıyla)', () {
+  test('Gerçek final zarı (v3 denge): 1–15 ölüm, 16–25 Huzur (kafes çatlar), 26+ gerçek final', () {
     final s = days[7]!.findScene('d7_s18_kafes_sinavi')!;
     final o = s.choices.single.diceOutcomes!;
     expect(o[DiceOutcomeTier.criticalFailure]!.setFlags, contains('final_olum'));
-    expect(o[DiceOutcomeTier.failure]!.setFlags, contains('final_dongu'));
-    expect(o[DiceOutcomeTier.neutral]!.setFlags, contains('final_gercek'));
+    expect(o[DiceOutcomeTier.failure]!.setFlags, contains('final_olum'));
+    expect(o[DiceOutcomeTier.neutral]!.setFlags, contains('final_huzur'));
+    expect(o[DiceOutcomeTier.success]!.setFlags, contains('final_gercek'));
     expect(o[DiceOutcomeTier.criticalSuccess]!.setFlags, contains('final_gercek'));
     for (final t in DiceOutcomeTier.values) {
       expect(o[t]!.nextSceneId, 'd7_s19b_son_atis_yankisi');
+    }
+  });
+
+  test('İrade zarı (v3 denge): normal yolda 16–25 Döngü; döngüyü reddedince 7–15 ölüm, 16–25 Huzur; bonus etiketi yok', () {
+    final s = days[7]!.findScene('d7_s19_irade_sinavi')!;
+    final byId = {for (final c in s.choices) c.id: c};
+    for (final id in ['c19_irade', 'c19_irade_tas_bedeli']) {
+      final o = byId[id]!.diceOutcomes!;
+      expect(byId[id]!.diceTag, isNull, reason: id);
+      expect(byId[id]!.forbiddenFlags, contains('dongu_reddedildi'), reason: id);
+      expect(o[DiceOutcomeTier.failure]!.setFlags, contains('final_dongu'), reason: id);
+      expect(o[DiceOutcomeTier.neutral]!.setFlags, contains('final_dongu'), reason: id);
+      expect(o[DiceOutcomeTier.success]!.setFlags, contains('final_huzur'), reason: id);
+    }
+    for (final id in ['c19_irade_reddet', 'c19_irade_reddet_tas_bedeli']) {
+      final o = byId[id]!.diceOutcomes!;
+      expect(byId[id]!.requiredFlags, contains('dongu_reddedildi'), reason: id);
+      expect(o[DiceOutcomeTier.failure]!.setFlags, contains('final_olum'), reason: id);
+      expect(o[DiceOutcomeTier.neutral]!.setFlags, contains('final_huzur'), reason: id);
+    }
+    // Aynı bayrak durumunda tam olarak bir İrade seçeneği görünür.
+    final state = GameState();
+    for (final flags in [<String>[], ['tas_kaydi_3'], ['dongu_reddedildi'], ['dongu_reddedildi', 'tas_kaydi_3']]) {
+      state.reset();
+      state.addFlags(flags);
+      expect(s.choices.where(state.isChoiceVisible).length, 1, reason: '$flags');
     }
   });
 

@@ -106,6 +106,18 @@ Kural: her gün **en az 1 yeni soru açılır, en az 1 eski soru cevaplanır**; 
 
 Hiçbir profil tek finale %70'ten fazla düşmez. Ölçüm `scripts/balance_sim.py` ile.
 
+**Ölçüm 2026-12-13 (300 koşu/profil, `scripts/final_dengesi_v3.py` sonrası):**
+
+| Profil | Ölüm | Döngü | Huzur | Asıl Hikâye | Durum |
+|---|---|---|---|---|---|
+| Temkinli | %15 | %37 | %49 | %0 | Asıl ✗ (zarsız oyuncu kemik zincirini tamamlayamıyor) |
+| Riskçi | %45 | %34 | %21 | %0 | Ölüm biraz yüksek, Asıl ✗ |
+| Sohbetçi | %13 | %20 | %43 | %24 | ✓ |
+| Hedefçi | %11 | %9 | %44 | %36 | Döngü/Huzur sınırda |
+| Rastgele | %100 | – | – | – | ✗ hayatta kalma ekonomisi (3. Gün susuzluk), final değil |
+
+Değişiklikler: Kafes 1–15 ölüm / 16–25 Huzur / 26+ Asıl; İrade normal yolda 16–25 Döngü, ekipman bonusu yok; döngüyü reddetmek (K13) 7–15'i ölüme çevirir. Simülatöre vicdan (bedelli iyilik) ve merak (güvenli inceleme / yağma) davranışı eklendi; eski sim bunları hiç seçmiyordu.
+
 ---
 
 ## 6. Otomatik bekçi (`scripts/kader_bekcisi.py`) — kontrol listesi
