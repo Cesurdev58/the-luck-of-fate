@@ -98,8 +98,8 @@ Kural: her gün **en az 1 yeni soru açılır, en az 1 eski soru cevaplanır**; 
 
 | Profil | Ölüm | Döngü | Huzur | Asıl Hikâye |
 |---|---|---|---|---|
-| Temkinli | %5–15 | %30–45 | %35–50 | %5–15 |
-| Riskçi | %25–40 | %25–35 | %20–30 | %5–15 |
+| Temkinli | %5–15 | %30–45 | %35–50 | %0–5 |
+| Riskçi | %25–40 | %25–35 | %20–30 | %0–5 |
 | Sohbetçi/Dedektif | %5–15 | %15–25 | %35–45 | %20–30 |
 | Hedefçi | %10–20 | %10–20 | %30–40 | %25–40 |
 | Rastgele | %40–60 | %25–40 | %5–15 | %0–5 |
@@ -115,6 +115,8 @@ Hiçbir profil tek finale %70'ten fazla düşmez. Ölçüm `scripts/balance_sim.
 | Sohbetçi | %13 | %20 | %43 | %24 | ✓ |
 | Hedefçi | %11 | %9 | %44 | %36 | Döngü/Huzur sınırda |
 | Rastgele | %100 | – | – | – | ✗ hayatta kalma ekonomisi (3. Gün susuzluk), final değil |
+
+**Karar (kullanıcı, 2026-12-13):** Asıl Hikâye kilidi (üç belirli kemik + arşiv + anahtar) olduğu gibi kalır; üç tarafla bağ kurmanın nadir ödülüdür. Temkinli/Riskçi Asıl hedefi %0–5'e çekildi. Zincir onarımı: commit 19d7a52 (ölü yarım-başarı bayrakları bağlandı, zarsız defter okuma).
 
 Değişiklikler: Kafes 1–15 ölüm / 16–25 Huzur / 26+ Asıl; İrade normal yolda 16–25 Döngü, ekipman bonusu yok; döngüyü reddetmek (K13) 7–15'i ölüme çevirir. Simülatöre vicdan (bedelli iyilik) ve merak (güvenli inceleme / yağma) davranışı eklendi; eski sim bunları hiç seçmiyordu.
 
