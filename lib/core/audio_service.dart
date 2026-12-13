@@ -52,7 +52,14 @@ enum Ambient {
   storm('ambient_storm.wav', 0.42),
   fire('ambient_fire.wav', 0.42),
   whispers('ambient_whispers.wav', 0.36),
-  heartbeat('ambient_heartbeat.wav', 0.40);
+  heartbeat('ambient_heartbeat.wav', 0.40),
+  river('ambient_river.wav', 0.36),
+  forest('ambient_forest.wav', 0.36),
+  church('ambient_church.wav', 0.38),
+  crowd('ambient_crowd.wav', 0.30),
+  drip('ambient_drip.wav', 0.40),
+  gong('ambient_gong.wav', 0.36),
+  night('ambient_night.wav', 0.34);
 
   const Ambient(this.file, this.volume);
 
@@ -67,7 +74,13 @@ enum BgmTrack {
   sisKoru('bgm/bgm_sis_koru.m4a', 0.34),
   mahzen('bgm/bgm_mahzen.m4a', 0.32),
   catisma('bgm/bgm_catisma.m4a', 0.36),
-  finalTema('bgm/bgm_final.m4a', 0.35);
+  finalTema('bgm/bgm_final.m4a', 0.35),
+  yolculuk('bgm/bgm_yolculuk.m4a', 0.32),
+  manastir('bgm/bgm_manastir.m4a', 0.34),
+  kule('bgm/bgm_kule.m4a', 0.34),
+  hukum('bgm/bgm_hukum.m4a', 0.35),
+  kamp('bgm/bgm_kamp.m4a', 0.30),
+  ruya('bgm/bgm_ruya.m4a', 0.32);
 
   const BgmTrack(this.file, this.volume);
 

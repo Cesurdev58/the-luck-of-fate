@@ -698,6 +698,126 @@ def ambient_heartbeat(rng: np.random.Generator) -> np.ndarray:
     return make_loop(out, fade)
 
 
+# --------------------------------------------------------------------------- Sahne çeşitliliği (v3)
+
+def ambient_river(rng: np.random.Generator) -> np.ndarray:
+    # Kırık köprü altında akan soğuk nehir / kayık suyu: geniş akış + kabarcık + taş çarpması
+    fade = 1.0
+    total = 12.0 + fade
+    t = time_arr(total)
+    flow = bandpass(noise(total, rng), 160, 1400) * (0.75 + 0.25 * np.sin(TAU * t / 5.0))
+    rush = highpass(noise(total, rng), 2200) * 0.10 * (0.6 + 0.4 * np.sin(TAU * t / 3.1 + 0.7))
+    out = flow * 0.7 + rush
+    pos = 0.0
+    while pos < total - 0.3:
+        pos += float(rng.exponential(1.0 / 9.0))
+        f = float(rng.uniform(420, 1300))
+        tb = time_arr(0.06)
+        bub = np.sin(TAU * (f + 900 * tb) * tb) * np.exp(-60 * tb)
+        place(out, bub, pos, float(rng.uniform(0.05, 0.16)))
+    out += lowpass(noise(total, rng), 120) * 0.25
+    return make_loop(out, fade)
+
+
+def ambient_forest(rng: np.random.Generator) -> np.ndarray:
+    # Fısıltı Korusu: yaprak hışırtısı, yaşlı ağaç gıcırtısı, uzak tek kuş, dal kırılması
+    fade = 1.0
+    total = 14.0 + fade
+    t = time_arr(total)
+    leaves = bandpass(noise(total, rng), 1100, 3600) * (0.16 + 0.12 * np.maximum(0, np.sin(TAU * t / 7.0)))
+    out = lowpass(noise(total, rng), 300) * 0.45 + leaves
+    for at, f1, f2 in ((2.5, 140.0, 118.0), (9.0, 165.0, 210.0)):
+        place(out, waterphone(f1, f2, 2.6, rng) * 0.16, at)
+    for at in (5.2, 12.1):
+        tb = time_arr(0.5)
+        call = np.sin(TAU * (1900 - 600 * tb) * tb) * np.exp(-6 * tb) * (tb < 0.22)
+        place(out, call, at, 0.06)
+        place(out, call, at + 0.32, 0.04)
+    place(out, highpass(noise(0.08, rng), 900) * np.exp(-50 * time_arr(0.08)), 7.4, 0.35)
+    return make_loop(out, fade)
+
+
+def ambient_church(rng: np.random.Generator) -> np.ndarray:
+    # Batık şapel / manastır nefi: taşta dolaşan rüzgâr, alçak org nefesi, uzak tek çan
+    fade = 1.2
+    total = 14.0 + fade
+    t = time_arr(total)
+    hall = bandpass(noise(total, rng), 120, 700) * (0.45 + 0.2 * np.sin(TAU * t / 9.0))
+    organ = np.zeros_like(t)
+    for f, a in ((73.42, 0.5), (110.0, 0.35), (146.83, 0.22), (220.0, 0.1)):
+        organ += a * np.sin(TAU * f * t) * (1 + 0.004 * np.sin(TAU * 5.1 * t))
+    organ = lowpass(organ, 900) * (0.55 + 0.45 * np.sin(TAU * t / 14.0 - 1.2) ** 2) * 0.35
+    out = reverb_mono(hall + organ, wet=0.45, decay=0.7)
+    place(out, bell(196.0, 5.0, decay=0.9, amp=0.25), 6.5)
+    return make_loop(out, fade)
+
+
+def ambient_crowd(rng: np.random.Generator) -> np.ndarray:
+    # Kervan Kavşağı meydanı / pazar: boğuk kalabalık mırıltısı, ara ara bağrış, metal şıngırtısı
+    fade = 1.0
+    total = 12.0 + fade
+    t = time_arr(total)
+    out = np.zeros_like(t)
+    for c in (300, 520, 780, 1100):
+        out += bandpass_res(noise(total, rng), float(c), 140.0) * (0.5 + 0.5 * np.sin(TAU * t / float(rng.uniform(1.3, 3.7)) + float(rng.uniform(0, 6))))
+    out = out * 0.5 + lowpass(noise(total, rng), 260) * 0.3
+    for at in (3.1, 8.6):
+        tb = time_arr(0.6)
+        shout = bandpass_res(noise(0.6, rng), 650.0, 90.0) * np.sin(np.pi * tb / 0.6)
+        place(out, shout, at, 0.25)
+    for at in (1.4, 6.0, 10.3):
+        place(out, bell(float(rng.uniform(1800, 2600)), 0.4, decay=8.0, amp=0.07), at)
+    return make_loop(reverb_mono(out, wet=0.2, decay=0.4), fade)
+
+
+def ambient_drip(rng: np.random.Generator) -> np.ndarray:
+    # Mahzen / tünel: yoğun taş sessizliği, düzensiz su damlaları, uzak akıntı
+    fade = 1.0
+    total = 12.0 + fade
+    t = time_arr(total)
+    out = lowpass(noise(total, rng), 160) * 0.35 + bandpass(noise(total, rng), 300, 900) * 0.05
+    pos = 0.0
+    while pos < total - 0.5:
+        pos += float(rng.uniform(0.35, 1.6))
+        f = float(rng.uniform(900, 2200))
+        tb = time_arr(0.12)
+        drop = np.sin(TAU * (f + 2400 * tb) * tb) * np.exp(-38 * tb)
+        place(out, echo(drop, delay=0.11, fb=0.4, taps=4), pos, float(rng.uniform(0.15, 0.4)))
+    return make_loop(reverb_mono(out, wet=0.5, decay=0.65), fade)
+
+
+def ambient_gong(rng: np.random.Generator) -> np.ndarray:
+    # Kapı / sur önü: rüzgâr altında uzaktan vurulan ağır gong ve titreşimi
+    fade = 1.2
+    total = 14.0 + fade
+    t = time_arr(total)
+    out = bandpass(noise(total, rng), 150, 800) * (0.4 + 0.2 * np.sin(TAU * t / 7.0))
+    gong = np.zeros(n_samples(8.0))
+    tg = time_arr(8.0)
+    for f, a, d in ((82.0, 0.6, 0.45), (131.5, 0.4, 0.6), (197.0, 0.28, 0.8), (263.0, 0.18, 1.1), (341.0, 0.1, 1.5)):
+        gong += a * np.sin(TAU * f * tg * (1 + 0.002 * np.sin(TAU * 0.7 * tg))) * np.exp(-d * tg)
+    gong *= np.minimum(1.0, tg / 0.01)
+    place(out, gong, 1.0, 0.55)
+    place(out, gong, 8.5, 0.35)
+    return make_loop(reverb_mono(out, wet=0.4, decay=0.7), fade)
+
+
+def ambient_night(rng: np.random.Generator) -> np.ndarray:
+    # Gece kampı / boş köy: cırcır böcekleri, hafif rüzgâr, uzak baykuş
+    fade = 1.0
+    total = 12.0 + fade
+    t = time_arr(total)
+    out = lowpass(noise(total, rng), 280) * 0.3
+    chirp_env = (np.sin(TAU * 18.0 * t) > 0.6) * (np.sin(TAU * t / 0.9) > -0.2)
+    out += np.sin(TAU * 4300.0 * t) * chirp_env * 0.035
+    out += np.sin(TAU * 3900.0 * t + 1.0) * (np.sin(TAU * 15.0 * t + 2.0) > 0.7) * (np.sin(TAU * t / 1.3 + 1) > 0) * 0.025
+    for at in (4.0, 4.55, 10.2):
+        tb = time_arr(0.45)
+        hoot = np.sin(TAU * (380 - 40 * tb) * tb) * np.sin(np.pi * tb / 0.45) ** 2
+        place(out, hoot, at, 0.08)
+    return make_loop(reverb_mono(out, wet=0.3, decay=0.55), fade)
+
+
 SOUNDS = [
     ("ui_click.wav", ui_click, 0.70),
     ("page_turn.wav", page_turn, 0.65),
@@ -724,12 +844,22 @@ SOUNDS = [
     ("ambient_fire.wav", ambient_fire, 0.52),
     ("ambient_whispers.wav", ambient_whispers, 0.46),
     ("ambient_heartbeat.wav", ambient_heartbeat, 0.50),
+    ("ambient_river.wav", ambient_river, 0.45),
+    ("ambient_forest.wav", ambient_forest, 0.45),
+    ("ambient_church.wav", ambient_church, 0.46),
+    ("ambient_crowd.wav", ambient_crowd, 0.42),
+    ("ambient_drip.wav", ambient_drip, 0.45),
+    ("ambient_gong.wav", ambient_gong, 0.46),
+    ("ambient_night.wav", ambient_night, 0.42),
 ]
 
 
 def main() -> None:
-    print(f"assets/audio/ altına {len(SOUNDS)} ses yazılıyor ({SR} Hz, 16-bit, mono):")
-    for name, fn, peak in SOUNDS:
+    import sys
+    only = set(sys.argv[1:])  # dosya adları verilirse yalnız onlar üretilir
+    todo = [x for x in SOUNDS if not only or x[0] in only]
+    print(f"assets/audio/ altına {len(todo)} ses yazılıyor ({SR} Hz, 16-bit, mono):")
+    for name, fn, peak in todo:
         rng = np.random.default_rng(zlib.crc32(f"luck-of-fate:{name}".encode("utf-8")))
         write_wav(name, fn(rng), peak)
 

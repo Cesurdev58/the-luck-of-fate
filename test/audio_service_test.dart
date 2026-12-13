@@ -292,14 +292,24 @@ void main() {
     });
 
     test('Kamp / hüküm / sunak / final sahneleri → (finalTema, campfire/wind)', () {
-      expect(resolveSceneAudio(makeScene(backgroundId: 'kamp_atesi')), (BgmTrack.finalTema, Ambient.campfire));
-      expect(resolveSceneAudio(makeScene(backgroundId: 'hukum_salonu')), (BgmTrack.finalTema, Ambient.wind));
-      expect(resolveSceneAudio(makeScene(backgroundId: 'kanli_sunak')), (BgmTrack.finalTema, Ambient.wind));
+      expect(resolveSceneAudio(makeScene(backgroundId: 'kamp_atesi')), (BgmTrack.kamp, Ambient.campfire));
+      expect(resolveSceneAudio(makeScene(backgroundId: 'hukum_salonu')), (BgmTrack.hukum, Ambient.wind));
+      expect(resolveSceneAudio(makeScene(backgroundId: 'kanli_sunak')), (BgmTrack.hukum, Ambient.wind));
       expect(
         resolveSceneAudio(makeScene(backgroundId: 'kul_ovasi', isEnding: true, endingType: EndingType.peacefulReturn)),
         (BgmTrack.finalTema, Ambient.wind),
       );
-      expect(resolveSceneAudio(makeScene(day: 7, backgroundId: 'kul_ovasi')), (BgmTrack.finalTema, Ambient.wind));
+      expect(resolveSceneAudio(makeScene(day: 7, backgroundId: 'siyah_tas')), (BgmTrack.hukum, Ambient.wind));
+    });
+
+    test('v3 çeşitlilik: ses etiketi ortamı, mekân ve gün müziği belirler', () {
+      expect(resolveSceneAudio(makeScene(day: 1, backgroundId: 'eski_tas_kopru', audioId: 'amb_kopru_nehir')), (BgmTrack.yolculuk, Ambient.river));
+      expect(resolveSceneAudio(makeScene(day: 4, backgroundId: 'fisilti_korusu_ici', audioId: 'amb_orman_fisilti')), (BgmTrack.sisKoru, Ambient.forest));
+      expect(resolveSceneAudio(makeScene(day: 5, backgroundId: 'manastir_avlusu', audioId: 'amb_kapi_gong')), (BgmTrack.manastir, Ambient.gong));
+      expect(resolveSceneAudio(makeScene(day: 5, backgroundId: 'arsiv_koridoru', audioId: 'amb_arsiv_sessizlik')), (BgmTrack.mahzen, Ambient.drip));
+      expect(resolveSceneAudio(makeScene(day: 6, backgroundId: 'kule_avlusu', audioId: 'amb_kule_ruzgar')), (BgmTrack.kule, Ambient.wind));
+      expect(resolveSceneAudio(makeScene(day: 7, backgroundId: 'yanki_odasi_koy', audioId: 'amb_ruya_fisilti')), (BgmTrack.ruya, Ambient.whispers));
+      expect(resolveSceneAudio(makeScene(day: 7, backgroundId: 'hukum_salonu', audioId: 'amb_zar_masasi')), (BgmTrack.hukum, Ambient.cave));
     });
 
     test('audioId önceliklidir; eşleşmezse backgroundId, o da yoksa varsayılan (kulKoyu, wind) döner', () {
@@ -312,13 +322,13 @@ void main() {
         (BgmTrack.mahzen, Ambient.cave),
       );
       expect(
-        resolveSceneAudio(makeScene(backgroundId: 'kul_ovasi', audioId: 'amb_kul_ruzgari')),
+        resolveSceneAudio(makeScene(backgroundId: 'kul_koyu_sokak', audioId: 'amb_kul_ruzgari')),
         (BgmTrack.kulKoyu, Ambient.wind),
       );
       // Şehir, kumar, lonca salonu ve sahne kimliğine düşen baskın/lağım eşlemeleri.
       expect(
         resolveSceneAudio(makeScene(id: 'd3_s01_kervan_kavsagi', backgroundId: 'kervan_kavsagi_kapi_ici', audioId: 'amb_sehir_kapisi')),
-        (BgmTrack.sehirHan, Ambient.tavern),
+        (BgmTrack.sehirHan, Ambient.crowd),
       );
       expect(
         resolveSceneAudio(makeScene(id: 'd3_s08_kader_masasi', backgroundId: 'kader_masasi_salonu', audioId: 'amb_zar_masasi')),
@@ -397,7 +407,7 @@ void main() {
   });
 
   group('Ses dosyaları (assets/audio)', () {
-    test('25 WAV ve 6 BGM M4A dosyası vardır; geçerli format ve döngü dikişine sahiptir', () {
+    test('32 WAV ve 12 BGM M4A dosyası vardır; geçerli format ve döngü dikişine sahiptir', () {
       const expected = [
         'ui_click.wav', 'page_turn.wav', 'dice_roll.wav', 'dice_disaster.wav', 'dice_good.wav', 'dice_crit.wav',
         'coin_clink.wav', 'item_use.wav',
@@ -406,6 +416,8 @@ void main() {
         'ambient_wind.wav', 'ambient_campfire.wav', 'ambient_tavern.wav', 'ambient_swamp.wav',
         'ambient_cave.wav', 'ambient_storm.wav', 'ambient_fire.wav',
         'ambient_whispers.wav', 'ambient_heartbeat.wav',
+        'ambient_river.wav', 'ambient_forest.wav', 'ambient_church.wav', 'ambient_crowd.wav',
+        'ambient_drip.wav', 'ambient_gong.wav', 'ambient_night.wav',
       ];
       expect({for (final s in Sfx.values) s.file, for (final a in Ambient.values) a.file}, expected.toSet());
       expect(File('assets/audio/bgm/.gitkeep').existsSync(), isTrue);
@@ -521,7 +533,7 @@ void main() {
       }
     });
 
-    testWidgets('Oyun ekranı: rüzgâr ortamı başlar; seçim tık sesi + sayfa çevirme çalar; kapanınca ortam durur', (tester) async {
+    testWidgets('Oyun ekranı: ilk sahnenin (rüya) fısıltı ortamı başlar; seçim tık sesi + sayfa çevirme çalar; kapanınca ortam durur', (tester) async {
       _phone(tester);
       SharedPreferences.setMockInitialValues({});
       final ch = _day1();
@@ -529,8 +541,8 @@ void main() {
       await tester.pumpWidget(MaterialApp(home: GameScreen(gameState: state, diceEngine: DiceEngine(), chapter: ch)));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
-      expect(rec.ambient, contains('start:wind'));
-      expect(AudioService.instance.desiredAmbient, Ambient.wind);
+      expect(rec.ambient, contains('start:whispers'));
+      expect(AudioService.instance.desiredAmbient, Ambient.whispers);
 
       // Ana diyalog tamamlanır, zarsız ilk seçim yapılır.
       for (var i = 0; i < 30; i++) {

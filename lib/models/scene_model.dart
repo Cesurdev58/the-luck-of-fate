@@ -2,6 +2,8 @@
 /// Bu dosya `docs/SCHEMA.md` ile birebir uyumlu katı JSON ayrıştırma kurallarını uygular.
 library;
 
+import '../core/asset_aliases.dart';
+
 /// 36 yüzlü zar (d36) sonuç bantları.
 enum DiceOutcomeTier {
   criticalFailure('1-6', 1, 6, 'Kritik Başarısızlık'),
@@ -474,11 +476,11 @@ class SceneModel {
 
   /// Arka plan görselinin Flutter asset yolu.
   String get backgroundAssetPath =>
-      'assets/images/backgrounds/$backgroundId.png';
+      'assets/images/backgrounds/${backgroundImageKey(backgroundId)}.png';
 
   /// Karakter portresinin Flutter asset yolu (karakter yoksa `null`).
   String? get portraitAssetPath =>
-      characterId == null ? null : 'assets/images/portraits/$characterId.png';
+      characterId == null ? null : 'assets/images/portraits/${portraitImageKey(characterId!)}.png';
 
   /// Eski şema geriye uyumluluğu için korunur; güncel sahne sesleri
   /// `lib/core/scene_audio.dart` içindeki 3 kanallı eşleyiciyle çözülür.

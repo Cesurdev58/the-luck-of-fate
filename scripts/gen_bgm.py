@@ -540,6 +540,148 @@ def bgm_final(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
     return make_stereo_loop(L, R, fade)
 
 
+# --------------------------------------------------------------------------- Sahne çeşitliliği (v3)
+
+def bgm_yolculuk(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    # Açık yol / dağ geçidi / kervan yolu: açık beşli drone, ağır yürüyüş davulu, seyrek lavta ezgisi (D Dorian)
+    fade = 2.5
+    total = 36.0 + fade
+    t = time_arr(total)
+    n = len(t)
+    L, R = dark_pad_stereo([36.71, 55.0, 73.42, 110.0, 146.83], total, detune=0.004, cutoff=620.0, lfo_hz=0.07, rng=rng)
+    L *= 0.55
+    R *= 0.55
+    beat = 60.0 / 66.0
+    pos, step = 0.0, 0
+    while pos < total - 1.5:
+        pan_add(L, R, deep_drum(50.0 if step % 2 == 0 else 46.0, 0.6, rng), pos, pan=0.0, gain=0.30 if step % 2 == 0 else 0.18)
+        step += 1
+        pos += beat
+    melody = [(2.0, 293.66), (3.4, 329.63), (4.8, 349.23), (6.2, 293.66), (10.0, 246.94), (11.4, 293.66), (12.8, 220.0),
+              (19.0, 293.66), (20.4, 349.23), (21.8, 392.0), (23.2, 329.63), (28.0, 261.63), (29.4, 246.94), (30.8, 220.0)]
+    for at, f in melody:
+        pan_add(L, R, karplus_strong(f, 2.6, rng, damping=0.9972), at, pan=0.3, gain=0.36)
+        pan_add(L, R, karplus_strong(f / 2, 2.6, rng, damping=0.996), at, pan=-0.3, gain=0.16)
+    wind = fft_filter(rng.standard_normal(n), lo=180.0, hi=900.0)
+    L += wind * (0.06 + 0.04 * np.sin(TAU * t / 10.0))
+    R += np.roll(wind, 700) * (0.06 + 0.04 * np.sin(TAU * t / 10.0 + 1.3))
+    L, R = stereo_reverb(L, R, wet=0.42, decay=0.58)
+    return make_stereo_loop(L, R, fade)
+
+
+def bgm_manastir(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    # Kül Manastırı: tek sesli erkek korosu ilahisi (A Frigyen), org nefesi, uzak tek çan
+    fade = 2.5
+    total = 36.0 + fade
+    chant = [  # (başlangıç, süre, akor) — tek ses + oktav, ilahi kontürü
+        (0.0, 4.6, [110.0, 220.0]), (4.5, 4.6, [116.54, 233.08]), (9.0, 4.6, [130.81, 261.63]), (13.5, 4.6, [110.0, 220.0]),
+        (18.0, 4.6, [98.0, 196.0]), (22.5, 4.6, [116.54, 233.08]), (27.0, 5.0, [110.0, 220.0]), (31.5, 7.0, [82.41, 164.81]),
+    ]
+    cL, cR = choir_pad_stereo(chant, total, rng)
+    oL, oR = dark_pad_stereo([55.0, 82.41, 110.0, 164.81], total, detune=0.002, cutoff=700.0, lfo_hz=0.05, rng=rng)
+    L = cL * 0.9 + oL * 0.38
+    R = cR * 0.9 + oR * 0.38
+    for at, f, p in ((0.3, 110.0, -0.3), (18.3, 98.0, 0.3)):
+        pan_add(L, R, cathedral_bell(f, 8.0, decay=0.42), at, pan=p, gain=0.30)
+    L, R = stereo_reverb(L, R, wet=0.6, decay=0.72)
+    return make_stereo_loop(L, R, fade)
+
+
+def bgm_kule(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    # Siyah Kule'ye yaklaşma: yükselen alçak yaylı ostinatosu, 88 BPM ağır davul, küçük ikili kümeleri
+    fade = 2.5
+    total = 34.0 + fade
+    t = time_arr(total)
+    n = len(t)
+    L = np.zeros(n)
+    R = np.zeros(n)
+    beat = 60.0 / 88.0
+    seq = [73.42, 77.78, 73.42, 69.30, 73.42, 77.78, 82.41, 77.78]
+    pos, step = 0.0, 0
+    while pos < total - 1.0:
+        f = seq[step % len(seq)] * (1.0 if (pos % 16.0) < 8.0 else 1.122)
+        dur = beat * 0.9
+        tb = time_arr(dur)
+        osc = sum((1.0 / h) * np.sin(TAU * f * h * tb) for h in range(1, 6))
+        osc = fft_filter(osc, lo=40.0, hi=700.0) * np.minimum(1.0, tb / 0.03) * np.exp(-1.6 * tb)
+        pan_add(L, R, osc, pos, pan=-0.15 if step % 2 else 0.15, gain=0.34)
+        if step % 4 == 0:
+            pan_add(L, R, deep_drum(46.0, 0.9, rng), pos, pan=0.0, gain=0.5)
+        step += 1
+        pos += beat
+    sL, sR = dark_pad_stereo([146.83, 155.56, 220.0, 233.08], total, detune=0.01, cutoff=1100.0, lfo_hz=0.12, rng=rng)
+    env = 0.2 + 0.6 * ((t % 16.0) / 16.0) ** 2
+    L += sL * env * 0.4
+    R += sR * env * 0.4
+    for k in range(4):
+        pan_add(L, R, cathedral_bell(73.42, 6.0, decay=0.5), k * 8.0 + 7.6, pan=0.0, gain=0.22)
+    L, R = stereo_reverb(L, R, wet=0.4, decay=0.6)
+    return make_stereo_loop(L, R, fade)
+
+
+def bgm_hukum(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    # Hüküm Salonu: devasa alçak drone, ağır koro kümesi, saat/zar tıkırtısı gibi kemik nabız
+    fade = 2.5
+    total = 36.0 + fade
+    t = time_arr(total)
+    chords = [(0.0, 12.5, [73.42, 77.78, 110.0, 155.56]), (12.0, 12.5, [69.30, 103.83, 138.59, 146.83]), (24.0, 14.5, [73.42, 110.0, 116.54, 164.81])]
+    cL, cR = choir_pad_stereo(chords, total, rng)
+    sub = 0.5 * np.sin(TAU * 36.71 * t) + 0.3 * np.sin(TAU * 37.6 * t)
+    L = cL * 0.75 + sub * 0.4
+    R = cR * 0.75 + sub * 0.4
+    pos = 0.0
+    while pos < total - 0.5:
+        click = fft_filter(rng.standard_normal(n_samples(0.05)), lo=1500.0, hi=5200.0) * np.exp(-90.0 * time_arr(0.05))
+        pan_add(L, R, click, pos, pan=0.35 if int(pos * 1.5) % 2 else -0.35, gain=0.12)
+        pos += 0.75
+    for at in (0.2, 12.2, 24.2):
+        pan_add(L, R, cathedral_bell(55.0, 9.0, decay=0.35), at, pan=0.0, gain=0.4)
+    pan_add(L, R, waterphone(300.0, 470.0, 5.0, rng), 17.0, pan=0.5, gain=0.18)
+    L, R = stereo_reverb(L, R, wet=0.55, decay=0.7)
+    return make_stereo_loop(L, R, fade)
+
+
+def bgm_kamp(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    # Kamp ateşi: sıcak lavta parmak şeridi (Dm → F → C → Dm), yumuşak pad, umutlu hüzün
+    fade = 2.5
+    total = 32.0 + fade
+    L, R = dark_pad_stereo([73.42, 110.0, 146.83, 174.61], total, detune=0.003, cutoff=560.0, lfo_hz=0.06, rng=rng)
+    L *= 0.35
+    R *= 0.35
+    chords = [[146.83, 220.0, 293.66, 349.23], [174.61, 220.0, 261.63, 349.23], [130.81, 196.0, 261.63, 329.63], [146.83, 220.0, 293.66, 349.23]]
+    eighth = 60.0 / 64.0 / 2.0
+    pos, step = 0.0, 0
+    while pos < total - 2.5:
+        ch = chords[int(pos // 8.0) % 4]
+        f = ch[[0, 2, 1, 3, 2, 1, 3, 2][step % 8]]
+        pan_add(L, R, karplus_strong(f, 2.4, rng, damping=0.9975), pos, pan=0.2 if step % 2 else -0.2, gain=0.30)
+        step += 1
+        pos += eighth
+    L, R = stereo_reverb(L, R, wet=0.36, decay=0.55)
+    return make_stereo_loop(L, R, fade)
+
+
+def bgm_ruya(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    # Yankı odaları / sanrı / rüya: kayan çanlar, yüksek parıltı, nefesli fısıltı, zamansız
+    fade = 3.0
+    total = 36.0 + fade
+    t = time_arr(total)
+    n = len(t)
+    L, R = dark_pad_stereo([110.0, 164.81, 220.0, 329.63, 493.88], total, detune=0.012, cutoff=1600.0, lfo_hz=0.04, rng=rng)
+    L *= 0.45
+    R *= 0.45
+    shimmer = 0.02 * np.sin(TAU * 1760.0 * t) * (0.5 + 0.5 * np.sin(TAU * t / 6.0)) + 0.015 * np.sin(TAU * 2637.0 * t + 1.0) * (0.5 + 0.5 * np.sin(TAU * t / 9.0))
+    L += shimmer
+    R += np.roll(shimmer, 900)
+    for at, f, p in ((1.0, 659.25, -0.6), (5.5, 587.33, 0.5), (11.0, 493.88, -0.3), (16.5, 698.46, 0.6), (22.0, 523.25, -0.5), (28.0, 466.16, 0.3)):
+        pan_add(L, R, cathedral_bell(f, 6.0, decay=0.55), at, pan=p, gain=0.18)
+    breath = bandpass_res(rng.standard_normal(n), 1400.0, 200.0) * (np.maximum(0.0, np.sin(TAU * t / 12.0)) ** 2)
+    L += breath * 0.15
+    R += np.roll(breath, 1500) * 0.15
+    L, R = stereo_reverb(L, R, wet=0.65, decay=0.78)
+    return make_stereo_loop(L, R, fade)
+
+
 BGM_TRACKS = [
     ("bgm_kul_koyu.m4a", bgm_kul_koyu, 0.82),
     ("bgm_sehir_han.m4a", bgm_sehir_han, 0.82),
@@ -547,12 +689,21 @@ BGM_TRACKS = [
     ("bgm_mahzen.m4a", bgm_mahzen, 0.82),
     ("bgm_catisma.m4a", bgm_catisma, 0.86),
     ("bgm_final.m4a", bgm_final, 0.84),
+    ("bgm_yolculuk.m4a", bgm_yolculuk, 0.80),
+    ("bgm_manastir.m4a", bgm_manastir, 0.82),
+    ("bgm_kule.m4a", bgm_kule, 0.84),
+    ("bgm_hukum.m4a", bgm_hukum, 0.84),
+    ("bgm_kamp.m4a", bgm_kamp, 0.78),
+    ("bgm_ruya.m4a", bgm_ruya, 0.80),
 ]
 
 
 def main() -> None:
-    print(f"assets/audio/bgm/ altına {len(BGM_TRACKS)} korku-gerilim BGM yazılıyor ({SR} Hz, stereo AAC):")
-    for name, fn, peak in BGM_TRACKS:
+    import sys
+    only = set(sys.argv[1:])  # dosya adları verilirse yalnız onlar üretilir
+    todo = [x for x in BGM_TRACKS if not only or x[0] in only]
+    print(f"assets/audio/bgm/ altına {len(todo)} korku-gerilim BGM yazılıyor ({SR} Hz, stereo AAC):")
+    for name, fn, peak in todo:
         rng = np.random.default_rng(zlib.crc32(f"luck-of-fate:{name}".encode("utf-8")))
         L, R = fn(rng)
         write_m4a(name, L, R, peak)
