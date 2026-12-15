@@ -3,13 +3,13 @@
 
 Kullanım: python3 scripts/gorsel_uret.py <jobs.json>
 jobs.json: [{"name": ..., "kind": "backgrounds"|"portraits", "prompt": ...}]
-Var olan dosyayı atlar; her görseli ayrı commit'ler. Kota dolunca 30 dk bekler.
+Görseller WebP (q90) olarak kaydedilir. Var olan dosyayı atlar; her görseli ayrı commit'ler. Kota dolunca 30 dk bekler.
 """
 import glob, json, os, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRAIN = os.path.expanduser("~/.gemini/antigravity-cli/brain")
-SIZE = {"backgrounds": (1376, 774), "portraits": (1024, 1024)}
+SIZE = {"backgrounds": (1376, 774), "portraits": (1024, 1024), "logo": (1024, 1024)}
 WAIT = 30 * 60
 MAX_HOURS = 14
 
@@ -37,7 +37,9 @@ def main():
     jobs = json.load(open(sys.argv[1]))
     start, fails = time.time(), 0
     for job in jobs:
-        dest = f"{ROOT}/assets/images/{job['kind']}/{job['name']}.png"
+        ext = "png" if job["kind"] == "logo" else "webp"
+        dest = f"{ROOT}/assets/images/{job['kind']}/{job['name']}.{ext}"
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
         while not os.path.exists(dest):
             if time.time() - start > MAX_HOURS * 3600:
                 log("süre doldu, çıkılıyor"); return
@@ -50,8 +52,14 @@ def main():
                 continue
             fails = 0
             w, h = SIZE[job["kind"]]
-            subprocess.run(["sips", "-s", "format", "png", "-z", str(h), str(w), src, "--out", dest],
+            png = dest.rsplit(".", 1)[0] + ".tmp.png"
+            subprocess.run(["sips", "-s", "format", "png", "-z", str(h), str(w), src, "--out", png],
                            capture_output=True, check=True)
+            if ext == "webp":
+                subprocess.run(["cwebp", "-quiet", "-q", "90", "-m", "6", png, "-o", dest], check=True)
+                os.remove(png)
+            else:
+                os.replace(png, dest)
             subprocess.run(["git", "add", dest], cwd=ROOT, check=True)
             subprocess.run(["git", "commit", "-q", "-m", f"Görsel: {job['name']} ({job['kind']})", "--", dest],
                            cwd=ROOT, check=True)

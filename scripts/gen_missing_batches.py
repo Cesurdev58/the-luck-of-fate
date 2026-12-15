@@ -34,8 +34,8 @@ def scan():
                 uses[s["background_id"]] += 1
             if s.get("character_id"):
                 first_pt.setdefault(s["character_id"], ch["day"])
-    have_bg = {f[:-4] for f in os.listdir(os.path.join(ROOT, "assets/images/backgrounds")) if f.endswith(".png")}
-    have_pt = {f[:-4] for f in os.listdir(os.path.join(ROOT, "assets/images/portraits")) if f.endswith(".png")}
+    have_bg = {f[:-5] for f in os.listdir(os.path.join(ROOT, "assets/images/backgrounds")) if f.endswith(".webp")}
+    have_pt = {f[:-5] for f in os.listdir(os.path.join(ROOT, "assets/images/portraits")) if f.endswith(".webp")}
     return first_bg, first_pt, uses, have_bg, have_pt
 
 

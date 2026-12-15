@@ -1,5 +1,15 @@
 [
  {
+  "name": "amblem_v1",
+  "kind": "logo",
+  "prompt": "A single ancient 36-sided polyhedral fate die carved from polished BLACK bone (obsidian-black, with faint grey bone grain), many small triangular facets, faint ember-gold glowing runes engraved on its facets, exactly ONE facet is cracked with a thin golden light leaking out of the crack, wisps of ash drifting around it, lit from one side with a warm rim light so the black die stands out from the dark background. Dark medieval oil painting, thick impasto brushstrokes, craquelure texture, desaturated ash-grey and deep umber palette with a single warm ember-gold glow, chiaroscuro, Flemish tenebrism. Centered emblem filling most of the frame on a plain near-black background with a subtle warm vignette, bold readable silhouette that works small as a mobile app icon, square 1:1. ABSOLUTELY NO text, letters, numbers, writing, watermarks, borders or frames."
+ },
+ {
+  "name": "amblem_v2",
+  "kind": "logo",
+  "prompt": "A single ancient 36-sided polyhedral fate die carved from polished BLACK bone (obsidian-black, with faint grey bone grain), many small triangular facets, faint ember-gold glowing runes engraved on its facets, exactly ONE facet is cracked with a thin golden light leaking out of the crack, wisps of ash drifting around it, lit from one side with a warm rim light so the black die stands out from the dark background. Dark medieval oil painting, thick impasto brushstrokes, craquelure texture, desaturated ash-grey and deep umber palette with a single warm ember-gold glow, chiaroscuro, Flemish tenebrism. Centered emblem filling most of the frame on a plain near-black background with a subtle warm vignette, bold readable silhouette that works small as a mobile app icon, square 1:1. ABSOLUTELY NO text, letters, numbers, writing, watermarks, borders or frames."
+ },
+ {
   "name": "batak_kulubesi",
   "kind": "backgrounds",
   "prompt": "Small hut on stilts above swamp water, frog bones chiming under the roof, a hanging lantern at the door, reeds and fog around. Dark medieval oil painting, grim low-fantasy Drakmor setting, thick visible impasto brushstrokes, craquelure canvas texture, desaturated ash-grey palette with muted ochre, rust and deep umber, single warm light source against heavy shadow, chiaroscuro, drifting fog and ash, Flemish/Baroque tenebrism, painterly, no text, no watermark, no modern elements, no people unless stated. ABSOLUTELY NO text, letters, writing, captions, signatures, watermarks, borders, frames or UI elements anywhere in the image. Wide cinematic landscape composition, 16:9 aspect ratio."

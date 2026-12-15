@@ -476,11 +476,11 @@ class SceneModel {
 
   /// Arka plan görselinin Flutter asset yolu.
   String get backgroundAssetPath =>
-      'assets/images/backgrounds/${backgroundImageKey(backgroundId)}.png';
+      'assets/images/backgrounds/${backgroundImageKey(backgroundId)}.webp';
 
   /// Karakter portresinin Flutter asset yolu (karakter yoksa `null`).
   String? get portraitAssetPath =>
-      characterId == null ? null : 'assets/images/portraits/${portraitImageKey(characterId!)}.png';
+      characterId == null ? null : 'assets/images/portraits/${portraitImageKey(characterId!)}.webp';
 
   /// Eski şema geriye uyumluluğu için korunur; güncel sahne sesleri
   /// `lib/core/scene_audio.dart` içindeki 3 kanallı eşleyiciyle çözülür.
