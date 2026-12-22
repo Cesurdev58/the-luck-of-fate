@@ -3,7 +3,8 @@
 
 Kullanım: python3 scripts/gorsel_uret.py <jobs.json>
 jobs.json: [{"name": ..., "kind": "backgrounds"|"portraits", "prompt": ...}]
-Görseller WebP (q90) olarak kaydedilir. Var olan dosyayı atlar; her görseli ayrı commit'ler. Kota dolunca 30 dk bekler.
+Görseller WebP (q90) olarak kaydedilir. Var olan dosyayı atlar; her görseli ayrı commit'ler. Kota dolunca 30 dk bekler;
+--kota-bitince-dur verilirse beklemeden çıkar.
 """
 import glob, json, os, subprocess, sys, time
 
@@ -35,6 +36,7 @@ def generate(job):
 
 def main():
     jobs = json.load(open(sys.argv[1]))
+    stop_on_quota = "--kota-bitince-dur" in sys.argv
     start, fails = time.time(), 0
     for job in jobs:
         ext = "png" if job["kind"] == "logo" else "webp"
@@ -47,7 +49,9 @@ def main():
             if not src:
                 fails += 1
                 log(f"başarısız ({fails}): {job['name']} :: {out}")
-                if fails >= 2:
+                if stop_on_quota and ("QUOTA" in out.upper() or fails >= 3):
+                    log("kota doldu ya da üst üste hata, duruyor"); return
+                if fails >= 2 and not stop_on_quota:
                     log("kota dolu sayılıyor, 30 dk bekleniyor"); time.sleep(WAIT); fails = 0
                 continue
             fails = 0
