@@ -11,12 +11,12 @@ import '../../core/game_state.dart';
 import '../../core/save_service.dart';
 import '../../core/scene_audio.dart';
 import '../../core/story_repository.dart';
-import '../../core/turkish_text.dart';
 import '../../models/scene_model.dart';
 import '../camp/campfire_screen.dart';
 import '../dice_overlay/dice_overlay.dart';
 import '../widgets/atmosphere.dart';
 import 'choice_button.dart';
+import 'companion_badge.dart';
 import 'dialogue_box.dart';
 import 'end_panels.dart';
 import 'resource_bar.dart';
@@ -326,7 +326,7 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
-  /// Cevap bittikten sonra "Devam ▸": sohbette kal ya da sonraki sahneye geç.
+  /// Cevap bittikten sonra "Devam ›": sohbette kal ya da sonraki sahneye geç.
   Future<void> _finishResponse() async {
     if (_log.isEmpty || _advancing) {
       return;
@@ -673,12 +673,13 @@ class _GameScreenState extends State<GameScreen> {
         Expanded(
           child: SingleChildScrollView(
             controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+            padding: const EdgeInsets.only(bottom: 12),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 680),
                 child: _SceneColumn(
                   scene: scene,
+                  companion: Companion.fromFlags(state.flags),
                   onDialogueCompleted: () {
                     if (mounted) {
                       setState(() => _dialogueDone = true);
@@ -698,10 +699,10 @@ class _GameScreenState extends State<GameScreen> {
           alignment: Alignment.topCenter,
           child: (_dialogueDone && _log.isNotEmpty && !_log.last.closed)
               ? Container(
-                  padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+                  padding: const EdgeInsets.fromLTRB(18, 10, 18, 14),
                   decoration: const BoxDecoration(
-                    color: AppColors.obsidian,
-                    border: Border(top: BorderSide(color: AppColors.goldDim)),
+                    color: AppColors.charcoal,
+                    border: Border(top: BorderSide(color: AppColors.hairline)),
                   ),
                   child: Center(
                     child: ConstrainedBox(
@@ -710,19 +711,8 @@ class _GameScreenState extends State<GameScreen> {
                         width: double.infinity,
                         child: FilledButton(
                           key: const Key('response_continue'),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.blood,
-                            foregroundColor: AppColors.parchment,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                          ),
                           onPressed: _log.last.typed ? _finishResponse : null,
-                          child: Text(
-                            _log.last.typed ? 'Devam ▸' : 'Dinliyorsun…',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1,
-                            ),
-                          ),
+                          child: Text(_log.last.typed ? 'Devam ›' : 'Dinliyorsun…'),
                         ),
                       ),
                     ),
@@ -733,10 +723,11 @@ class _GameScreenState extends State<GameScreen> {
                   constraints: BoxConstraints(
                     maxHeight: MediaQuery.of(context).size.height * 0.42,
                   ),
-                  padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 2, 18, 8),
                   decoration: const BoxDecoration(
-                    color: AppColors.obsidian,
-                    border: Border(top: BorderSide(color: AppColors.goldDim)),
+                    color: AppColors.charcoal,
+                    border: Border(top: BorderSide(color: AppColors.hairline)),
+                    boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 18, offset: Offset(0, -6))],
                   ),
                   child: Center(
                     child: ConstrainedBox(
@@ -746,35 +737,25 @@ class _GameScreenState extends State<GameScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           if (unlockHints.isNotEmpty)
-                            Container(
+                            Padding(
                               key: const Key('unlock_hint_banner'),
-                              margin: const EdgeInsets.only(bottom: 8),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.charcoal,
-                                borderRadius: BorderRadius.circular(5),
-                                border: Border.all(color: AppColors.goldDim),
-                              ),
+                              padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
                               child: Text(
-                                '💡 Depodaki ${unlockHints.map((i) => i.name).join(', ')} kuşanılırsa gizli seçenek açılır.',
-                                style: const TextStyle(
-                                  color: AppColors.gold,
-                                  fontSize: 12,
-                                ),
+                                'Depodaki ${unlockHints.map((i) => i.name).join(', ')} kuşanılırsa gizli bir seçenek açılır.',
+                                style: AppType.body(size: 14, color: AppColors.gold, style: FontStyle.italic, height: 1.3),
                               ),
                             ),
                           Flexible(
                             child: ListView.separated(
                               shrinkWrap: true,
                               itemCount: visibleChoices.length,
+                              padding: EdgeInsets.zero,
                               separatorBuilder: (_, _) =>
-                                  const SizedBox(height: 8),
+                                  const Divider(height: 1, thickness: 1, color: AppColors.hairline, indent: 42),
                               itemBuilder: (context, i) {
                                 final choice = visibleChoices[i];
                                 return ChoiceButton(
+                                  index: i,
                                   choice: choice,
                                   enabled: state.canSelectChoice(choice),
                                   bonus: DiceBonus.compute(state, choice).total,
@@ -801,10 +782,10 @@ class _ResponseEntry {
 
   final ChoiceModel choice;
 
-  /// Tüm cevap satırları yazıldı ("Devam ▸" gösterilir).
+  /// Tüm cevap satırları yazıldı ("Devam ›" gösterilir).
   bool typed = false;
 
-  /// Oyuncu "Devam ▸"a bastı (cevap günlükte statik kalır).
+  /// Oyuncu "Devam ›"a bastı (cevap günlükte statik kalır).
   bool closed = false;
 }
 
@@ -820,57 +801,34 @@ class _ResponseBlock extends StatelessWidget {
     final lines = entry.choice.responseDialogue!;
     return Padding(
       key: Key('response_${entry.choice.usageKey}'),
-      padding: const EdgeInsets.only(top: 14),
+      padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const OrnamentDivider(glyph: '·', padding: 8),
           Text(
             '» ${entry.choice.text}',
-            style: const TextStyle(
-              color: AppColors.gold,
-              fontStyle: FontStyle.italic,
-              fontSize: 13,
-              height: 1.4,
-            ),
+            style: AppType.body(size: 16, color: AppColors.gold, style: FontStyle.italic, height: 1.4),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 10),
           if (entry.closed)
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.charcoal.withValues(alpha: 0.7),
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(
-                  color: AppColors.goldDim.withValues(alpha: 0.6),
-                ),
-              ),
+            Opacity(
+              opacity: 0.6,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final l in lines)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
+                      padding: const EdgeInsets.only(bottom: 8),
                       child: Text.rich(
                         TextSpan(
                           children: [
                             if (l.speaker != null)
-                              TextSpan(
-                                text: '${toTurkishUpper(l.speaker!)}  ',
-                                style: const TextStyle(
-                                  color: AppColors.gold,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 11.5,
-                                  letterSpacing: 1.2,
-                                ),
-                              ),
+                              TextSpan(text: '${l.speaker!}  ', style: AppType.label(size: 14.5, spacing: 1.2)),
                             TextSpan(text: l.text),
                           ],
                         ),
-                        style: const TextStyle(
-                          color: AppColors.parchmentDim,
-                          fontSize: 14,
-                          height: 1.5,
-                        ),
+                        style: AppType.body(size: 16.5, height: 1.5),
                       ),
                     ),
                 ],
@@ -892,11 +850,13 @@ class _SceneColumn extends StatelessWidget {
   const _SceneColumn({
     required this.scene,
     required this.onDialogueCompleted,
+    this.companion,
     this.extra = const [],
   });
 
   final SceneModel scene;
   final VoidCallback onDialogueCompleted;
+  final Companion? companion;
 
   /// Sahne diyaloğunun altında gösterilen ek bloklar (seçim cevapları).
   final List<Widget> extra;
@@ -907,56 +867,59 @@ class _SceneColumn extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                scene.title,
-                style: const TextStyle(
-                  color: AppColors.gold,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.8,
-                ),
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.blood,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.gold),
-              ),
-              child: Text(
-                '${scene.day}. Gün',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.parchment,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
         SceneBackdrop(
           backgroundId: scene.backgroundId,
           assetPath: scene.backgroundAssetPath,
-          height: hasPortrait ? 210 : 150,
-          child: hasPortrait
-              ? Positioned(
-                  left: 12,
-                  bottom: 8,
-                  child: PortraitCard(
+          height: hasPortrait ? 300 : 240,
+          child: Positioned(
+            left: 20,
+            right: 20,
+            bottom: 6,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('${scene.day}. Gün', style: AppType.label(size: 14, color: AppColors.bloodBright, spacing: 2)),
+                      const SizedBox(height: 4),
+                      Text(
+                        scene.title,
+                        style: AppType.title(size: 30).copyWith(
+                          shadows: const [Shadow(color: Colors.black, blurRadius: 12)],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (hasPortrait) ...[
+                  const SizedBox(width: 12),
+                  PortraitCard(
                     characterId: scene.characterId!,
                     assetPath: scene.portraitAssetPath!,
-                    size: 78,
+                    size: 84,
                   ),
-                )
-              : null,
+                ],
+              ],
+            ),
+          ),
         ),
-        const SizedBox(height: 12),
-        DialogueBox(lines: scene.dialogue, onCompleted: onDialogueCompleted),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (companion != null) ...[
+                CompanionBadge(companion: companion!),
+                const SizedBox(height: 4),
+              ],
+              const OrnamentDivider(padding: 8),
+              DialogueBox(lines: scene.dialogue, onCompleted: onDialogueCompleted),
+            ],
+          ),
+        ),
         ...extra,
       ],
     );

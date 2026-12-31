@@ -1,4 +1,4 @@
-/// Üst kaynak çubuğu: animasyonlu Can/Tokluk/Susuzluk barları, Altın ve Kader Jetonu.
+/// Üst kaynak çubuğu: ince Can/Tokluk/Susuzluk barları, Altın ve Kader Jetonu, araç ikonları.
 library;
 
 import 'package:flutter/material.dart';
@@ -8,7 +8,7 @@ import '../../core/game_state.dart';
 import '../inventory/inventory_dialog.dart';
 import '../journal/character_journal_dialog.dart';
 import '../settings/settings_dialog.dart';
-import 'companion_badge.dart';
+import '../widgets/glyphs.dart';
 import '../widgets/sound_toggle.dart';
 
 class ResourceBar extends StatelessWidget {
@@ -25,76 +25,83 @@ class ResourceBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bagDisabled = gameState.isGameOver;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      padding: const EdgeInsets.fromLTRB(14, 8, 6, 6),
       decoration: const BoxDecoration(
-        color: AppColors.charcoal,
-        border: Border(bottom: BorderSide(color: AppColors.gold, width: 1.5)),
+        color: AppColors.obsidian,
+        border: Border(bottom: BorderSide(color: AppColors.hairline)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _StatMeter(glyph: Glyph.heart, label: 'Can', value: gameState.health, color: AppColors.bloodBright),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: _StatMeter(glyph: Glyph.loaf, label: 'Tokluk', value: gameState.hunger, color: AppColors.food),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: _StatMeter(glyph: Glyph.drop, label: 'Susuzluk', value: gameState.thirst, color: AppColors.water),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
           Row(
             children: [
               Expanded(
-                child: _StatMeter(
-                  emoji: '❤️',
-                  label: 'Can',
-                  value: gameState.health,
-                  color: AppColors.bloodBright,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    children: [
+                      _Count(glyph: Glyph.coin, label: 'Altın', value: gameState.gold),
+                      const SizedBox(width: 14),
+                      _Count(
+                        glyph: Glyph.die,
+                        label: 'Kader Jetonu',
+                        value: gameState.fateTokens,
+                        suffix: '/${gameState.fateTokenCap}',
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _StatMeter(
-                  emoji: '🍖',
-                  label: 'Tokluk',
-                  value: gameState.hunger,
-                  color: AppColors.food,
-                ),
+              _ToolButton(
+                buttonKey: const Key('bag_button'),
+                glyph: Glyph.satchel,
+                tooltip: 'Çanta (${gameState.bagUsed}/${gameState.bagSlots})',
+                badge: '${gameState.bagUsed}/${gameState.bagSlots}',
+                onTap: bagDisabled ? null : () => showInventoryDialog(context, gameState, onChanged: onChanged),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _StatMeter(
-                  emoji: '💧',
-                  label: 'Susuzluk',
-                  value: gameState.thirst,
-                  color: AppColors.water,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              _CountChip(emoji: '🪙', label: 'Altın', value: gameState.gold),
-              _CountChip(
-                emoji: '🎲',
-                label: 'Kader Jetonu',
-                value: gameState.fateTokens,
-                suffix: '/${gameState.fateTokenCap}',
-              ),
-              _BagButton(gameState: gameState, onChanged: onChanged),
-              _BarPillButton(
+              _ToolButton(
                 buttonKey: const Key('journal_button'),
-                label: '📜 Günlük',
+                glyph: Glyph.book,
                 tooltip: 'Karakter ve Yolculuk Günlüğü',
                 onTap: () => showCharacterJournalDialog(context, gameState),
               ),
-              _BarPillButton(
+              _ToolButton(
                 buttonKey: const Key('settings_button'),
-                label: '⚙',
+                glyph: Glyph.cog,
                 tooltip: 'Ayarlar',
                 onTap: () => showSettingsDialog(context),
               ),
-              const SoundToggleButton(size: 30),
-              if (onMenuTap != null) _MenuButton(onTap: onMenuTap!),
-              if (Companion.fromFlags(gameState.flags) case final companion?)
-                CompanionBadge(companion: companion),
+              const SoundToggleButton(size: 38),
+              if (onMenuTap != null)
+                _ToolButton(
+                  buttonKey: const Key('game_menu_button'),
+                  glyph: Glyph.door,
+                  tooltip: 'Ana Menüye Dön',
+                  onTap: onMenuTap,
+                ),
             ],
           ),
         ],
@@ -104,14 +111,9 @@ class ResourceBar extends StatelessWidget {
 }
 
 class _StatMeter extends StatelessWidget {
-  const _StatMeter({
-    required this.emoji,
-    required this.label,
-    required this.value,
-    required this.color,
-  });
+  const _StatMeter({required this.glyph, required this.label, required this.value, required this.color});
 
-  final String emoji;
+  final Glyph glyph;
   final String label;
   final int value;
   final Color color;
@@ -119,262 +121,145 @@ class _StatMeter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final low = value <= 25;
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(end: value / GameState.maxStatValue),
-      duration: const Duration(milliseconds: 700),
-      curve: Curves.easeOutCubic,
-      builder: (context, fraction, _) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    final tone = low ? AppColors.bloodBright : color;
+    return Semantics(
+      label: '$label $value',
+      child: Tooltip(
+        message: label,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween<double>(end: value / GameState.maxStatValue),
+          duration: const Duration(milliseconds: 700),
+          curve: Curves.easeOutCubic,
+          builder: (context, fraction, _) {
+            return Row(
               children: [
-                Text(emoji, style: const TextStyle(fontSize: 14)),
-                const SizedBox(width: 4),
+                GlyphIcon(glyph, size: 17, color: tone),
+                const SizedBox(width: 7),
                 Expanded(
-                  child: Text(
-                    label,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: AppColors.parchmentDim,
-                    ),
-                  ),
-                ),
-                Text(
-                  '$value',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: low ? AppColors.bloodBright : AppColors.parchment,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppType.label(size: 12, color: AppColors.parchmentDim, spacing: 0.6),
+                            ),
+                          ),
+                          Text(
+                            '$value',
+                            style: AppType.body(size: 15, color: low ? AppColors.bloodBright : AppColors.parchment, height: 1)
+                                .copyWith(fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.liningFigures()]),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 3),
+                      SizedBox(
+                        height: 3,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            const ColoredBox(color: Color(0xFF26222A)),
+                            FractionallySizedBox(
+                              alignment: Alignment.centerLeft,
+                              widthFactor: fraction.clamp(0.0, 1.0),
+                              child: ColoredBox(color: tone),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
-            ),
-            const SizedBox(height: 3),
-            Container(
-              height: 8,
-              decoration: BoxDecoration(
-                color: AppColors.obsidian,
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: AppColors.goldDim, width: 0.8),
-              ),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: FractionallySizedBox(
-                  widthFactor: fraction.clamp(0.0, 1.0),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: low ? AppColors.blood : color,
-                      borderRadius: BorderRadius.circular(3),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+            );
+          },
+        ),
+      ),
     );
   }
 }
 
-class _CountChip extends StatelessWidget {
-  const _CountChip({
-    required this.emoji,
-    required this.label,
-    required this.value,
-    this.suffix = '',
-  });
+class _Count extends StatelessWidget {
+  const _Count({required this.glyph, required this.label, required this.value, this.suffix = ''});
 
-  final String emoji;
+  final Glyph glyph;
   final String label;
   final int value;
   final String suffix;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppColors.obsidian,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.gold, width: 1),
-      ),
+    return Tooltip(
+      message: label,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 14)),
+          GlyphIcon(glyph, size: 16, color: AppColors.gold, semanticLabel: label),
           const SizedBox(width: 6),
-          Text(
-            '$label: ',
-            style: const TextStyle(fontSize: 11, color: AppColors.parchmentDim),
-          ),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 350),
-            transitionBuilder: (child, anim) => ScaleTransition(
-              scale: anim,
-              child: FadeTransition(opacity: anim, child: child),
-            ),
+            transitionBuilder: (child, anim) => FadeTransition(opacity: anim, child: child),
             child: Text(
               '$value',
               key: ValueKey('$label-$value'),
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
-                color: AppColors.gold,
-              ),
+              style: AppType.body(size: 16, color: AppColors.parchment, height: 1)
+                  .copyWith(fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.liningFigures()]),
             ),
           ),
           if (suffix.isNotEmpty)
-            Text(
-              suffix,
-              style: const TextStyle(
-                fontSize: 11,
-                color: AppColors.parchmentDim,
-              ),
-            ),
+            Text(suffix, style: AppType.body(size: 13, color: AppColors.parchmentDim, height: 1)),
         ],
       ),
     );
   }
 }
 
-/// Gotik "Çanta" düğmesi: dolu slot sayısını gösterir, envanter penceresini açar.
-class _BagButton extends StatelessWidget {
-  const _BagButton({required this.gameState, this.onChanged});
-
-  final GameState gameState;
-  final VoidCallback? onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final disabled = gameState.isGameOver;
-    return Opacity(
-      opacity: disabled ? 0.45 : 1,
-      child: Material(
-        color: AppColors.obsidian,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.gold, width: 1.4),
-        ),
-        child: InkWell(
-          key: const Key('bag_button'),
-          borderRadius: BorderRadius.circular(16),
-          onTap: disabled
-              ? null
-              : () => showInventoryDialog(
-                  context,
-                  gameState,
-                  onChanged: onChanged,
-                ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('🎒', style: TextStyle(fontSize: 14)),
-                const SizedBox(width: 6),
-                const Text(
-                  'ÇANTA',
-                  style: TextStyle(
-                    color: AppColors.gold,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 1.6,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  '${gameState.bagUsed}/${gameState.bagSlots}',
-                  style: const TextStyle(
-                    color: AppColors.parchment,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BarPillButton extends StatelessWidget {
-  const _BarPillButton({
+class _ToolButton extends StatelessWidget {
+  const _ToolButton({
     required this.buttonKey,
-    required this.label,
+    required this.glyph,
     required this.tooltip,
     required this.onTap,
+    this.badge,
   });
 
   final Key buttonKey;
-  final String label;
+  final Glyph glyph;
   final String tooltip;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final String? badge;
 
   @override
   Widget build(BuildContext context) {
+    final disabled = onTap == null;
     return Tooltip(
       message: tooltip,
-      child: Material(
-        color: AppColors.obsidian,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.goldDim, width: 1.2),
-        ),
-        child: InkWell(
-          key: buttonKey,
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: Text(
-              label,
-              style: const TextStyle(
-                color: AppColors.gold,
-                fontSize: 11.5,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _MenuButton extends StatelessWidget {
-  const _MenuButton({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: 'Ana Menüye Dön',
-      child: Material(
-        color: AppColors.obsidian,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.goldDim, width: 1.2),
-        ),
-        child: InkWell(
-          key: const Key('game_menu_button'),
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: Text(
-              '↩ Menü',
-              style: TextStyle(
-                color: AppColors.parchmentDim,
-                fontSize: 11.5,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+      child: InkResponse(
+        key: buttonKey,
+        onTap: onTap,
+        radius: 22,
+        child: SizedBox(
+          width: 38,
+          height: 40,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              GlyphIcon(glyph, size: 21, color: disabled ? AppColors.goldDim : AppColors.gold, semanticLabel: tooltip),
+              if (badge != null)
+                Positioned(
+                  right: 1,
+                  bottom: 3,
+                  child: Text(
+                    badge!,
+                    style: AppType.body(size: 10.5, color: AppColors.parchmentDim, height: 1)
+                        .copyWith(fontFeatures: const [FontFeature.liningFigures()]),
+                  ),
+                ),
+            ],
           ),
         ),
       ),

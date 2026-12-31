@@ -37,9 +37,9 @@ void main() {
     await tester.pumpWidget(const TheLuckOfFateApp());
     await tester.pump();
 
-    expect(find.text('THE LUCK OF FATE'), findsOneWidget);
+    expect(find.text('The Luck of Fate'), findsOneWidget);
     expect(find.text('Yolculuğa Devam Et'), findsOneWidget);
-    expect(find.text('Kader Kuralları (Nasıl Oynanır)'), findsOneWidget);
+    expect(find.text('Kader Kuralları'), findsOneWidget);
 
     await tester.tap(find.text('Yeni Yolculuğa Başla'));
     await tester.pump();

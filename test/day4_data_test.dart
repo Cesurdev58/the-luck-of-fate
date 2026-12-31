@@ -20,9 +20,9 @@ void main() {
         ],
       };
 
-  test('day4.json: 31 sahne (26 ana + 3 yoldaş paralel + 2 gerilim sahnesi); giriş 3. Gün çıkışıyla eşleşir', () {
+  test('day4.json: 33 sahne (26 ana + 3 yoldaş paralel + 2 gerilim + 2 v3 başarısızlık varyantı); giriş 3. Gün çıkışıyla eşleşir', () {
     expect(chapter.day, 4);
-    expect(chapter.scenes.length, 31);
+    expect(chapter.scenes.length, 33); // v3: +d4_s14b_dagilan_konvoy, +d4_s21b_koklerden_kacis (başarısızlık varyantları)
     expect(chapter.entrySceneId, 'd4_s01_fisilti_korusu');
     expect(chapter.findScene(chapter.entrySceneId)!.skipSceneDrain, isFalse);
   });

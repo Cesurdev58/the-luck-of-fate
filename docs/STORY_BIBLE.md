@@ -148,7 +148,7 @@
 - **Portre Dosyası:** `assets/images/portraits/rahibe_sevra.png`
 - **Fiziksel Tanım:** Otuzlarında, saçı yarı kazınmış, alnında kül ve kemik tozuyla çizilmiş terazi işareti; elinde kemik yongalarından tespih.
 - **Motivasyon ve Amaç:** Taşın otuz altıncı Yolcusunu (kız kardeşi) geri getirmek veya yerine geçecek kişiyi sınamak.
-- **Gizli Sır:** Otuz altıncı Yolcu onun kız kardeşidir (yalnızca `c22_zari_goster` kritik başarısında açıkça söylenir); tespihindeki kemik, Kader Zarı'nın kemiğiyle aynıdır.
+- **Gizli Sır:** Kız kardeşi yedi yıl önce Taş'ın kurbanlarından biri oldu (36. Yolcu DEĞİL; kanon C1, `docs/KADER_HARITASI.md`); 36. Yolcu'nun kahramanın kanından bir kadın olduğunu `c22_zari_goster` başarısında ima eder; tespihindeki kemik, Kader Zarı'nın kemiğiyle aynıdır.
 - **Konuşma Tarzı:** Kuru, hesap defteri gibi; 'herkes bana bir soru borçludur' der.
 - **İlişkiler:** Hald ve Terazi Taşı bilgisiyle bağlantılı olabilir (Day 2+). Gözcü Kulesi'nden kaçınmaya çalışır.
 - **İlgili Hikaye Bayrakları (`flags`):** `sevra_*`, `tespih_parcasi_alindi`, `zar_catlak_yuzun_sahibi`, `tasin_gercek_ipucu`
@@ -605,6 +605,14 @@
 ---
 
 ## 4. Olay Örgüsü (7 Günlük İskelet)
+
+### 4.0. Kanon (Hikâye v3, onaylı 2026-12-13)
+
+- **C1:** 36. Yolcu = Mira = kahramanın kız kardeşi. Sevra'nın kız kardeşi yedi yıl önceki kurbanlardan biri.
+- **C2:** Surdaki/kuledeki ikiz figür ve kahramanın kendi ayak sesleri = önceki döngüdeki kahraman (Yankı); bu yedinci deneme. Birinci Yolcu = Başrahip.
+- **C3:** Taş ~1400 yıllık; Kefe defterleri 300 yıllık kopyalar; Başrahip yüzyıllardır yaşıyor, 20 yıl önce kör oldu; Vesk'in kardeşi 20 yıl önce zarı Müritlerden çalmaya çalıştı.
+- **C4:** Bir gün = şafaktan ertesi şafağa, tek gece. **C5:** Garrik çiftçi. **C6:** Taş'a kayıt yalnız Kader Zarı gerçekten bir başkasının kaderi için atıldığında düşer.
+
 
 ### 4.1. Günlük Akış Şablonları
 
@@ -1383,7 +1391,7 @@
 | `dorduncu_gun_tamamlandi` | 4 / S26 | Dağ Geçidi Kampı: Ateşin başında sırtını kayaya yasla ve uyu. | Day 4–7 |
 | `elden_dostu` | 4 / S03 | Kör Ozan Elden: Matarandaki suyu ona uzat. | Day 4–7 |
 | `elden_koru_sirri` | 4 / S03 | Kör Ozan Elden: Ormanın neden bu kadar çok fısıldadığını sor. | Day 4–7 |
-| `elden_liste_dogruladi` | 4 / S23 | Elden'in Veda Şarkısı: Sevra'nın kız kardeşinin otuz altıncı Yolcu olduğunu Elden'e sor. | Day 4–7 |
+| `elden_liste_dogruladi` | 4 / S23 | Elden'in Veda Şarkısı: Elden'e Sevra'nın kız kardeşini sor: o, Taş'ın otuz altısı içinde yedinci kurban; 36. yüz kahramanın kanından olan kadının (Mira). | Day 4–7 |
 | `elden_maske_gordu` | 4 / S03 | Kör Ozan Elden: Taş Maske'yi çıkarıp önüne tut. | Day 4–7 |
 | `elden_mira_son_bilgi` | 4 / S23 | Elden'in Veda Şarkısı: Mira hakkında bildiği son şeyi sor. | Day 4–7 |
 | `elden_mira_sorusu` | 4 / S03 | Kör Ozan Elden: Burada çatlak yüzlü bir kadının geçip geçmediğini sor. | Day 4–7 |
@@ -1590,7 +1598,10 @@
 | `basrahip_zayifladi` | 7 / S08 | Gölge Yolu: Zincirlerin yarısı kesiliyor. | Day 7–7 |
 | `basrahip_zirhi_catladi` | 7 / S07 | Kılıç Yolu: Zırh çatlıyor; yaralı ama ayaktasın. | Day 7–7 |
 | `basrahip_zirhi_kirildi` | 7 / S07 | Kılıç Yolu: Kılıcın çatlağa giriyor; zırh parçalanıyor. | Day 7–7 |
-| `bedelli_zafer` | 7 / S18 | Kafesin Sınavı: Kafes çatlıyor ama bedel ağır: yarı yaralı, bir şeyini feda ediyorsun. | Day 7–7 |
+| `bedelli_zafer` | 7 / S18 | (v3 dengesiyle kullanılmıyor; yerini `kafes_catladi` aldı) | — |
+| `dongu_reddedildi` | 7 / S17 | Son Karar: döngüyü reddettin; İrade Sınavı'nda geri dönüş yok (7–15 ölüm, 16+ Huzur). | Day 7–7 |
+| `irade_yetmedi` | 7 / S19 | İradenin Sınavı (16–25): sunak çatlıyor ama Taş seni bir sabaha daha geri çekiyor (Döngü). | Day 7–7 |
+| `kafes_catladi` | 7 / S18 | Kafesin Sınavı (16–25): kafes çatlar ama kırılmaz; Mira'yla çıkarsın (Huzur). | Day 7–7 |
 | `darya_son_soz` | 7 / S15 | Yoldaşın Son Sözü: Darya'ya son sözünü sor. | Day 7–7 |
 | `irade_bedelli` | 7 / S19 | İradenin Sınavı: Sunak çatlıyor; bedel ağır ama ayaktasın. | Day 7–7 |
 | `irade_yenildi` | 7 / S19 | İradenin Sınavı: Taş'ın sesi kafatasını eziyor; dizlerin çöküyor, zar elinden düşüyor. | Day 7–7 |
@@ -1773,16 +1784,37 @@
 
 ---
 
+
+### 4.2b. Hikâye v3 bayrakları (2026-12-13, `docs/KADER_HARITASI.md`)
+
+| Bayrak Anahtarı (`flag_id`) | Kazanıldığı Gün / Sahne | Anlamı | Etkilediği Gün / Final |
+| :--- | :---: | :--- | :--- |
+| `garrik_zarla_kurtuldu` | 1 / S12 | Garrik Kader Zarı ile kurtarıldı (Taş'a kayıt) | K1: Day 1 Varn, Day 7 Taş okuması |
+| `garrik_altinla_kurtuldu` | 1 / S12 | Garrik rüşvetle kurtarıldı (zar atılmadı) | K1: Day 1 Varn iğnelemesi, Day 7 Taş okuması |
+| `tas_kaydi_1` | 1 / S12 · 3 / S02, S08 · 6 / S20 | Kader Zarı bir başkasının kaderi için 1. kez atıldı | K2: Day 5 Arşiv, Day 7 S13 |
+| `tas_kaydi_2` | 3 / S02, S08 · 6 / S20 | Kader Zarı 2. kez atıldı (merdiven varyantı) | K2: Day 5 Arşiv, Day 7 S13 |
+| `tas_kaydi_3` | 3 / S08 · 6 / S20 | Kader Zarı 3. kez atıldı | K2: Day 7 S13; Huzurlu Dönüş'te ek bedel (S19) |
+| `kazik_adi_kendi` | 3 / S25 | Kazığa kendi adın kazındı | K10: Day 7 S17 |
+| `kazik_adi_yoldas` | 3 / S25 | Kazığa yoldaşın adı kazındı | K10: Day 6 S20 güvenli geçiş kapanır, Day 7 S17 |
+| `kazik_adi_silindi` | 3 / S25 | Kazıdaki ad kazınıp silindi | K10: Day 7 S17 |
+| `vesk_kardes_gercegi` | 3 / S18–S19 | Vesk'in kardeşinin gerçeği öğrenildi | K14: Day 5 S08 |
+| `vesk_doner` | 5 / S08 | Vesk gerçeği öğrenip Başrahip'e karşı döndü (kemik parçasını verir) | K14: Day 6 Gölge rotası rehberi |
+| `mira_adi_biliniyor` | 4 / S06 · S15 · 6 / S15 | Mira'nın adı öğrenildi | Kader Bekçisi terim kuralı |
+| `onceki_dongu_notu_okundu` | 4 / S17 | Önceki döngüdeki kendi cesedinin notu okundu | K13: Day 7 S17 c17_dongu_reddet |
+| `yoldas_zarla_kurtarildi` | 6 / S20 | Yoldaş kapıda Kader Zarı ile kurtarıldı | K2 kaydı |
+| `kozmetik_asevi_kuyrugu` | 3 / S03 | Lonca aşevinden çorba (hayatta kalma) | Kozmetik |
+| `kozmetik_sazlik_koku` | 2 / S21b | Kaçışta sazlık kökü yendi (hayatta kalma) | Kozmetik |
+
 ### 4.3. 4 Final Bağlantı Şablonu
 
 - **1. Ölüm (`death` — `d7_s20` / `20d` / `20p` / `20m`):**
-  - *Tetikleme Koşulları:* Herhangi bir günde `health <= 0` ya da `d7_s17_son_karar` içinde `c17_feda` (`final_olum`), ya da `d7_s18_kafes_sinavi` / `d7_s19_irade_sinavi` kritik başarısızlığı (`1–6`).
+  - *Tetikleme Koşulları:* Herhangi bir günde `health <= 0` ya da `d7_s17_son_karar` içinde `c17_feda` (`final_olum`), ya da `d7_s18_kafes_sinavi` başarısızlığı (`1–15`), `d7_s19_irade_sinavi` kritik başarısızlığı (`1–6`; döngüyü reddettiysen `1–15`).
   - *Anlatı Çerçevesi:* Yolcu kendini Hüküm Taşı'na veya Drakmor'a kurban eder; Mira (ve varsa yoldaşları Darya, Pip veya Marn) kuleden çıkar ve otuz altıncının adı sisin içinde yaşatılır.
 - **2. Sonsuz Döngü (`endless_loop` — `d7_s21` / `21d` / `21p` / `21m`):**
   - *Tetikleme Koşulları:* `d7_s17_son_karar` içinde `c17_dongu` (`final_dongu`) ya da `d7_s18` / `d7_s19` zar sınavında yetersiz atış (`7–15`).
   - *Anlatı Çerçevesi:* Hüküm kapanır; Taş anıları siler. Yolcu avucunda 36 yüzlü sıcak kemik zar ve cebinde yarın tarihli kendi uyarısıyla yeni bir döngünün eşiğinde uyanır.
 - **3. Huzurlu Dönüş (`peaceful_return` — `d7_s22` / `22d` / `22p` / `22m`):**
-  - *Tetikleme Koşulları:* `d7_s17_son_karar` içinde `c17_huzur*` rotası (`mira_iz_bulundu`, `kule_maskesi_bulundu` + bir kanıt bayrağı, `gaddar_secim_koru` / `gaddar_secim_vael` yok) sonrası `d7_s19_irade_sinavi` (`16–36`, `final_huzur`).
+  - *Tetikleme Koşulları:* `d7_s17_son_karar` içinde `c17_huzur*` rotası (`mira_iz_bulundu`, `kule_maskesi_bulundu` + bir kanıt bayrağı, `gaddar_secim_koru` / `gaddar_secim_vael` yok) sonrası `d7_s19_irade_sinavi` (`26–36`, `final_huzur`; `16–25` Döngü). Ayrıca `c17_dongu_reddet` → İrade `16–36` ve Kafes `16–25` (kafes çatlar, Mira'yla çıkılır).
   - *Anlatı Çerçevesi:* Zar sunağın kenarında parçalanır, Kule çöker. Drakmor'un sisi ve kıtlığı sona erer; Mira ve hayatta kalanlarla birlikte yeşil vadiye inilir.
 - **4. Asıl Hikaye Başlıyor (`true_story_begins` — `d7_s23` / `23d` / `23p` / `23m`):**
   - *Tetikleme Koşulları:* `d6_s17` üç kemik parçası (`gercek_final_kilidi_acildi`) + 5. Gün Arşiv çözümü (`arsiv_gercegi_cozuldu`) + (`yoldas_sadik` veya `irfan_run_okuyucu`) ile `d7_s17_son_karar` (`c17_kafes_sadik` / `c17_kafes_run`) → `d7_s18_kafes_sinavi` (`16–36`, `final_gercek`).

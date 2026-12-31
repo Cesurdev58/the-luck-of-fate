@@ -123,7 +123,7 @@ void main() {
       final s = GameState();
       await _pumpBar(tester, s);
       expect(find.byKey(const Key('bag_button')), findsOneWidget);
-      expect(find.text('ÇANTA'), findsOneWidget);
+      expect(find.byKey(const Key('bag_button')), findsOneWidget);
       expect(find.text('2/3'), findsOneWidget);
       s.grantItem('deri_heybe');
       await tester.pump();
@@ -143,7 +143,7 @@ void main() {
       expect(find.text('Seviye 1 · Yırtık Kese · 2/3 slot'), findsOneWidget);
       expect(find.text('EKİPMAN'), findsOneWidget);
       expect(find.byKey(const Key('equipped_weapon')), findsOneWidget);
-      expect(find.text('🗡 Kıvrık Hançer'), findsOneWidget);
+      expect(find.text('Kıvrık Hançer'), findsOneWidget);
       expect(find.text('Boş'), findsNWidgets(2)); // zırh + tılsım
       expect(find.text('Su Matarası'), findsOneWidget);
       expect(find.text('Kurutulmuş Et'), findsOneWidget);
@@ -181,7 +181,7 @@ void main() {
       await tester.tap(find.byKey(const Key('equip_demir_kilic')));
       await tester.pumpAndSettle();
       expect(s.equippedIn(EquipSlot.weapon)?.id, 'demir_kilic');
-      expect(find.text('⚔ Demir Kılıç'), findsOneWidget);
+      expect(find.text('Demir Kılıç'), findsOneWidget);
       expect(find.text('Çatışma zarlarına +3'), findsOneWidget);
 
       final unequip = find.byKey(const Key('unequip_weapon'));
@@ -213,8 +213,8 @@ void main() {
           ]),
         ),
       ));
-      expect(find.text('🎲 [d36 Zar At · +4 Bonus]'), findsOneWidget);
-      expect(find.text('🎲 [d36 Zar At]'), findsOneWidget);
+      expect(find.textContaining('[d36 Zar At · +4 Bonus]'), findsOneWidget);
+      expect(find.textContaining('[d36 Zar At]'), findsOneWidget);
     });
 
     testWidgets('ChoiceButton eşya ve yetenek koşulu rozetlerini gösterir', (tester) async {
@@ -230,8 +230,8 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         home: Scaffold(body: ChoiceButton(choice: c, enabled: true, onPressed: () {})),
       ));
-      expect(find.text('👜 Deri Heybe'), findsOneWidget);
-      expect(find.text('✦ Rün Okuyucu'), findsOneWidget);
+      expect(find.textContaining('Deri Heybe'), findsOneWidget);
+      expect(find.textContaining('◆ Rün Okuyucu'), findsOneWidget);
     });
 
     testWidgets('DiceOverlay: bonus kaynakları tek tek ve toplam olarak listelenir', (tester) async {
@@ -388,7 +388,7 @@ void main() {
 
     testWidgets('Gün özeti, +1 Yetenek Puanı ve Şafakla Yola Çık düğmesi görünür', (tester) async {
       await pumpCamp(tester);
-      expect(find.text('KAMP ATEŞİ'), findsOneWidget);
+      expect(find.text('Kamp Ateşi'), findsOneWidget);
       expect(find.textContaining('1. Gün Sona Erdi'), findsOneWidget);
       expect(find.text('GÜN ÖZETİ'), findsOneWidget);
       expect(find.textContaining('+1 Yetenek Puanı kazandın · Kullanılabilir: 1'), findsOneWidget);
@@ -421,7 +421,7 @@ void main() {
       await tester.pump();
       expect(s.hasSkill(SkillIds.sertKabuk), isTrue);
       expect(s.skillPoints, 0);
-      expect(find.text('✓ Öğrenildi'), findsOneWidget);
+      expect(find.text('Öğrenildi'), findsOneWidget);
       // Puan bitti: hiçbir "Öğren" düğmesi kalmaz.
       expect(find.byKey(const Key('learn_${SkillIds.kanliAzim}')), findsNothing);
       s.grantSkillPoint();

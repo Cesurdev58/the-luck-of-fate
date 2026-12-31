@@ -1,25 +1,30 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:the_luck_of_fate/core/dice_engine.dart';
 import 'package:the_luck_of_fate/core/game_state.dart';
 import 'package:the_luck_of_fate/core/turkish_text.dart';
 import 'package:the_luck_of_fate/features/game_screen/companion_badge.dart';
-import 'package:the_luck_of_fate/features/game_screen/resource_bar.dart';
+import 'package:the_luck_of_fate/features/game_screen/game_screen.dart';
+import 'package:the_luck_of_fate/models/scene_model.dart';
 
+/// Yoldaş künyesi sahne başlığının altında (oyun ekranında) görünür.
 Future<void> _pumpBar(WidgetTester tester, GameState state) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(
-    MaterialApp(
-      home: Scaffold(
-        body: ListenableBuilder(
-          listenable: state,
-          builder: (context, _) => ResourceBar(gameState: state),
-        ),
-      ),
-    ),
+  SharedPreferences.resetStatic();
+  SharedPreferences.setMockInitialValues({});
+  final ch = DayChapterModel.fromJson(
+    jsonDecode(File('assets/data/day1.json').readAsStringSync()) as Map<String, dynamic>,
   );
+  state.transitionToScene(ch.findScene(ch.entrySceneId)!);
+  await tester.pumpWidget(MaterialApp(home: GameScreen(gameState: state, diceEngine: DiceEngine(), chapter: ch)));
   await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
 }
 
 void main() {

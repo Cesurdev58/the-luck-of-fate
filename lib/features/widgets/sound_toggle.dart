@@ -1,10 +1,11 @@
-/// Gotik çan ikonlu Ses Aç/Kapat düğmesi (Ana Menü ve oyun üst barı).
+/// Kazınmış çan ikonlu Ses Aç/Kapat düğmesi (Ana Menü ve oyun üst barı).
 library;
 
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
 import '../../core/audio_service.dart';
+import 'glyphs.dart';
 
 class SoundToggleButton extends StatelessWidget {
   const SoundToggleButton({super.key, this.audio, this.size = 34});
@@ -34,27 +35,16 @@ class SoundToggleButton extends StatelessWidget {
                   await service.playSfx(Sfx.uiClick);
                 }
               },
-              child: Container(
+              child: SizedBox(
                 width: size,
                 height: size,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.obsidian,
-                  border: Border.all(
-                    color: muted ? AppColors.goldDim : AppColors.gold,
-                    width: 1.4,
+                child: Center(
+                  child: GlyphIcon(
+                    muted ? Glyph.bellOff : Glyph.bell,
+                    key: Key(muted ? 'sound_off' : 'sound_on'),
+                    size: size * 0.56,
+                    color: muted ? AppColors.parchmentDim : AppColors.gold,
                   ),
-                  boxShadow: muted
-                      ? null
-                      : const [
-                          BoxShadow(color: AppColors.blood, blurRadius: 8),
-                        ],
-                ),
-                child: Text(
-                  muted ? '🔕' : '🔔',
-                  key: Key(muted ? 'sound_off' : 'sound_on'),
-                  style: TextStyle(fontSize: size * 0.5),
                 ),
               ),
             ),

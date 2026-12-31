@@ -55,7 +55,7 @@ void main() {
     }
     expect(days[5]!.scenes.length, inInclusiveRange(24, 30));
     expect(days[6]!.scenes.length, inInclusiveRange(20, 30));
-    expect(days[4]!.scenes.length, 31);
+    expect(days[4]!.scenes.length, 33); // v3: iki başarısızlık varyantı
     expect(days[7]!.scenes.length, inInclusiveRange(20, 40));
   });
 
@@ -83,15 +83,75 @@ void main() {
     expect(c('c17_kafes_run').requiredSkills, ['irfan_run_okuyucu']);
   });
 
-  test('Gerçek final zarı: kritik başarısızlık ölüm, başarısızlık döngü, diğerleri gerçek final (köprü bayraklarıyla)', () {
+  test('Gerçek final zarı (v3 denge): 1–15 ölüm, 16–25 Huzur (kafes çatlar), 26+ gerçek final', () {
     final s = days[7]!.findScene('d7_s18_kafes_sinavi')!;
     final o = s.choices.single.diceOutcomes!;
     expect(o[DiceOutcomeTier.criticalFailure]!.setFlags, contains('final_olum'));
-    expect(o[DiceOutcomeTier.failure]!.setFlags, contains('final_dongu'));
-    expect(o[DiceOutcomeTier.neutral]!.setFlags, contains('final_gercek'));
+    expect(o[DiceOutcomeTier.failure]!.setFlags, contains('final_olum'));
+    expect(o[DiceOutcomeTier.neutral]!.setFlags, contains('final_huzur'));
+    expect(o[DiceOutcomeTier.success]!.setFlags, contains('final_gercek'));
     expect(o[DiceOutcomeTier.criticalSuccess]!.setFlags, contains('final_gercek'));
     for (final t in DiceOutcomeTier.values) {
       expect(o[t]!.nextSceneId, 'd7_s19b_son_atis_yankisi');
+    }
+  });
+
+  test('Asıl Hikâye zinciri: yarım okuma ve yarım çözüm sonraki günde tamamlanabilir', () {
+    final state = GameState();
+    ChoiceModel pick(int day, String scene, String id) =>
+        (day == 2 ? _load(2) : days[day]!).findScene(scene)!.choices.firstWhere((c) => c.id == id);
+
+    // G2: zarsız, bedelli okuma defteri okutur; zaten okuyana görünmez.
+    final yavas = pick(2, 'd2_s19_sapel_mahzeni', 'c19_defteri_yavas');
+    expect(yavas.requiresDice, isFalse);
+    expect(yavas.setFlags, contains('defter_okundu'));
+    state.addFlags(['defter_okundu']);
+    expect(state.isChoiceVisible(yavas), isFalse);
+
+    // G5: yarım okunan kehanet tabletlerle tamamlanır.
+    state.reset();
+    final kismi = pick(5, 'd5_s14_tablet_salonu', 'c15_kismi_defter');
+    expect(state.isChoiceVisible(kismi), isFalse);
+    state.addFlags(['defter_kismen_okundu']);
+    expect(state.isChoiceVisible(kismi), isTrue);
+    expect(kismi.setFlags, contains('defter_okundu'));
+
+    // G5: levha zarı 26+ tam çözer; 16–25 yarım çözümü G6'da Mira tamamlar.
+    final zar = pick(5, 'd5_s16_ilk_muhur_odasi', 'c17_zar').diceOutcomes!;
+    expect(zar[DiceOutcomeTier.success]!.setFlags, contains('arsiv_gercegi_cozuldu'));
+    expect(zar[DiceOutcomeTier.neutral]!.setFlags, contains('arsiv_gercegi_kismi'));
+    state.reset();
+    final mira = pick(6, 'd6_s17_gecmisin_perdesi', 'c17_levha_mira');
+    expect(state.isChoiceVisible(mira), isFalse);
+    state.addFlags(['arsiv_gercegi_kismi']);
+    expect(state.isChoiceVisible(mira), isTrue);
+    expect(mira.setFlags, contains('arsiv_gercegi_cozuldu'));
+    expect(mira.stayInScene, isTrue);
+  });
+
+  test('İrade zarı (v3 denge): normal yolda 16–25 Döngü; döngüyü reddedince 7–15 ölüm, 16–25 Huzur; bonus etiketi yok', () {
+    final s = days[7]!.findScene('d7_s19_irade_sinavi')!;
+    final byId = {for (final c in s.choices) c.id: c};
+    for (final id in ['c19_irade', 'c19_irade_tas_bedeli']) {
+      final o = byId[id]!.diceOutcomes!;
+      expect(byId[id]!.diceTag, isNull, reason: id);
+      expect(byId[id]!.forbiddenFlags, contains('dongu_reddedildi'), reason: id);
+      expect(o[DiceOutcomeTier.failure]!.setFlags, contains('final_dongu'), reason: id);
+      expect(o[DiceOutcomeTier.neutral]!.setFlags, contains('final_dongu'), reason: id);
+      expect(o[DiceOutcomeTier.success]!.setFlags, contains('final_huzur'), reason: id);
+    }
+    for (final id in ['c19_irade_reddet', 'c19_irade_reddet_tas_bedeli']) {
+      final o = byId[id]!.diceOutcomes!;
+      expect(byId[id]!.requiredFlags, contains('dongu_reddedildi'), reason: id);
+      expect(o[DiceOutcomeTier.failure]!.setFlags, contains('final_olum'), reason: id);
+      expect(o[DiceOutcomeTier.neutral]!.setFlags, contains('final_huzur'), reason: id);
+    }
+    // Aynı bayrak durumunda tam olarak bir İrade seçeneği görünür.
+    final state = GameState();
+    for (final flags in [<String>[], ['tas_kaydi_3'], ['dongu_reddedildi'], ['dongu_reddedildi', 'tas_kaydi_3']]) {
+      state.reset();
+      state.addFlags(flags);
+      expect(s.choices.where(state.isChoiceVisible).length, 1, reason: '$flags');
     }
   });
 

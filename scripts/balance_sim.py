@@ -24,9 +24,9 @@ P.SKILL_PLAN["hedefci"] = ["irfan_kaderin_nabzi", "irfan_run_okuyucu", "irfan_za
 GOAL = {"tespih_parcasi_alindi", "murit_kemik_parcasi", "cocugun_kemik_parcasi", "kaide_kemik_parcasi", "kule_maskesi_bulundu", "kule_gunlugu_bulundu",
         "sapel_parsomeni_alindi", "yoldas_bag_guclu", "yoldas_sadik", "arsiv_gercegi_cozuldu", "mira_iz_bulundu",
         "gercek_final_kilidi_acildi", "sevra_muttefik", "sevra_kardes_gercegi", "merhamet_6", "arsiv_korundu",
-        "parsomen_tabletle_eslesti", "arsiv_runlari_okundu", "marn_tabletleri_okudu", "sevra_fedakarlik", "halk_guclu"}
-FINAL_PRIORITY = ["c17_kafes_sadik", "c17_kafes_run", "c17_huzur", "c17_huzur_gunluk", "c17_huzur_kemik", "c17_huzur_cocuk",
-                  "c17_huzur_parsomen", "c17_huzur_arsiv", "c17_dongu", "c17_feda"]
+        "parsomen_tabletle_eslesti", "arsiv_runlari_okundu", "defter_okundu", "onceki_dongu_notu_okundu", "marn_tabletleri_okudu", "sevra_fedakarlik", "halk_guclu"}
+FINAL_PRIORITY = ["c17_kafes_defter", "c17_kafes_sadik", "c17_kafes_run", "c17_huzur", "c17_huzur_gunluk", "c17_huzur_kemik", "c17_huzur_cocuk",
+                  "c17_huzur_parsomen", "c17_huzur_arsiv", "c17_huzur_kaide", "c17_dongu_reddet", "c17_dongu", "c17_feda"]
 MAX_STEPS = 2500
 DAYS = range(1, 8)
 
@@ -177,8 +177,47 @@ def goal_score(st, c):
     return len(set(new))
 
 
+MERCY_RE = re.compile(r"(yardim|kurtar|merhamet|affet|koru(n|du)|_bag_)")
+# Vicdan: bedelli iyiliği (yardım/kurtarma/af) seçme olasılığı. Gerçek oyuncular iyiliği bedeline rağmen seçer;
+# eski sim bunu hiç yapmıyordu (Tilda zinciri sohbetçide %0).
+MERCY_P = {"temkinli": 0.35, "riskci": 0.25, "sohbetci": 0.6}  # hedefçi kendi hedef skorunu izler
+# Merak: temkinli oyuncu güvenli (zarsız, en çok 5 puanlık bedelli) incelemeleri de okur; eski sim hiç okumuyordu (kule maskesi %0).
+EXPLORE_P = {"temkinli": 0.5, "riskci": 0.4}  # yağmacı da yerdeki eşyayı alır
+
+
+def _flags_of(c):
+    fl = list(c.get("set_flags", []))
+    if c["requires_dice"]:
+        for band in ("16-25", "26-33", "34-36"):
+            fl += c["dice_outcomes"][band].get("set_flags", [])
+    return fl
+
+
+def _safe(c):
+    return not c["requires_dice"] and all(v >= -5 for k, v in c.get("stat_changes", {}).items() if k != "gold")  # küçük bedel (≤5) sorun değil
+
+
+def conscience(st, profile, cands, rng):
+    if profile == "rastgele":
+        return None
+    mercy = [c for c in cands if any(MERCY_RE.search(f) and f not in st.flags for f in _flags_of(c))
+             and (not c["requires_dice"] or profile != "temkinli") and st.health > 40
+             and st.gold + c.get("stat_changes", {}).get("gold", 0) >= 0]
+    if mercy and rng.random() < MERCY_P.get(profile, 0):
+        return rng.choice(mercy)
+    p = EXPLORE_P.get(profile, 0)
+    stays = [c for c in cands if c.get("stay_in_scene") and _safe(c) and c["id"] not in st.used]
+    if stays and rng.random() < p:
+        return rng.choice(stays)
+    return None
+
+
 def policy(st, profile, cands, rng):
     cur = st.scene
+    if profile != "rastgele" and cur != "d7_s17_son_karar" and P.need_pick(st, cands, rng, "sohbetci" if profile == "hedefci" else profile) is None:
+        v = conscience(st, profile, cands, rng)
+        if v is not None:
+            return v
     if profile != "rastgele" and cur == "d7_s17_son_karar":
         for cid in FINAL_PRIORITY:                 # mümkünse en iyi final (rastgele hariç tüm profiller)
             for c in cands:

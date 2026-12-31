@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import '../widgets/glyphs.dart';
 import '../../core/audio_service.dart';
 import '../../core/game_state.dart';
 import '../../core/turkish_text.dart';
@@ -54,8 +55,8 @@ class InventoryDialog extends StatelessWidget {
               end: Alignment.bottomRight,
               colors: [ParchmentColors.paper, ParchmentColors.paperDark],
             ),
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: AppColors.goldDim, width: 3),
+            borderRadius: BorderRadius.circular(2),
+            border: Border.all(color: const Color(0xFF3A2C18), width: 1),
             boxShadow: const [BoxShadow(color: Colors.black, blurRadius: 24)],
           ),
           child: ListenableBuilder(
@@ -107,21 +108,13 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
       child: Row(
         children: [
-          const Text('🎒', style: TextStyle(fontSize: 26)),
+          const GlyphIcon(Glyph.satchel, size: 28, color: ParchmentColors.ink),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'ÇANTA',
-                  style: TextStyle(
-                    color: ParchmentColors.ink,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 4,
-                  ),
-                ),
+                Text('Çanta', style: AppType.title(size: 28, color: ParchmentColors.ink)),
                 Text(
                   'Seviye ${tier.level} · ${tier.label} · ${gameState.bagUsed}/${tier.slots} slot',
                   key: const Key('bag_tier_label'),
@@ -196,7 +189,7 @@ class InventoryBody extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(s.emoji, style: const TextStyle(fontSize: 18)),
+                  EmojiGlyph(s.emoji, size: 20, color: ParchmentColors.ink),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -248,12 +241,7 @@ class _SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 4, top: 2),
       child: Text(
         text,
-        style: const TextStyle(
-          color: ParchmentColors.seal,
-          fontSize: 12,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 2.2,
-        ),
+        style: AppType.label(size: 15, color: ParchmentColors.seal, spacing: 2),
       ),
     );
   }
@@ -290,7 +278,7 @@ class _ItemRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
-          Text(item.emoji, style: const TextStyle(fontSize: 20)),
+          EmojiGlyph(item.emoji, size: 22, color: ParchmentColors.ink),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -350,7 +338,7 @@ class _EquipRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Text(slot.emblem, style: const TextStyle(fontSize: 20)),
+          EmojiGlyph(slot.emblem, size: 22, color: ParchmentColors.ink),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -366,7 +354,7 @@ class _EquipRow extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  item == null ? 'Boş' : '${item.emoji} ${item.name}',
+                  item == null ? 'Boş' : item.name,
                   key: Key('equipped_${slot.key}'),
                   style: TextStyle(
                     color: item == null
@@ -439,7 +427,7 @@ class ConsumableRows extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 3),
           child: Row(
             children: [
-              Text(item.emoji, style: const TextStyle(fontSize: 20)),
+              EmojiGlyph(item.emoji, size: 22, color: onDark ? AppColors.gold : ParchmentColors.ink),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(

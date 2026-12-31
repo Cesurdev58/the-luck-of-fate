@@ -1,0 +1,38 @@
+{
+ "_aciklama": "Kader Bekçisi sözleşmesi (docs/KADER_HARITASI.md). Yeni bayrak adları burada sabittir; günleri yeniden yazan herkes bu adları kullanır.",
+ "dislayan_gruplar": [
+  ["final_olum", "final_dongu", "final_huzur", "final_gercek"],
+  ["yoldas_darya", "yoldas_pip", "yoldas_marn", "yalniz_yolcu"],
+  ["rota_kok_siginagi", "rota_konvoy"],
+  ["rota_lonca", "rota_halk", "rota_golge"],
+  ["garrik_kurtuldu", "garrik_oldu", "garrik_sakat", "garrik_surgun"],
+  ["kazik_adi_kendi", "kazik_adi_yoldas", "kazik_adi_silindi"]
+ ],
+ "dugumler": [
+  {"id": "K1_garrik", "ekim_gun": 1, "bayraklar": ["garrik_kurtuldu", "garrik_oldu", "garrik_zarla_kurtuldu", "garrik_altinla_kurtuldu"], "hasat": "G2 S05 kızı; G6 S02 halk kampı (Garrik sözcü / kızı yetim); G7 S02 Kül Yankısı"},
+  {"id": "K2_tas_defteri", "ekim_gun": 1, "bayraklar": ["tas_kaydi_1", "tas_kaydi_2"], "hasat": "Kader Zarı başkasının kaderi için her kullanıldığında sıradaki tas_kaydi_N set edilir (1,2,3). G5 S14 Arşiv 36. satırda kullanımlar; G7 S12/S17 Taş okur; tas_kaydi_3 Huzurlu Dönüş'te ek bedel"},
+  {"id": "K3_tilda", "ekim_gun": 1, "bayraklar": ["tilda_ya_yardim_edildi", "tilda_gormezden_gelindi"], "hasat": "G6 S02 halk kampı: yardım ettiysen Tilda ve annesi orada, Borga'nın gömdüğü kemik zarın yerini söyler (borga_kemik_zar_ipucu yoksa verir); görmezden geldiysen annesi ölmüş, Tilda seni tanır ve döner"},
+  {"id": "K4_sevra", "ekim_gun": 1, "bayraklar": ["sevra_guveni_erken", "sevra_guvensiz"], "hasat": "G5 S10 manastır: erken güven → müttefiklik kapısı açık; güvensiz → ihbar riski"},
+  {"id": "K5_kul_damgasi", "ekim_gun": 2, "bayraklar": ["kul_damgasi_alindi"], "hasat": "G3 S02; G5 S02/S06 manastır kapısı açar ama alarm erken; G7 S05 Taş Muhafızı damgayı tanır"},
+  {"id": "K6_kefe_defteri", "ekim_gun": 2, "bayraklar": ["defter_okundu"], "hasat": "G5 S14 Arşiv çözümüne yardım; G7 S17 kehanet ('ya kapıyı açar ya kapı olur') doğru yorumlanır"},
+  {"id": "K8_vael", "ekim_gun": 3, "bayraklar": ["vael_himaye_sozu", "vael_ihanet_etti"], "hasat": "G6 S05 ittifak: himaye → Lonca rotası açık, halk soğuk; ihanet ifşası → Lonca rotası kapalı"},
+  {"id": "K9_aile", "ekim_gun": 3, "bayraklar": ["aile_kurtarildi"], "hasat": "G6 S09–S11 halk barikatı: kurtarılan aile geçit açar"},
+  {"id": "K10_kazik", "ekim_gun": 3, "bayraklar": ["kazik_adi_kendi", "kazik_adi_yoldas", "kazik_adi_silindi"], "hasat": "G6 S20 kapı: kazik_adi_yoldas ise yoldaş zarı zorlaşır; G7 S17 Taş adı okur"},
+  {"id": "K11_rota", "ekim_gun": 4, "bayraklar": ["rota_kok_siginagi", "rota_konvoy"], "hasat": "G5 Mira izi (sığınak); G6 S02 Halvard ve tutsaklar halk ordusunda (konvoy)"},
+  {"id": "K13_onceki_dongu", "ekim_gun": 4, "bayraklar": ["onceki_dongu_notu_okundu"], "hasat": "G7 S17 son karar: Döngü'nün tuzak olduğunu bilen yeni seçenek"},
+  {"id": "K14_vesk_kardes", "ekim_gun": 3, "bayraklar": ["vesk_kardes_gercegi"], "hasat": "G5 S08 Vesk'e gerçeği söyle → vesk_doner; G6 Gölge rotasında rehber"},
+  {"id": "K15_muhur", "ekim_gun": 5, "bayraklar": ["vael_muhru_alindi"], "hasat": "G6 S06–S07 Lonca rotası"},
+  {"id": "K16_ittifak", "ekim_gun": 6, "bayraklar": ["rota_lonca", "rota_halk", "rota_golge"], "hasat": "G7 S01/S12: seçilen güç kule dibinde bekler ya da terk eder"}
+ ],
+ "terimler": {
+  "Mira": {"ogreten": ["mira_adi_biliniyor"], "gun_baslangic": 4, "_not": "G4'te adın ilk duyulduğu her rotada mira_adi_biliniyor set edilir; öncesinde 'çatlak yüzlü kadın'"},
+  "Kül Damgası": {"desen": "(Kül Damgası|kül grisi bir terazi|kül terazisi|kül izinden)", "ogreten": ["kul_damgasi_alindi", "kul_damgasi_yendi"], "gun_baslangic": 2, "ogreten_sahneler": ["d2_s21_kul_muridi_pusu"]}
+ },
+ "karakterler": {
+  "Garrik": {"konusmaci": ["Garrik"], "olum_bayraklari": ["garrik_oldu"], "yasam_bayraklari": ["garrik_kurtuldu", "garrik_sakat", "garrik_surgun"]},
+  "Darya": {"konusmaci": ["Darya"], "olum_bayraklari": ["darya_ayrildi", "yoldas_dustu"], "yasam_bayraklari": ["yoldas_darya"]},
+  "Pip": {"konusmaci": ["Pip"], "olum_bayraklari": ["pip_kovuldu", "yoldas_dustu"], "yasam_bayraklari": ["yoldas_pip"]},
+  "Marn": {"konusmaci": ["Marn"], "olum_bayraklari": ["marn_ayrildi", "marn_ayrildi_arsiv", "yoldas_dustu"], "yasam_bayraklari": ["yoldas_marn"]},
+  "Sevra": {"konusmaci": ["Rahibe Sevra"], "olum_bayraklari": ["sevra_fedakarlik"], "yasam_bayraklari": []}
+ }
+}

@@ -278,11 +278,11 @@ void main() {
       expect(entryScene, isNotNull);
       expect(
         entryScene!.backgroundAssetPath,
-        'assets/images/backgrounds/bg_sisli_gecit.png',
+        'assets/images/backgrounds/bg_sisli_gecit.webp',
       );
       expect(
         entryScene.portraitAssetPath,
-        'assets/images/portraits/chr_yolcu.png',
+        'assets/images/portraits/chr_yolcu.webp',
       );
       expect(entryScene.audioAssetPath, 'assets/audio/amb_ruzgar.wav');
 

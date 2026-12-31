@@ -211,11 +211,11 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Yolun iki yanında su durmuyor; akıyor ve rengi yanlış. Yağlı yeşil, yer yer kurşun grisi. Yüzeyde ölmüş balıklar yatıyor ve üstlerinde ince bir köpük, sanki bataklık kendi tuzunu yeniden pişirmiş."
+          "text": "Yolun iki yanında su durmuyor; akıyor ve rengi yanlış. Yağlı yeşil, yer yer kurşun grisi. Yüzeyde ölmüş balıklar yatıyor; üstlerinde ince bir köpük, sanki bataklık kendi tuzunu yeniden pişirmiş. Bir zamanlar bu ovada yirmi yedi köyün tarlaları uzanırmış; şimdi yalnızca çürük kazıkların gölgesi kalmış."
         },
         {
           "speaker": null,
-          "text": "Boğazın kuru. Her sahne geçişinde biraz daha. Kemik kadar kuru, acı bir susuzluk. Suyun kenarına çömelmiş eski bir tahta levha duruyor: 'DİPTEKİ SUYU İÇENİN YOLU KISALIR.'"
+          "text": "Boğazın kuru; her adımda biraz daha kuruyor. Kemik kadar kuru, acı bir susuzluk. Suyun kenarına çömelmiş eski bir tahta levha duruyor: 'DİPTEKİ SUYU İÇENİN YOLU KISALIR.'"
         },
         {
           "speaker": null,
@@ -635,11 +635,11 @@
           "response_dialogue": [
             {
               "speaker": "Dorn",
-              "text": "Sırtın sağlam. Çoğu yolcu üçüncü sandıkta yere çöker."
+              "text": "Sırtın sağlam. Çoğu yolcu üçüncü sandıkta yere çöker. Su tulumu bu; bir de şu katlı notu al, kulağımdaki bakır halkanın işareti var. Karantina Kapısı'nda işine yarar."
             },
             {
-              "speaker": "Dorn",
-              "text": "Su tulumu bu; ağzını sıkı tut. Karantinanın suyunu bataklık içer; ben sattım diye bilmesin."
+              "speaker": null,
+              "text": "Dorn kürekleri suya bırakıyor; birkaç sessiz kulaçta seni sisin içinden karşı kıyıdaki kampa geçiriyor."
             }
           ]
         },
@@ -649,7 +649,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Dorn kancasını boğazına dayıyor: 'Pazarlık ederek beni tüccar yerine koyma.' Cebinden altın kaptırıyorsun.",
+              "outcome_text": "Dorn kancasını boğazına dayıyor: 'Pazarlık ederek beni tüccar yerine koyma.' Cebinden altın kaptırıp çürük tahta geçitten karşı kıyıya sürünerek geçiyorsun.",
               "stat_changes": {
                 "gold": -8,
                 "health": -6
@@ -660,7 +660,7 @@
               ]
             },
             "7-15": {
-              "outcome_text": "Dorn gülmüyor. Hiçbir şey vermeden seni yola savuruyor.",
+              "outcome_text": "Dorn gülmüyor. Hiçbir şey vermeden seni yola savuruyor; sığ sazlıklardaki çürük geçitten yürüyerek karşı kıyıya varıyorsun.",
               "stat_changes": {},
               "next_scene_id": "d2_s05_karsi_kiyi_kampi",
               "set_flags": [
@@ -668,7 +668,7 @@
               ]
             },
             "16-25": {
-              "outcome_text": "Dorn başını sallıyor: 'Yarım yük, yarım ücret.' Bir tulum su ve kısa bir selam.",
+              "outcome_text": "Dorn başını sallıyor: 'Yarım yük, yarım ücret.' Bir tulum su uzatıp kayığıyla seni karşı kıyıya bırakıyor.",
               "stat_changes": {
                 "gold": 5
               },
@@ -682,7 +682,7 @@
               ]
             },
             "26-33": {
-              "outcome_text": "Dorn bir su tulumu, kurutulmuş balık ve bir kese uzatıyor: 'Bu seferlik, yolcu.'",
+              "outcome_text": "Dorn bir su tulumu, kurutulmuş balık, bir kese ve bakır halkalı mührünü bastığı katlı bir kapı notu uzatıyor: 'Bu seferlik, yolcu.' Kayıkla seni karşı kıyıya geçiriyor.",
               "stat_changes": {
                 "gold": 9
               },
@@ -698,7 +698,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Dorn gözlerini kısıp zarı fark ediyor: 'Çatlak yüz mü? Al şunu, para yok.' Bir tulum su, et ve ağır bir kese.",
+              "outcome_text": "Dorn gözlerini kısıp zarı fark ediyor: 'Çatlak yüz mü? Al şunu, para yok.' Su tulumu, et, ağır bir kese ve kapı için yazdığı eğri mühürlü notu verip seni kayıkla karşı kıyıya geçiriyor.",
               "stat_changes": {
                 "gold": 17,
                 "fate_tokens": 1
@@ -729,7 +729,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Dorn kancayı omzuna geçiriyor. Yere yığılıp kanayarak kendini suya atmamaya çalışıyorsun.",
+              "outcome_text": "Dorn kancayı omzuna geçiriyor. Kanayarak iskeleden fırlayıp çürük tahta geçitten karşı kıyıya atıyorsun kendini.",
               "stat_changes": {
                 "health": -12
               },
@@ -739,13 +739,13 @@
               ]
             },
             "7-15": {
-              "outcome_text": "Sandık çivili; açamıyorsun ve Dorn'un bakışını boynunda hissediyorsun.",
+              "outcome_text": "Sandık çivili; açamıyorsun ve Dorn'un bakışını boynunda hissedip sığ tahta geçitten karşı kıyıya uzaklaşıyorsun.",
               "stat_changes": {},
               "next_scene_id": "d2_s05_karsi_kiyi_kampi",
               "set_flags": []
             },
             "16-25": {
-              "outcome_text": "Sandıkta kurutulmuş balık ve bir şişe var; birkaçını koynuna atıyorsun.",
+              "outcome_text": "Sandıkta kurutulmuş balık ve bir şişe var; birkaçını koynuna atıp eski tahta geçitten karşı kıyıya süzülüyorsun.",
               "stat_changes": {
                 "hunger": 8
               },
@@ -755,7 +755,7 @@
               ]
             },
             "26-33": {
-              "outcome_text": "Mühürlü bir torbada karantina kesesi: soruşturma sırasında yoldan çıkarılmış sikkeler.",
+              "outcome_text": "Mühürlü bir torbada karantina kesesi: soruşturma sırasında yoldan çıkarılmış sikkeler. Keseyi saklayıp tahta geçitten karşı kıyıya geçiyorsun.",
               "stat_changes": {
                 "gold": 12
               },
@@ -765,7 +765,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Tahta tabanın altında bir gözde bir kese altın ve mühürlü bir kemik şişe. Dorn fark ediyor ama gözünü kapatıyor.",
+              "outcome_text": "Tahta tabanın altında bir kese altın ve yağlı bezlere sarılı kurutulmuş et paketi buluyorsun. Dorn fark ediyor ama gözünü kapatıyor; sığ geçitten sessizce karşı kıyıya geçiyorsun.",
               "stat_changes": {
                 "gold": 17
               },
@@ -807,11 +807,11 @@
           "response_dialogue": [
             {
               "speaker": "Dorn",
-              "text": "(defterine bir çentik atarak) Vergili yolcu. Dostluk demektir bu; ama dostluk da hesaplıdır."
+              "text": "(defterine bir çentik atarak) Vergili yolcu. Al şu tulumu, bir de kapı için eğri yazımdan bir not. Bakır halkamın adı geçer orada."
             },
             {
               "speaker": null,
-              "text": "Dorn tulumu uzatırken kulağındaki bakır halkayı bir kez çekiştiriyor: sanki bir söz veriyor."
+              "text": "Dorn kulağındaki bakır halkayı bir kez çekiştirip halatı çözüyor; birkaç sessiz kürekte seni karşı kıyıya bırakıyor."
             }
           ]
         },
@@ -895,7 +895,7 @@
         },
         {
           "speaker": null,
-          "text": "Bir kenarda yırtık bir battaniyeye sarılmış küçük bir kız çocuğu bakıyor. Gözleri Tilda'nın gözleri gibi yaşından büyük; içlerinde bir şeyin bitmiş olduğuna dair kuru bir kesinlik."
+          "text": "Kazanın dibinde yırtık bir battaniyeye sarılmış küçük bir çocuk sessizce ısınıyor. Birkaç adım ötede, çadırların kenarında ise on yaşlarında başka bir kız çocuğu oturmuş; gözlerini köprü yönüne giden yoldan hiç ayırmıyor. Yüzünde tanıdık bir inat var."
         }
       ],
       "choices": [
@@ -1071,17 +1071,17 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Erzak parçasını uzatıyorsun; kız çocuğu kemirmeden önce sana uzun uzun bakıyor."
+              "text": "Erzak parçasını kazan başındaki çocuğa uzatıyorsun; kemirmeden önce sana uzun uzun bakıyor."
             },
             {
-              "speaker": "Kız",
-              "text": "Annem 'yabancıdan alma' derdi. Ama annem artık söylemiyor."
+              "speaker": "Çocuk",
+              "text": "Halam 'yabancıdan alma' derdi. Ama artık kimse söylemiyor."
             }
           ]
         },
         {
           "id": "c05_garrik_kizi",
-          "text": "Kızı Garrik'in kızı olarak tanı; ona kurtardığın babayı anlat.",
+          "text": "Yola bakan kızı Garrik'in kızı olarak tanı; ona kurtardığın babayı anlat.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -1099,17 +1099,17 @@
           "response_dialogue": [
             {
               "speaker": "Garrik'in Kızı",
-              "text": "Babam... sağ mı? Sağ mı gerçekten?"
+              "text": "Babam... sağ mı? Gerçekten sağ mı? Adım Nera. Bunu al — saçlarımdan ördüğüm bileklikle şu mühürsüz pusulayı kapıdaki nöbetçiye göster; babamın köyünden olanlar seni tanır."
             },
             {
               "speaker": null,
-              "text": "Gözleri doluyor, ama ağlamıyor; ağlamak yorgunlara göre. Küçük elleriyle yırtık battaniyeyi sıkıca kavrıyor."
+              "text": "Gözleri doluyor ama ağlamıyor; avucuna küçük örgülü bilekliği, pusulayı ve kendi azığından yarım somun ekmekle bir tas suyu sıkıştırıyor."
             }
           ]
         },
         {
           "id": "c05_garrik_sakat_kiz",
-          "text": "Sakat kalmış Garrik'in kızına babasının sağ olduğunu söyle.",
+          "text": "Yola bakan Garrik'in kızına babasının sakat kaldığını ama yaşadığını söyle.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -1126,21 +1126,48 @@
           "response_dialogue": [
             {
               "speaker": "Garrik'in Kızı",
-              "text": "Sakat mı? Yürüyemese de... gelebilir, değil mi? Ben onu sırtımda taşırım."
+              "text": "Yürüyemiyor mu? Yine de yaşıyor... Ben onu sırtımda taşırım. Ama köprüde daha fazlasını yapabilirdin, değil mi?"
             },
             {
               "speaker": null,
-              "text": "Küçücük omuzlarında o söz, bir yük gibi değil, bir bayrak gibi duruyor."
+              "text": "Kızın sesinde hem minnet hem kırık bir sitem var; eline kuru bir parça ekmek tutuşturup yeniden köprü yoluna dönüyor."
+            }
+          ]
+        },
+        {
+          "id": "c05_garrik_surgun_kiz",
+          "text": "Yola bakan Garrik'in kızına babasının köye geri sürüldüğünü anlat.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": 6
+          },
+          "next_scene_id": "d2_s06_rehber_yuna",
+          "required_flags": [
+            "garrik_surgun"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "garrik_kizi_umit_etti"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": "Garrik'in Kızı",
+              "text": "Köye geri mi sürdüler? Kül Köyü'nde ne ekmek kaldı ne ilaç! Sağ diyorsun ama sürgün de yarım ölümdür."
+            },
+            {
+              "speaker": null,
+              "text": "Yüzü öfkeyle umut arasında sıkışıp kalıyor; yine de haber getirdiğin için başını bir kez eğip bir avuç kuru tahıl bırakıyor."
             }
           ]
         },
         {
           "id": "c05_garrik_oldu_kiz",
-          "text": "Garrik'in kızına babasının ölümünü yalan söylemeden anlat.",
+          "text": "Yola bakan Garrik'in kızına babasının ölümünü yalan söylemeden anlat.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
-            "health": -4
+            "health": -6
           },
           "next_scene_id": "d2_s06_rehber_yuna",
           "required_flags": [
@@ -1153,11 +1180,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Yalan söylemeden anlatıyorsun: köprü, kaptan, zarın sessizliği. Kızın yüzü taş gibi sertleşiyor."
+              "text": "Yalan söylemeden anlatıyorsun: köprü, kaptan, kan ve çamur. Kızın yüzü taş gibi kesiliyor; yerden kaptığı keskin bir taşı omzuna fırlatıyor."
             },
             {
               "speaker": "Garrik'in Kızı",
-              "text": "Öyle yapacağını biliyordum. Herkes giderken geriye dönmez."
+              "text": "Seyrettin mi? Köprüden herkes geçerken yalnızca o mu kaldı? Defol, git buradan!"
             }
           ]
         },
@@ -1337,7 +1364,7 @@
         },
         {
           "id": "c06_yuna_tut",
-          "text": "Yuna'yı rehber tut (15 altın): güvenli geçidi o bilir; seni Pell'in barikatını atlayan kestirmeden götürür.",
+          "text": "Yuna'yı rehber tut (15 altın).",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -1443,7 +1470,7 @@
           "response_dialogue": [
             {
               "speaker": "Yuna",
-              "text": "Kefe Rahibeleri mi? Üç gün önce iki kadın geçti: biri yaralıydı, biri sessizdi. Şapele doğru gittiler."
+              "text": "Kefe Rahibeleri mi? Geçen hafta iki kadın geçti: biri yaralıydı, biri sessizdi. Şapele doğru gittiler."
             },
             {
               "speaker": "Yuna",
@@ -1830,7 +1857,7 @@
       "day": 2,
       "title": "Yuna'nın Kestirmesi",
       "background_id": "batak_tahta_yol",
-      "character_id": null,
+      "character_id": "rehber_yuna",
       "audio_id": "amb_batak_sis",
       "is_ending": false,
       "ending_type": null,
@@ -1949,7 +1976,7 @@
               "set_flags": []
             },
             "26-33": {
-              "outcome_text": "Kulenin kovuğunda bir köylünün çıkını: on beş altın ve kuru et.",
+              "outcome_text": "Kulenin kovuğunda bir köylünün çıkını: on iki altın ve kuru et.",
               "stat_changes": {
                 "gold": 12
               },
@@ -1962,7 +1989,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Çanın içinde bir kese: yirmi beş altın ve gümüş bir tılsım. Yuna ilk kez gülümsüyor.",
+              "outcome_text": "Çanın içinde bir kese: yirmi altın ve gümüş bir tılsım. Yuna ilk kez gülümsüyor.",
               "stat_changes": {
                 "gold": 20
               },
@@ -2166,7 +2193,7 @@
         },
         {
           "speaker": "Dorn",
-          "text": "Ya da kenardan dolaşırsın. Üç gün sürer, ama kemiklerin kuru kalır."
+          "text": "Ya da kenardan dolaşırsın. Akşama kadar sürer, ama kemiklerin kuru kalır."
         },
         {
           "speaker": null,
@@ -2233,7 +2260,7 @@
           "response_dialogue": [
             {
               "speaker": "Dorn",
-              "text": "Üç gündür bu kayıkta. Konuşmaz, ücretini öder; her gece gözü karşı kıyıdaki kuleye. Bir kere ismini sordum: 'Henüz yok,' dedi."
+              "text": "Dünden beri bu kayıkta. Konuşmaz, ücretini öder; gözü hep karşı kıyıdaki kulede. Bir kere ismini sordum: 'Henüz yok,' dedi."
             },
             {
               "speaker": null,
@@ -2244,7 +2271,7 @@
         },
         {
           "id": "c09_kayik_bin",
-          "text": "Kayığa bin (12 altın): güvenli geçiş.",
+          "text": "Kayığa bin (12 altın).",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -2383,7 +2410,7 @@
         },
         {
           "id": "c09_dolas",
-          "text": "Kanalın kenarından dolaşarak güvenli ama yorucu yolu seç.",
+          "text": "Kanalın kenarından dolanarak yürümeye devam et.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -2492,7 +2519,7 @@
         },
         {
           "id": "c10_pazar_ambari",
-          "text": "Gece boyunca ambarın arkasından sızıp karantina mühürlü sandıkları kurcala.",
+          "text": "Sis ağırlaşırken ambarın arkasından sızıp karantina mühürlü sandıkları kurcala.",
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
@@ -2547,8 +2574,7 @@
               },
               "next_scene_id": "d2_s11_veba_evi",
               "set_flags": [
-                "pazar_ambari_soyuldu",
-                "pazar_takasi_yapildi"
+                "pazar_ambari_soyuldu"
               ],
               "grant_items": [
                 "panzehir"
@@ -2629,7 +2655,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Hastalık sana bulaşıyor; gece boyunca titreyerek yürüyorsun.",
+              "outcome_text": "Hastalık sana bulaşıyor; yol boyunca titreyerek yürüyorsun.",
               "stat_changes": {
                 "health": -24,
                 "hunger": -6,
@@ -2824,9 +2850,7 @@
           "text": "Rahibeye Sevra'yı ve Kefe Rahibeleri'ni sor.",
           "requires_dice": false,
           "dice_outcomes": null,
-          "stat_changes": {
-            "thirst": 6
-          },
+          "stat_changes": {},
           "next_scene_id": "d2_s12_gece_kulubesi",
           "required_flags": [
             "sevra_hikayesini_dinledi"
@@ -2866,7 +2890,7 @@
     {
       "id": "d2_s12_gece_kulubesi",
       "day": 2,
-      "title": "Bataklık Gecesi",
+      "title": "Bataklık Kulübesi",
       "background_id": "batak_gece_kulubesi",
       "character_id": null,
       "audio_id": "amb_gece_batak",
@@ -2876,7 +2900,7 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Gece, sis koyulaşıyor. Kazıklar üstünde terk edilmiş bir avcı kulübesi buluyorsun: tavan eğri, ocağın külü ıslak, ama duvarları var. Dışarıda su, yutkunur gibi sesler çıkarıyor; her yutkunuşun ardından uzak bir çan bir kez çalıyor."
+          "text": "İkindi ışığı ağırlaşan sisin altında boğuluyor; gökyüzü kurşun rengine dönüyor. Kazıklar üstünde terk edilmiş bir avcı kulübesi buluyorsun: tavan eğri, ocağın külü ıslak, ama duvarları rüzgârı kesiyor. Dışarıda su, yutkunur gibi sesler çıkarıyor; her yutkunuşun ardından uzak bir çan bir kez çalıyor."
         },
         {
           "speaker": null,
@@ -2884,7 +2908,7 @@
         },
         {
           "speaker": "Kendi Sesin",
-          "text": "Uyuma. Uyursan ben içeri girerim. Ama uyumazsan yarın yürüyemezsin. Seç."
+          "text": "Gözünü yumma. Yumarsan ben içeri girerim. Ama soluklanmazsan kapıya varamazsın. Seç."
         },
         {
           "speaker": null,
@@ -2894,11 +2918,11 @@
       "choices": [
         {
           "id": "c12_uyu",
-          "text": "Ocağı yak ve uyumaya çalış.",
+          "text": "Ocağı yak ve kısa bir süre dinlenmeye çalış.",
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Rüyanda aynı ayak sesleri sana ad takıyor; uyandığında ağzında kan tadı var.",
+              "outcome_text": "Gözün daldığı an aynı ayak sesleri sana ad takıyor; sıçrayarak uyandığında ağzında kan tadı var.",
               "stat_changes": {
                 "health": -16,
                 "hunger": -5,
@@ -2910,7 +2934,7 @@
               ]
             },
             "7-15": {
-              "outcome_text": "Rahatsız, bölünmüş bir uyku; hiç dinlenmeden kalkıyorsun.",
+              "outcome_text": "Rahatsız, bölünmüş bir kestirme; hiç dinlenmeden kalkıp yola düşüyorsun.",
               "stat_changes": {
                 "health": -4
               },
@@ -2918,7 +2942,7 @@
               "set_flags": []
             },
             "16-25": {
-              "outcome_text": "Kısa ama derin bir uyku; sabaha biraz dinç çıkıyorsun.",
+              "outcome_text": "Kısa ama derin bir dinlenme; sis hâlâ ağır ama dizlerin biraz güç topluyor.",
               "stat_changes": {
                 "health": 6
               },
@@ -2928,7 +2952,7 @@
               ]
             },
             "26-33": {
-              "outcome_text": "Rüyanda kulübenin bir köşesinde seni izleyen çatlak yüzlü kadın var; ona selam veriyorsun.",
+              "outcome_text": "Gözün daldığı o kısa anda kulübenin köşesinde seni izleyen çatlak yüzlü kadın beliriyor; ona selam verip dinç kalkıyorsun.",
               "stat_changes": {
                 "health": 10
               },
@@ -2939,7 +2963,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Rüyada kule anahtarını elinde buluyorsun; uyandığında avucunda soğuk bir demir izi.",
+              "outcome_text": "Kısa düşünde kule anahtarını elinde buluyorsun; gözünü açtığında avucunda soğuk bir demir izi kalmış.",
               "stat_changes": {
                 "health": 12,
                 "fate_tokens": 1
@@ -3069,7 +3093,7 @@
             },
             {
               "speaker": null,
-              "text": "Gece boyunca nefesinin ritmini onunkine uydurmamaya çalışıyorsun."
+              "text": "Dakikalar boyunca nefesinin ritmini onunkine uydurmamaya çalışıyorsun; sesler nihayet sazlıklara çekilince yola koyuluyorsun."
             }
           ]
         }
@@ -3088,7 +3112,7 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Sabah, bataklığın sonunda uzun bir taş yol beliriyor. Sağ ve sol tarafta ahşap iskeleler yükseliyor; iskelelerin üstünde yüzlerce çıplak kazık, her birinin ucunda bir kafatası. Karantina kapısına giden son hattın sınırları bunlar."
+          "text": "Sis aralanırken bataklığın sonunda uzun bir taş yol beliriyor; güneş kalın bulutların ardında alçalmış. Sağ ve sol tarafta ahşap iskeleler yükseliyor; iskelelerin üstünde yüzlerce çıplak kazık, her birinin ucunda bir kafatası. Karantina kapısına giden son hattın sınırları bunlar."
         },
         {
           "speaker": null,
@@ -3226,7 +3250,7 @@
         },
         {
           "id": "c13_garrik_mektup",
-          "text": "Garrik'in kızının sana verdiği haberi kapı nöbetçisine ilet.",
+          "text": "Garrik'in kızının sana verdiği bilekliği ve haberi kapı nöbetçisine ilet.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -3243,11 +3267,11 @@
           "response_dialogue": [
             {
               "speaker": "Nöbetçi",
-              "text": "Garrik'in kızından mı? Garrik'i hatırlarım; köprüde zarın sesini herkes duydu."
+              "text": "Garrik'in kızı Nera'dan mı? Garrik'i hatırlarım; köprüden sağ çıkmasına hepimiz şaştık. Bu bilekliği boşuna vermez."
             },
             {
               "speaker": null,
-              "text": "Nöbetçi mührünü bir an alnına değdirip kuyruğa yer açıyor: köprüdeki o gün, kapıdan da geçmiş."
+              "text": "Nöbetçi mührünü bir an alnına değdirip kuyrukta sana yer açıyor: köprüdeki o karar, bu kapıdan da geçmiş."
             }
           ]
         },
@@ -3268,7 +3292,7 @@
           "response_dialogue": [
             {
               "speaker": "Yuna",
-              "text": "(hatıra) Kapıda adını verme; yalnızca sırayı. Orwen insanı yüzünden değil, bıraktığı şeyden tartar."
+              "text": "(hatıra) Kapılarda adını verme; Karantina'da yalnızca sırayı, Kervan Kavşağı'nda yalnızca bir sözü: 'Kefe geçti.' Orwen insanı yüzünden değil, bıraktığı şeyden tartar."
             },
             {
               "speaker": null,
@@ -3278,7 +3302,7 @@
         },
         {
           "id": "c13_dorn_notu",
-          "text": "Dorn'un bıraktığı notu aç: 'Kapı yalnızca sırayı bilene açılır.'",
+          "text": "Dorn'un iskelede verdiği mühürlü notu aç.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
@@ -3293,11 +3317,11 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Notu açıyorsun: 'Kapı yalnızca sırayı bilene açılır. Sırayı kimse bilmez; ama herkes bilmediğini bilmez.'"
+              "text": "Dorn'un iskelede verdiği katlı kâğıdı açıyorsun: 'Kapı yalnızca sırayı bilene açılır. Sırayı kimse bilmez; ama herkes bilmediğini bilmez.'"
             },
             {
               "speaker": null,
-              "text": "Dorn'un el yazısı, kancası gibi eğri; ama son kelimenin altına küçük bir terazi çizmiş."
+              "text": "Dorn'un el yazısı, kancası gibi eğri; son kelimenin altına bakır halkasının izini ve küçük bir terazi çizmiş."
             }
           ]
         },
@@ -3423,7 +3447,7 @@
         },
         {
           "id": "c14_lagim_bilen",
-          "text": "Dorn'un tarif ettiği lağım ağzını bul: soldan üçüncü çubuğu gevşet, Kefe taşını çevir ve Orwen'in tartısını atla.",
+          "text": "Dorn'un tarif ettiği lağım ağzını bul; soldan üçüncü çubuğu gevşet ve Kefe taşını çevir.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
@@ -3516,7 +3540,7 @@
           "response_dialogue": [
             {
               "speaker": "Orwen",
-              "text": "Garrik... Evet. Kızının adı dosyamda. Köprüden sürülen adamın kızı. Bir şey diyorsun ve doğru. Geç."
+              "text": "Garrik... Evet. Köprü karakolundan kurtarılan çiftçinin kızı. Adı dosyamda. Haber doğru; geç."
             },
             {
               "speaker": null,
@@ -3609,7 +3633,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Orwen yüzünü eğiyor: 'Yalan.' Tartı yana yatıyor; iki nöbetçi seni yere yıkıp ceza kemiğini boynuna asıyor.",
+              "outcome_text": "Orwen yüzünü eğiyor: 'Yalan.' Tartı yana yatıyor; iki nöbetçi seni yere yıkıp boynuna ceza kemiğini asıyor ve ötekilerle birlikte kapı ardındaki bekleme avlusuna fırlatıyor.",
               "stat_changes": {
                 "health": -20,
                 "gold": -8
@@ -3673,7 +3697,7 @@
         },
         {
           "id": "c14_gizli_gecit",
-          "text": "Kuyruğun kenarındaki taş lağımdan gizlice sız ve Orwen'in tartısını atla.",
+          "text": "Kuyruğun kenarındaki taş lağımdan gizlice sızmayı dene.",
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
@@ -3765,11 +3789,11 @@
           "response_dialogue": [
             {
               "speaker": "Bitkin Yolcu",
-              "text": "Su... Allah razı olsun. Nöbet değişimi geceyarısı; yirmi nefes boyunca kapıda kimse durmuyor."
+              "text": "Su... Minnettarım. Nöbet değişimi gong vurduğunda; yirmi nefes boyunca kapıda kimse durmuyor."
             },
             {
               "speaker": null,
-              "text": "Yolcunun gösterdiği boşlukta, nöbetçiler birbirine selam verirken iskele direğinin arkasından kapıdan sızıp avluya geçiyorsun."
+              "text": "Yolcunun gösterdiği boşlukta, gong çalıp nöbetçiler yer değiştirirken iskele direğinin arkasından kapıdan sızıp avluya geçiyorsun."
             }
           ]
         },
@@ -3794,7 +3818,7 @@
             },
             {
               "speaker": null,
-              "text": "Gong bir kez daha çalıyor: yirmi kişiden biri içeri alınıyor. Sıra, bir adım daha yaklaşıyor."
+              "text": "Uzun bekleyişin ardından gong senin için çalıyor; yorgun ve susuz hâlde demir dişli kanadın altından geçip bekleme avlusuna çıkıyorsun."
             }
           ]
         }
@@ -3868,7 +3892,7 @@
               "set_flags": []
             },
             "16-25": {
-              "outcome_text": "Çürümüş bir çuvalda birkaç sikke: on altın.",
+              "outcome_text": "Çürümüş bir çuvalda birkaç sikke: sekiz altın.",
               "stat_changes": {
                 "gold": 8
               },
@@ -3876,7 +3900,7 @@
               "set_flags": []
             },
             "26-33": {
-              "outcome_text": "Kefe işaretli bir sandık: on beş altın ve bez sarılı bir merhem.",
+              "outcome_text": "Kefe işaretli bir sandık: on iki altın ve bez sarılı bir merhem.",
               "stat_changes": {
                 "gold": 12
               },
@@ -3887,7 +3911,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Kefe'nin sakladığı çıkın: yirmi beş altın ve mühürlü bir panzehir şişesi.",
+              "outcome_text": "Kefe'nin sakladığı çıkın: yirmi altın ve mühürlü bir panzehir şişesi.",
               "stat_changes": {
                 "gold": 20
               },
@@ -3946,7 +3970,7 @@
               "set_flags": []
             },
             "34-36": {
-              "outcome_text": "Kafesin arkasına bırakılmış bir kese ve dolu bir tulum: on beş altın ve su matarası.",
+              "outcome_text": "Kafesin arkasına bırakılmış bir kese ve dolu bir tulum: on iki altın ve su matarası.",
               "stat_changes": {
                 "gold": 12
               },
@@ -4003,10 +4027,32 @@
         },
         {
           "speaker": null,
-          "text": "Duvardaki ilanın en altında el yazısıyla bir uyarı: 'Ana yol veba arabalarıyla kapalı. Kervan Kavşağı'na yalnızca eski bataklık geçidi gider. Batık Şapel'in gölgesinden kaçının.'"
+          "text": "Duvardaki ilanın en altında el yazısıyla bir uyarı: 'Ana yol veba arabalarıyla kapalı. Kervan Kavşağı'na yalnızca eski bataklık geçidi gider. Batık Şapel'in gölgesinden kaçının.' Akşamüstü rüzgârı avlunun taşlarında kül savuruyor; buradan sonrası karanlık su."
         }
       ],
       "choices": [
+        {
+          "id": "c15_hemsire_sor",
+          "text": "Bandajlı hemşireye Batık Şapel'i ve kapalı ana yolu sor.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d2_s16_derin_bataklik",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Hemşire",
+              "text": "Ana yolu üç gün önce kendi elleriyle kapattılar; veba arabaları bile geçemiyor. Herkes derin bataklığa itiliyor."
+            },
+            {
+              "speaker": "Hemşire",
+              "text": "Şapel bekçisi İlse hâlâ oradaysa şanslısın. Ama bu akşam kül cüppeli adamlar geçidin ağzında görüldü; karanlık çökmeden çatı altına gir."
+            }
+          ],
+          "stay_in_scene": true
+        },
         {
           "id": "c15_su",
           "text": "Revir fıçısından su al (10 altın).",
@@ -4083,7 +4129,7 @@
         },
         {
           "id": "c15_deri_heybe",
-          "text": "Leşçi kadından sağlam bir Deri Heybe al (15 altın): çanta 6 slota çıkar.",
+          "text": "Leşçi kadından sağlam bir Deri Heybe al (15 altın).",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -4101,7 +4147,7 @@
         },
         {
           "id": "c15_deri_yelek",
-          "text": "Leşçi kadından Deri Yelek al (18 altın): çatışma/tuzak hasarı -2.",
+          "text": "Leşçi kadından Deri Yelek al (18 altın).",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -4594,11 +4640,11 @@
           "response_dialogue": [
             {
               "speaker": "İlse",
-              "text": "Ağlarımı topladın, ben de çorbamı ısıttım. Bu şehrin tek adil takası."
+              "text": "Ağlarımı topladın, ben de çorbamı ısıttım. Bu bataklığın tek adil takası. Kuşağımdan şu Kefe düğümlü şeridi de al; şehirde Kefe'yi bilen hancılar kapıyı açar."
             },
             {
               "speaker": null,
-              "text": "İlse çorbayı eski bir kemik kaseye boşaltıp sana uzatıyor; buharın içinde balık ve kekik kokusu var."
+              "text": "İlse çorbayı eski bir kemik kâseye boşaltıp sana uzatıyor; buharın içinde balık ve kekik kokusu var."
             }
           ]
         },
@@ -4640,11 +4686,11 @@
           "response_dialogue": [
             {
               "speaker": "İlse",
-              "text": "Sevra! Kızım gibiydi. Kemik tespih... evet, aynısı. Gel, otur; kardeşinden haber var mı?"
+              "text": "Sevra! Kızım gibiydi. Kemik tespih... evet, aynısı. Nefin içindeki sunağın dibinde küçük bir oyuk vardır; paslı demir mahzen anahtarını orada saklarım. Lazım olacak."
             },
             {
               "speaker": null,
-              "text": "İlse'nin elleri bir an titriyor; sonra bıçağını bırakıp seni ocağın başına çekiyor."
+              "text": "İlse'nin elleri bir an titriyor; sonra bıçağını bırakıp seni sıcak çorba kâsesinin başına çekiyor."
             }
           ]
         },
@@ -4668,7 +4714,7 @@
           "response_dialogue": [
             {
               "speaker": "İlse",
-              "text": "Kefe'nin izi mi? Bu şapel onun ilk durağıydı. Tavan arasında hâlâ bir yatakları var."
+              "text": "Kefe'nin izi mi? Bu şapel onların ilk durağıydı. Aşağı inersen sunağın dibindeki oyuğa elini sok; mahzen kapağının gizli demir anahtarı oradadır."
             },
             {
               "speaker": null,
@@ -4723,7 +4769,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Pencerenin altında bir çuval iskele bulup erzaktan çalmadan geçiyorsun; İlse fark ettiği halde ses çıkarmıyor.",
+              "outcome_text": "Pencerenin altında ıslak bir çuvalda kuru balık ve peksimet buluyorsun; birkaçını alıp sessizce içeri süzülüyorsun, İlse fark ettiği halde ses çıkarmıyor.",
               "stat_changes": {
                 "hunger": 12
               },
@@ -4743,7 +4789,7 @@
         },
         {
           "id": "c17_ilse_dinle",
-          "text": "İlse'yle sohbet et; şapelin geçmişini sor.",
+          "text": "İlse'yle sohbet et; şapelin geçmişini ve bataklık sınırındaki sisle mavi fenerleri sor.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -4758,11 +4804,11 @@
           "response_dialogue": [
             {
               "speaker": "İlse",
-              "text": "Şapel eskiden bataklıkta değildi, yolcu. Su yükseldi, çünkü insanlar ağladı. Taş gözyaşına dayanamaz."
+              "text": "Üç hafta önce Taş'taki çatlak büyüyünce sis nehirden kabarıp köylere aktı; rüyalar da onunla geldi. Bu şapel o günden beri suların ortasında nöbet tutuyor."
             },
             {
               "speaker": "İlse",
-              "text": "Her gün çanı bir kez çalarım, biri duyduğunu söylesin diye. Henüz kimse söylemedi."
+              "text": "Kıyıdaki mavi fenerleri biz Kefe'nin dostları asarız; zarı taşıyanları Kül Müritleri'nden saklayıp buraya çekmek için. Her gün çanı bir kez çalarım, biri duyduğunu söylesin diye."
             }
           ],
           "stay_in_scene": true
@@ -4804,7 +4850,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Sunağın taşı yerinden kayıp ayağını eziyor; soğuk suya yığılıyorsun.",
+              "outcome_text": "Sunağın taşı yerinden kayıp ayağını eziyor; kırılan taşın ağırlığıyla mahzen kapağının kilidi de parçalanıyor ve soğuk karanlığa yuvarlanıyorsun.",
               "stat_changes": {
                 "health": -18,
                 "thirst": 3
@@ -4815,7 +4861,7 @@
               ]
             },
             "7-15": {
-              "outcome_text": "Hiçbir şey bulamıyorsun; yalnızca mumların acı dumanı gözlerini yakıyor.",
+              "outcome_text": "Mumların acı dumanı gözlerini yakıyor; ama taşın kenarındaki paslı mandalı itince kapak aralanıyor ve aşağı iniyorsun.",
               "stat_changes": {
                 "health": -4,
                 "thirst": -3
@@ -4824,7 +4870,7 @@
               "set_flags": []
             },
             "16-25": {
-              "outcome_text": "Otuz altıncı kuyunun içinde taze kemik tozu: biri yakın zamanda buraya bakmış.",
+              "outcome_text": "Otuz altıncı kuyunun içinde taze kemik tozu var: biri yakın zamanda buraya bakmış. Kuyunun altındaki gizli mandal kapağı aralayınca mahzene iniyorsun.",
               "stat_changes": {},
               "next_scene_id": "d2_s19_sapel_mahzeni",
               "set_flags": [
@@ -4832,7 +4878,7 @@
               ]
             },
             "26-33": {
-              "outcome_text": "Mum kuyularının birinde gizli bir tuz keseciği, kuru ekmek ve bir kese altın buluyorsun.",
+              "outcome_text": "Mum kuyularının birinde gizli bir tuz keseciği, kuru ekmek ve bir kese altın buluyorsun; keseyi çekerken kapağın mandalı çözülüyor ve mahzene iniyorsun.",
               "stat_changes": {
                 "hunger": 10,
                 "gold": 12
@@ -5039,7 +5085,7 @@
         },
         {
           "id": "c18_run_oku",
-          "text": "Kaderin Nabzı: sunağın kemik tozu rünlerinin yanında nabzını dinle; mumların sönme ritmini nabzınla say, ritim sırayı fısıldar.",
+          "text": "Kaderin Nabzı: sunağın kemik tozu rünlerinin yanında nabzını dinle ve mumların ritmini say.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -5052,6 +5098,16 @@
           "set_flags": [],
           "required_skills": [
             "irfan_kaderin_nabzi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Rünlerin soğuk çizgisinde nabzın mum kuyularının sırasıyla örtüşüyor; otuz altıncı vuruşta kapağın altındaki gizli sürgü sessizce açılıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Soğuk rüzgâr yüzüne vururken taş merdivenden mahzene iniyorsun."
+            }
           ]
         }
       ]
@@ -5073,7 +5129,7 @@
         },
         {
           "speaker": null,
-          "text": "Defterin kapağında bir terazi. İlk sayfa otuz beş adla dolu, her ismin yanında bir tarih ve tek bir kelime: 'yedinci'. Hepsi zarı taşımış, hepsi yedinci günde bir şey olmuş."
+          "text": "Defterin kapağında bir terazi. Üç yüz yıllık bir Kefe kopyası; çok daha eski taş kayıtlardan aktarılmış otuz beş adla dolu, her ismin arasında kırk yıl ve yanında tek bir kelime: 'yedinci'. Hepsi zarı taşımış, hepsi yedinci günde bir şey olmuş."
         },
         {
           "speaker": null,
@@ -5091,13 +5147,13 @@
       "choices": [
         {
           "id": "c19_defteri_oku",
-          "text": "Defterin son sayfasındaki cümleyi oku.",
+          "text": "Kemik tozlu sayfaları çevirip son sayfadaki kehaneti oku.",
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Satırları okurken gözlerin kanıyor; harfler gözlerinin içinde yanıyor. Defteri yere atıp çığlık atıyorsun.",
+              "outcome_text": "Satırları okurken kemik tozu gözlerini yakıyor; harfler bulanıp ateş gibi sızlıyor. Yukarıda şapel çanı tehditkâr biçimde inliyor; defteri kapatıp kaçıyorsun.",
               "stat_changes": {
-                "health": -20
+                "health": -16
               },
               "next_scene_id": "d2_s20_sapel_gecesi",
               "set_flags": [
@@ -5105,9 +5161,9 @@
               ]
             },
             "7-15": {
-              "outcome_text": "Satırlar bulanıklaşıyor; yalnızca 'yedinci gün' ve 'kapı' kelimelerini seçebiliyorsun.",
+              "outcome_text": "Satırlar gözünün önünde dağılıyor; nefesin daralırken yalnızca 'yedinci gün' ve 'kapı' sözlerini seçebiliyorsun.",
               "stat_changes": {
-                "health": -4
+                "health": -2
               },
               "next_scene_id": "d2_s20_sapel_gecesi",
               "set_flags": [
@@ -5115,7 +5171,7 @@
               ]
             },
             "16-25": {
-              "outcome_text": "Cümle: 'Zarı taşıyan, yedinci günde ya kapıyı açar ya kapı olur.'",
+              "outcome_text": "Gözlerin yanarken satır netleşiyor: 'Zarı taşıyan, yedinci günde ya kapıyı açar ya kapı olur.' Sayfa kenarında solgun bir not: 'Ormanın kıyısında ad kazınır.' Yukarıdan ağır ayak seslerinin yaklaştığını hissediyorsun.",
               "stat_changes": {},
               "next_scene_id": "d2_s20_sapel_gecesi",
               "set_flags": [
@@ -5124,7 +5180,7 @@
               ]
             },
             "26-33": {
-              "outcome_text": "Cümlenin altında bir ikinci satır beliriyor: 'Aramızdaki son dönen, ben değil.'",
+              "outcome_text": "'Zarı taşıyan, yedinci günde ya kapıyı açar ya kapı olur.' Altında ikinci bir satır beliriyor: 'Aramızdaki son dönen, ben değil.' Kenarda 'ormanın kıyısında' notu parlıyor; defter seni ağır bir yükle bırakıyor.",
               "stat_changes": {
                 "fate_tokens": 1
               },
@@ -5136,7 +5192,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Defter ellerinde ısınıp sana boşluğa adını yazdırıyor; yazdığın isim kanıyor ve kendi yazın gibi görünüyor.",
+              "outcome_text": "'Zarı taşıyan, yedinci günde ya kapıyı açar ya kapı olur.' Defter ellerinde ısınıyor; boş otuz altıncı satırın altında 'ormanın kıyısında' ibaresi ve kendi el yazına benzeyen kanlı bir iz beliriyor.",
               "stat_changes": {
                 "fate_tokens": 1,
                 "health": 6
@@ -5149,7 +5205,10 @@
               ]
             }
           },
-          "stat_changes": {},
+          "stat_changes": {
+            "health": -4,
+            "thirst": -4
+          },
           "next_scene_id": null,
           "required_flags": [],
           "required_gold": 0,
@@ -5158,11 +5217,12 @@
         },
         {
           "id": "c19_sevra_sayfasi",
-          "text": "Otuz altıncı Yolcu'nun sayfasını Sevra'nın anlattıklarına göre ara.",
+          "text": "Defterin son yıllara ait ek yapraklarında Sevra'nın kız kardeşinin kaydını ara.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
-            "thirst": -2
+            "health": -3,
+            "thirst": -3
           },
           "next_scene_id": "d2_s20_sapel_gecesi",
           "required_flags": [
@@ -5171,16 +5231,17 @@
           "required_gold": 0,
           "set_flags": [
             "sevra_kardesi_sayfasi_bulundu",
-            "defter_okundu"
+            "defter_okundu",
+            "yedinci_gun_kapisi"
           ],
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Defterin ortasında kıvrılmış bir sayfa: 'Kız kardeşim... yedinci günde kapı olmayı seçti.' El yazısı Sevra'nın tespihindeki harflere benziyor."
+              "text": "Otuz altıncı satır hâlâ boş; ama arka yapraklarda yedi yıl öncesine düşülmüş kıvrık bir ek sayfa buluyorsun: 'Kız kardeşim... Taş'a adandı. Otuz altıncı satır onun değildi; o satır hâlâ başkasının kanını bekliyor.'"
             },
             {
               "speaker": null,
-              "text": "Sayfanın kenarında kurumuş tek bir damla var: bir gözyaşı ya da bir mühür."
+              "text": "Altında aynı kehanet kazılı: 'Zarı taşıyan, yedinci günde ya kapıyı açar ya kapı olur.' Kenarda 'ormanın kıyısında' notu ve kurumuş tek bir damla var; bir gözyaşı ya da bir mühür."
             }
           ],
           "stay_in_scene": true
@@ -5191,7 +5252,8 @@
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
-            "thirst": -2
+            "health": -3,
+            "thirst": -3
           },
           "next_scene_id": "d2_s20_sapel_gecesi",
           "required_flags": [
@@ -5200,19 +5262,51 @@
           "required_gold": 0,
           "set_flags": [
             "gunluk_defter_eslesti",
+            "defter_okundu",
+            "yedinci_gun_kapisi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kule günlüğünü defterin yanına koyuyorsun. İki yazı birbirine uyuyor: aynı elden, farklı zamanlardan. Kenarda aynı kehanet duruyor: 'Zarı taşıyan, yedinci günde ya kapıyı açar ya kapı olur.'"
+            },
+            {
+              "speaker": null,
+              "text": "İki sayfanın da köşesinde 'ormanın kıyısında' ibaresi ve sol kefesi boş küçük bir terazi çizilmiş."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c19_defteri_yavas",
+          "text": "Mumu dibine kadar yak; defteri acele etmeden, satır satır baştan sona oku.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": -6,
+            "thirst": -10,
+            "health": -4
+          },
+          "next_scene_id": "d2_s20_sapel_gecesi",
+          "required_flags": [],
+          "required_gold": 0,
+          "set_flags": [
+            "defter_okundu",
+            "yedinci_gun_kapisi"
+          ],
+          "forbidden_flags": [
             "defter_okundu"
           ],
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Kule günlüğünü defterin yanına koyuyorsun. İki yazı birbirine uyuyor: aynı elden, farklı yüzyıllarda."
+              "text": "Saatler geçiyor; mum eriyip taşa yapışıyor, boğazın kuruyor, gözlerin yanıyor. Ama son sayfaya varıyorsun."
             },
             {
               "speaker": null,
-              "text": "Sayfaların kenarlarında aynı küçük terazi; her ikisinde de terazinin sol kefesi boş."
+              "text": "Kemik tozunun altından solgun bir satır beliriyor: 'Zarı taşıyan yedinci günde ya kapıyı açar ya kapı olur.'"
             }
-          ],
-          "stay_in_scene": true
+          ]
         },
         {
           "id": "c19_sise_al",
@@ -5277,7 +5371,7 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Gece, çatı odasında. Burası şapelin tek kuru yeri: eğri bir kiriş, bir köşede yosunlu bir yatak, ocağı olmayan ama sıcak bir kor tavası. İlse balık çorbasını ısıtıyor; ışığı yüzündeki çizgileri daha da derinleştiriyor."
+          "text": "Gece çöküyor; şapelin tek kuru yeri olan çatı odasındasın. Eğri bir kiriş, köşede yosunlu bir yatak, ocağı olmayan ama sıcak bir kor tavası. İlse balık çorbasını ısıtıyor; ışığı yüzündeki çizgileri daha da derinleştiriyor."
         },
         {
           "speaker": "Bekçi İlse",
@@ -5354,7 +5448,7 @@
             },
             {
               "speaker": "Bekçi İlse",
-              "text": "Tespihini sayarken kardeşinin adını fısıldıyordu. Adı bana söylemedi; ama sayıyı biliyorum: otuz altı."
+              "text": "Tespihini sayarken yedi yıl önce Taş'a yitirdiği kız kardeşinin adını fısıldıyordu. 'Otuz altıncı satır hâlâ boş,' demişti bir gece, 'o boşluk bambaşka birinin kanını bekliyor.'"
             }
           ],
           "stay_in_scene": true
@@ -5552,15 +5646,15 @@
         },
         {
           "speaker": "Vesk",
-          "text": "Yolcu. Üç gündür seni gözetliyoruz. Kader Zarı'nı taşıyorsun; yirmi yıldır aradığımız zar. Ver, kimsenin canı yanmaz."
+          "text": "Yolcu. Dünden beri seni gözetliyoruz. Kader Zarı'nı taşıyorsun; yirmi yıldır aradığımız zar. Ver, kimsenin canı yanmaz."
         },
         {
           "speaker": "Vesk",
-          "text": "Kader Zarı yalnızca bir kişiye ait değildir. Taş'a aittir. Bizler taşın hizmetkârlarıyız. Zarı bize ver; sana bir yol açalım."
+          "text": "Başrahip'in emri kesin: Kader Zarı bir kişiye değil, Taş'a aittir. Ölü bir taşıyıcı işimize yaramaz; zarı da seni de diri istiyoruz. Bize ver, sana yol açalım."
         },
         {
           "speaker": null,
-          "text": "Arkalarındaki iki figür kemik uçlu mızraklarını doğrultuyor. Çan, tek bir vuruşla sessizleşiyor. Su, nefesini tutuyor."
+          "text": "Arkalarındaki iki figür kemik uçlu mızraklarını doğrultuyor. Çan, tek bir vuruşla sessizleşiyor. İçinde soğuk bir soru büyüyor: Kül Müritleri zarı sahiden dünyayı onarmak için mi istiyor, yoksa Başrahip'in gizlediği başka bir hesap mı var?"
         },
         {
           "speaker": null,
@@ -5603,11 +5697,11 @@
           "response_dialogue": [
             {
               "speaker": "Vesk",
-              "text": "Kardeşim yedinci günde yok oldu. Taş onu çağırdı; o gitti. Ben de kefenin öbür ucunu aramaya başladım."
+              "text": "Kardeşim yirmi yıl önce zarı Müritlerden çalmaya kalktı; yedinci günde Taş'ın önünde yok oldu. Ben de o günden beri kefenin öbür ucunu arıyorum."
             },
             {
               "speaker": null,
-              "text": "Vesk'in sesi ilk kez titriyor; kapüşonun altında bir an yalnız bir adam konuşuyor."
+              "text": "Vesk'in sesi ilk kez titriyor; kapüşonun altında bir an yalnız bir adam konuşuyor. Kardeşini yutan Taş'a neden hâlâ hizmet ettiği karanlıkta asılı kalıyor."
             }
           ],
           "stay_in_scene": true
@@ -5668,7 +5762,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Ellerinde mızrağı tutamıyorsun; bir müridin sapıyla başına vuruluyorsun.",
+              "outcome_text": "Ellerinde mızrağı tutamıyorsun; bir müridin sapıyla başına vuruluyorsun. Yerde kıpırdayamazken Vesk avucuna soğuk kül grisi bir terazi damgası bastırıp çekiliyor.",
               "stat_changes": {
                 "health": -26
               },
@@ -5810,7 +5904,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Vesk zarı kapıp kaçıyor; yarım saat sonra geri dönüp yüzüne atıyor. 'Sahte,' diyor. Bedelini yüzünde hissediyorsun.",
+              "outcome_text": "Vesk zarı elinden kapıyor; ama zar onun avucunda buz kesip çatlak yüzünü gizliyor, sıradan ölü bir kemik gibi sönük kalıyor. Vesk yüzüne sert bir darbe indirip zarı çamura fırlatıyor: 'Sahte. Boşuna zamanımı çaldın.'",
               "stat_changes": {
                 "health": -18,
                 "gold": -6
@@ -5832,16 +5926,17 @@
               ]
             },
             "16-25": {
-              "outcome_text": "Vesk sana bir kül damgası bırakıp çekiliyor: 'Yedinci günde tekrar.'",
+              "outcome_text": "Vesk avucuna soğuk kül grisi bir terazi damgası bastırıyor, sonra tereddütle cebinden bir kemik zar parçası çıkarıp eline bırakıyor: 'Kül Damgası kapıları açar ama izimizi de taşır. Bunu da al; birinin taşıması gerek. Yedinci günde tekrar.'",
               "stat_changes": {},
               "next_scene_id": "d2_s22_pusudan_sonra",
               "set_flags": [
                 "vesk_zari_gordu",
-                "kul_damgasi_alindi"
+                "kul_damgasi_alindi",
+                "murit_kemik_parcasi"
               ]
             },
             "26-33": {
-              "outcome_text": "Vesk bir kemik zar parçasını çıkarıp sana veriyor: 'Biri bizden önce buraya geldi.'",
+              "outcome_text": "Vesk avucuna kül grisi terazi damgasını basarken cebinden bir kemik zar parçası çıkarıp eline bırakıyor: 'Biri bizden önce buraya geldi.'",
               "stat_changes": {
                 "fate_tokens": 1
               },
@@ -5853,7 +5948,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Vesk, zarın çatlak yüzünü görünce dizlerinin üstüne çöküyor: 'Kardeşim, geldin.' Müritler eğilir. Vesk, sana ağır bir kese ve bir kemik parçası uzatıyor.",
+              "outcome_text": "Vesk, zarın çatlak yüzünü görünce dizlerinin üstüne çöküyor: 'Kardeşim, geldin.' Müritler eğiliyor. Vesk avucuna saygıyla kül grisi terazi damgasını basıp ağır bir kese ile kırık bir kemik parçası uzatıyor.",
               "stat_changes": {
                 "fate_tokens": 1,
                 "health": 8,
@@ -5863,6 +5958,7 @@
               "set_flags": [
                 "vesk_zari_gordu",
                 "kul_damgasi_alindi",
+                "murit_kemik_parcasi",
                 "muritler_egildi"
               ]
             }
@@ -5876,7 +5972,7 @@
         },
         {
           "id": "c21_sahte_zar",
-          "text": "Borga'nın kemik zar ipucunu kullan; çantadaki kemik parçasını sahte zar diye ver.",
+          "text": "Borga'nın tezgâh altından verdiği kesedeki yontulmuş kemik parçasını sahte zar diye Vesk'e uzat.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -5894,15 +5990,15 @@
           "response_dialogue": [
             {
               "speaker": null,
-              "text": "Sahte zarı uzatırken parmaklarının titremesini bastırıyorsun. Vesk onu avucunda çeviriyor."
+              "text": "Borga'nın bez kesesinden çıkardığın yontulmuş kemiği uzatırken parmaklarının titremesini bastırıyorsun. Vesk onu avucunda çeviriyor."
             },
             {
               "speaker": "Vesk",
-              "text": "(kemiği tartarak) Bu kemik, bir kemikçinin kemiği. Ama kemikçiler de bazen yanılır."
+              "text": "(kemiği tartarak) Bu kemik eski bir oyma... ama yüzleri silinmiş. Müritler, bekleyin."
             },
             {
               "speaker": null,
-              "text": "Müritlerin arasında bir fısıltı dolaşıyor; yalan için yeterince zaman kazanıyorsun."
+              "text": "Müritler aralarında fısıldaşırken sisin içine doğru geri çekilip uzaklaşacak kadar zaman kazanıyorsun."
             }
           ]
         },
@@ -5936,7 +6032,7 @@
         },
         {
           "id": "c21_teslim",
-          "text": "Zarı bırak; Vesk'in önünde diz çök ve konuşmaya razı ol.",
+          "text": "Silahsız olduğunu göster; Vesk'in önünde diz çök ve şartlarını dinle.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -5952,11 +6048,11 @@
           "response_dialogue": [
             {
               "speaker": "Vesk",
-              "text": "Diz çöken iyi bir yolcu. Konuşalım. Ama bil: sözcüklerim de hançerim kadar keskin."
+              "text": "Akıllı bir yolcu. Zarı zorla alırsak Taş susar; kendi elinle getireceğin gün gelecek. Şimdilik yürü, ama Başrahip'in gözü üstünde."
             },
             {
               "speaker": null,
-              "text": "Suyun yüzeyi, dizlerinin altında bir an dalgasız donuyor."
+              "text": "Vesk elini kaldırınca mızraklar iniyor; zar hâlâ cebinde, soğuk suyun içinden kıyıya doğru çekiliyorsun."
             }
           ]
         }
@@ -5987,6 +6083,35 @@
         }
       ],
       "choices": [
+        {
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "required_gold": 0,
+          "stay_in_scene": true,
+          "id": "c21b_kok_sok",
+          "text": "Su yolunun kıyısındaki çamura gömülü sazlık köklerini sökerek kemir.",
+          "stat_changes": {
+            "hunger": 10,
+            "thirst": 6,
+            "health": -2
+          },
+          "set_flags": [
+            "kozmetik_sazlik_koku"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Kökler acı ve lifli; çamurun tadı dişlerinin arasında kalıyor. Midene inen şey yemekten çok bir söz gibi: biraz daha yürüyebilirsin."
+            },
+            {
+              "speaker": null,
+              "text": "Arkandaki sazlıkta bir dal kırılıyor. Durup dinlemeye cesaret edemeden yeniden yola koyuluyorsun."
+            }
+          ],
+          "next_scene_id": "d2_s23_kervan_yolu_cikisi"
+        },
         {
           "id": "c21b_geriye_bak",
           "text": "Kıyıda soluklanıp geriye, şapele bak.",
@@ -6105,7 +6230,7 @@
               "set_flags": []
             },
             "16-25": {
-              "outcome_text": "Sandıkta birkaç sikke ve bir tespih boncuğu: on altın.",
+              "outcome_text": "Sandıkta birkaç sikke ve bir tespih boncuğu: sekiz altın.",
               "stat_changes": {
                 "gold": 8
               },
@@ -6113,7 +6238,7 @@
               "set_flags": []
             },
             "26-33": {
-              "outcome_text": "Sandıkta mühürlü bir panzehir ve on beş altın.",
+              "outcome_text": "Sandıkta mühürlü bir panzehir ve on iki altın.",
               "stat_changes": {
                 "gold": 12
               },
@@ -6124,7 +6249,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Kefe'nin bıraktığı mühürlü bir kese: yirmi beş altın ve bir şifa merhemi.",
+              "outcome_text": "Kefe'nin bıraktığı mühürlü bir kese: yirmi altın ve bir şifa merhemi.",
               "stat_changes": {
                 "gold": 20
               },
@@ -6169,22 +6294,70 @@
       "dialogue": [
         {
           "speaker": null,
-          "text": "Bir süre sonra sazların arasında, çamurlu bir kıyıda nefes nefese kalıyorsun. Müritlerin ayak sesleri uzaklaşmış; ama havada kül kokusu kalmış. Yağan çamur, avcunda yarım parmak izi bırakmış."
+          "text": "Bir süre sonra sazların arasında, çamurlu bir kıyıda nefes nefese kalıyorsun. Müritlerin ayak sesleri sisin içinde erimiş ama havada yanık kül ve ıslak demir kokusu kalmış."
         },
         {
           "speaker": null,
-          "text": "Avucunu açınca bir şey fark ediyorsun: orada, derinin altında, kül grisi bir terazi şekli. Sanki biri kalemle değil, dumanla çizmiş."
+          "text": "Omuzların titriyor; şapeldeki yüzleşmeden sonra artık sıradan bir yolcu olarak saklanamayacağını biliyorsun. Cebindeki zar soğuk bir ağırlıkla bacağına vuruyor."
         },
         {
           "speaker": "Kendi Sesin",
-          "text": "Onlar seni işaretledi. Artık her şehir kapısında, her tüccar gözünde bu iz parlayacak. Gizlenemezsin; yalnızca hazır olabilirsin."
+          "text": "Seni gördüler. Artık hiçbir kapı eskisi gibi açılmayacak; duramazsın, yalnızca yürüyebilirsin."
         },
         {
           "speaker": null,
-          "text": "Karnın gurulduyor; ağzın kuru. Kıyıda bataklığın kıtlığı bir kez daha kendini hatırlatıyor. Uzaklarda, çok uzaklarda, bir kervanın çan sesini duyuyorsun."
+          "text": "Karnın gurulduyor; ağzın kuru. Uzaklarda, bataklığın bittiği sert topraktan bir kervanın çan sesi geliyor."
         }
       ],
       "choices": [
+        {
+          "id": "c22_damgayi_incele",
+          "text": "Vesk'in avucuna bastığı Kül Damgası'na yakından bak.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d2_s23_kervan_yolu_cikisi",
+          "required_flags": [
+            "kul_damgasi_alindi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Avucunu açınca derinin altında dumanla çizilmiş gibi duran kül grisi bir terazi şekli görüyorsun; ne siliniyor ne soğuyor."
+            },
+            {
+              "speaker": "Kendi Sesin",
+              "text": "Seni işaretlediler. Bu damga kimi kapıları açar ama Başrahip'in gözünü de her adımda üstüne çeker."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c22_damga_yarasi",
+          "text": "Müritlerin yenilginin ardından avucuna bastığı yanığa bak.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d2_s23_kervan_yolu_cikisi",
+          "required_flags": [
+            "kul_damgasi_yendi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Derinin altında kül grisi bir terazi şekli belirmiş; her parmağını oynattığında kor gibi sızlıyor."
+            },
+            {
+              "speaker": "Kendi Sesin",
+              "text": "Kül Damgası tenine işlendi. Şehir kapılarında avucunu gizlemeyi öğren."
+            }
+          ],
+          "stay_in_scene": true
+        },
         {
           "id": "c22_yaralari_sar",
           "text": "Yaralarını sar; bataklık otlarıyla ilk yardım yap.",
@@ -6251,7 +6424,7 @@
         },
         {
           "id": "c22_murit_esyalari",
-          "text": "Müritlerin kaçarken bıraktığı eşyaları topla.",
+          "text": "Müritlerin çekildiği kıyıya dönüp geride bıraktıklarını yokla.",
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
@@ -6424,7 +6597,7 @@
         },
         {
           "speaker": "Sabe",
-          "text": "Hayır, kül izine bakmam. Çoğu yolcunun üstünde bir iz var. Ama birinin cebinde bir altın daha var mı, ona bakarım."
+          "text": "Yolcuların geçmişine bakmam. Bataklıktan sağ çıkan herkesin üstünde bir yük vardır; ben yalnızca cebindeki altına bakarım."
         },
         {
           "speaker": null,
@@ -6432,6 +6605,54 @@
         }
       ],
       "choices": [
+        {
+          "id": "c23_sabe_damga",
+          "text": "Avucundaki Kül Damgası'nı gizlemeye çalışırken Sabe'nin bakışını yakala.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d2_s24_kervan_kavsagi_yolu",
+          "required_flags": [
+            "kul_damgasi_alindi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Sabe",
+              "text": "Hayır, kül izine bakmam. Ama şehir kapısındaki Müritler bakar. Avucuna kaba bir bez sar, yüzünü de şalla ört."
+            },
+            {
+              "speaker": null,
+              "text": "Sabe şapkasını hafifçe indirip ateşin üstündeki demliğe dönüyor; görmezden gelmek onun zanaatı."
+            }
+          ],
+          "stay_in_scene": true
+        },
+        {
+          "id": "c23_sabe_damga_yara",
+          "text": "Sargısız avucundaki yanık kül izini Sabe'nin fark edip etmediğine bak.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {},
+          "next_scene_id": "d2_s24_kervan_kavsagi_yolu",
+          "required_flags": [
+            "kul_damgasi_yendi"
+          ],
+          "required_gold": 0,
+          "set_flags": [],
+          "response_dialogue": [
+            {
+              "speaker": "Sabe",
+              "text": "Hayır, kül izine bakmam. Ama kapıdaki nöbetçiler ve gri kapüşonlular gözünü ayırmaz. O eli bezle sar."
+            },
+            {
+              "speaker": null,
+              "text": "Sabe masanın kenarından küçük bir keten parçası itip başka yöne bakıyor."
+            }
+          ],
+          "stay_in_scene": true
+        },
         {
           "id": "c23_sabe_kervan",
           "text": "Sabe'ye kervanın nereden geldiğini sor.",
@@ -6445,7 +6666,7 @@
           "response_dialogue": [
             {
               "speaker": "Sabe",
-              "text": "Tuz Kıyısı'ndan. Üç hafta önce çıktık, yirmi araba. Şimdi yedi. Kayıpları saymayı bıraktım; sattığım her şeyin hesabını tutuyorum."
+              "text": "Tuz Kıyısı'ndan. Üç hafta önce çıktık, yirmi araba. Şimdi burada yalnızca üçü kaldı. Kayıpları saymayı bıraktım; sattığım her şeyin hesabını tutuyorum."
             },
             {
               "speaker": null,
@@ -6478,7 +6699,7 @@
         },
         {
           "id": "c23_sabe_ilan",
-          "text": "Sabe'ye surlardaki ilanı bilip bilmediğini sor.",
+          "text": "Sabe'ye Kervan Kavşağı kapılarında yolcuların aranıp aranmadığını sor.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {},
@@ -6489,11 +6710,11 @@
           "response_dialogue": [
             {
               "speaker": "Sabe",
-              "text": "Beş yüz altın. Bir kervan yedi altınla yaşar; seni teslim edersem on kervan alırım."
+              "text": "Aranmak mı? Surlara kırmızı mürekkepli taze bir ilan çakmışlar: çatlak yüzlü zarın taşıyıcısına beş yüz altın. Seni teslim edersem on kervan alırım."
             },
             {
               "speaker": "Sabe",
-              "text": "Ama zarlı bir adamı satmak kervana uğursuzluk getirir. Ben bunu öğrendim."
+              "text": "Ama zarlı bir yolcuyu satmak kervana uğursuzluk getirir. Ben bunu öğrendim."
             }
           ],
           "stay_in_scene": true
@@ -6536,7 +6757,7 @@
         },
         {
           "id": "c23_demir_kilic",
-          "text": "Sabe'den Demir Kılıç al (22 altın): çatışma zarlarına +3.",
+          "text": "Sabe'den Demir Kılıç al (22 altın).",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -6605,7 +6826,7 @@
               ]
             },
             "26-33": {
-              "outcome_text": "Sabe tam bir matara ve et paketi uzatıyor: 'Bir şey bilen yolcuya hakkını vermem.'",
+              "outcome_text": "Sabe tam bir matara, et paketi ve yağlı bir kervan notu uzatıyor: 'Şehir kapısında yüzünü ve ellerini şalla ört; bu not benim adamlarımda geçer.'",
               "stat_changes": {
                 "gold": -12
               },
@@ -6620,7 +6841,7 @@
               ]
             },
             "34-36": {
-              "outcome_text": "Sabe zarın izini görüp bütün paketi bedavaya uzatıyor: 'Bataklık gösteriyor mu? Al.' Üstüne bir kese altın da ekliyor.",
+              "outcome_text": "Sabe zarın izini görüp bütün paketi bedavaya uzatıyor; üstüne bir kese altın ve yağlı kervan notunu ekliyor: 'Yüzünü şalla ört, kapıda gözleri üstünden çek.'",
               "stat_changes": {
                 "fate_tokens": 1,
                 "gold": 12
@@ -6654,6 +6875,9 @@
           "next_scene_id": "d2_s24_kervan_kavsagi_yolu",
           "required_flags": [
             "kervan_hazinesi_bulundu"
+          ],
+          "forbidden_flags": [
+            "pazar_takasi_yapildi"
           ],
           "required_gold": 0,
           "set_flags": [
@@ -6784,7 +7008,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Tüccarlar seni kül izinden tanıyıp fısıldaşıyor; bir tanesi seni göstererek bağırıyor. Taş yiyorsun.",
+              "outcome_text": "Tüccarlardan biri bataklık çamurunu ve cebindeki kemiğin gölgesini fark edip fısıldaşıyor; bir tanesi seni göstererek 'Aranan yolcu bu!' diye bağırıyor. Taş yiyorsun.",
               "stat_changes": {
                 "health": -14
               },
@@ -6842,7 +7066,7 @@
         },
         {
           "id": "c24_sabe_notu",
-          "text": "Sabe'nin bıraktığı kül izi ipucunu uygula; yüzünü ve avucunu sar.",
+          "text": "Sabe'nin tavsiyesini uygula; yüzünü şalla örtüp avucundaki Kül Damgası'nı bezle sar.",
           "requires_dice": false,
           "dice_outcomes": null,
           "stat_changes": {
@@ -6850,7 +7074,8 @@
           },
           "next_scene_id": "d2_s25_kervan_kavsagi_surlari",
           "required_flags": [
-            "sabe_dostu"
+            "sabe_dostu",
+            "kul_damgasi_alindi"
           ],
           "required_gold": 0,
           "set_flags": [
@@ -6863,7 +7088,66 @@
             },
             {
               "speaker": null,
-              "text": "Yüzünü bir şal ile örtüp kalabalığa karışırken, bir çocuk dönüp sana bakıyor; sonra gülümsüyor."
+              "text": "Yüzünü şalla örtüp kalabalığa karışırken, bir çocuk dönüp sana bakıyor; sonra gülümsüyor."
+            }
+          ]
+        },
+        {
+          "id": "c24_sabe_notu_yara",
+          "text": "Sabe'nin uyarısını hatırla; avucundaki yanık Kül Damgası'nı ve yüzünü şalla sar.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": -2
+          },
+          "next_scene_id": "d2_s25_kervan_kavsagi_surlari",
+          "required_flags": [
+            "sabe_dostu",
+            "kul_damgasi_yendi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "kul_izi_gizlendi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Sabe'nin dediği gibi sargıyı sıkıca bağlıyorsun; kül terazisi bezin altında kor gibi sızlıyor."
+            },
+            {
+              "speaker": null,
+              "text": "Yüzünü şalla kapatıp kervan kalabalığının arasına karışıyorsun."
+            }
+          ]
+        },
+        {
+          "id": "c24_sabe_notu_genel",
+          "text": "Sabe'nin tavsiyesiyle yüzünü şalla ört ve yağlı kervan notunu koynunda hazır tut.",
+          "requires_dice": false,
+          "dice_outcomes": null,
+          "stat_changes": {
+            "hunger": -2
+          },
+          "next_scene_id": "d2_s25_kervan_kavsagi_surlari",
+          "required_flags": [
+            "sabe_dostu"
+          ],
+          "forbidden_flags": [
+            "kul_damgasi_alindi",
+            "kul_damgasi_yendi"
+          ],
+          "required_gold": 0,
+          "set_flags": [
+            "kul_izi_gizlendi"
+          ],
+          "response_dialogue": [
+            {
+              "speaker": null,
+              "text": "Sabe'nin verdiği yağlı kervan notunu koynuna yerleştirip yüzünü kaba şalla örtüyorsun."
+            },
+            {
+              "speaker": null,
+              "text": "Kalabalığın içinde sıradan bir kervan işçisi gibi yürürken, bir çocuk dönüp sana bakıyor; sonra gülümsüyor."
             }
           ]
         },
@@ -6979,7 +7263,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Figür düşer gibi sur kenarından atlıyor; nöbetçiler yüzüne bakıp bağırmaya başlıyor. Kalabalık seni itip kakıyor; kenara fırlıyorsun.",
+              "outcome_text": "Figür düşer gibi sur kenarından atlıyor; nöbetçiler yüzüne bakıp bağırmaya başlıyor. Kalabalık seni itip kakıyor; kargaşada kapı aralığından şehre sürükleniyorsun.",
               "stat_changes": {
                 "health": -20
               },
@@ -7053,7 +7337,7 @@
           "requires_dice": true,
           "dice_outcomes": {
             "1-6": {
-              "outcome_text": "Bir nöbetçi seni görüyor ve başına bir mızrak sapı indiriyor; baygın biçimde kervan sıralarına atılıyorsun.",
+              "outcome_text": "Bir nöbetçi seni görüyor ve başına bir mızrak sapı indiriyor; yarı baygın biçimde kapıdan geçen kervan sıralarının arasına sürükleniyorsun.",
               "stat_changes": {
                 "health": -22,
                 "gold": -8
@@ -7167,11 +7451,11 @@
           "response_dialogue": [
             {
               "speaker": "Nöbetçi",
-              "text": "Damga geçer. Ama avucuna dikkat et; bu şehirde bir iz iki iz doğurur."
+              "text": "Damga geçer. Ama kapının ardında her göz senin izini arar, dikkatli ol."
             },
             {
               "speaker": null,
-              "text": "Nöbetçi damgayı muayene ederken kapı demirinin soğuğu bir an avucuna sızıyor."
+              "text": "Nöbetçi damgayı muayene ederken kapı demirinin soğuğu bir an bileğine sızıyor."
             }
           ]
         },

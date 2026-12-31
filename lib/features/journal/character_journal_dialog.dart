@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import '../widgets/glyphs.dart';
 import '../../core/game_state.dart';
 import '../../core/turkish_text.dart';
 import '../../models/companion_model.dart';
@@ -86,8 +87,8 @@ class CharacterJournalDialog extends StatelessWidget {
       backgroundColor: AppColors.charcoal,
       insetPadding: const EdgeInsets.all(14),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-        side: const BorderSide(color: AppColors.gold, width: 2),
+        borderRadius: BorderRadius.circular(3),
+        side: const BorderSide(color: AppColors.hairline),
       ),
       child: ConstrainedBox(
         constraints: BoxConstraints(
@@ -101,20 +102,15 @@ class CharacterJournalDialog extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
               child: Row(
                 children: [
-                  const Text('📜', style: TextStyle(fontSize: 24)),
+                  EmojiGlyph('📜', size: 24),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'YOLCULUK GÜNLÜĞÜ',
-                          style: TextStyle(
-                            color: AppColors.gold,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 2.5,
-                          ),
+                        Text(
+                          'Yolculuk Günlüğü',
+                          style: AppType.title(size: 26, color: AppColors.gold),
                         ),
                         Text(
                           '${gameState.currentDay}. Gün · ${gameState.visitedSceneIds.length} sahne · ${gameState.flags.length} iz',
@@ -142,7 +138,7 @@ class CharacterJournalDialog extends StatelessWidget {
                       'Yoldaş',
                       companion == null
                           ? 'Yalnız Yolcu'
-                          : '${companion.emblem} ${companion.name} (+${Companion.diceBonus} ${DiceTags.label(companion.diceTag)})',
+                          : '${companion.name} (+${Companion.diceBonus} ${DiceTags.label(companion.diceTag)})',
                     ),
                     _InfoRow('Zırh / Koruma', dr > 0 ? '-$dr Çatışma/Tuzak Hasarı' : 'Yok'),
                     _InfoRow(
@@ -168,7 +164,7 @@ class CharacterJournalDialog extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${branch.emblem} ${toTurkishUpper(branch.label)}',
+                              toTurkishUpper(branch.label),
                               style: const TextStyle(
                                 color: AppColors.parchment,
                                 fontSize: 12,
@@ -253,12 +249,7 @@ class _SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         title,
-        style: const TextStyle(
-          color: AppColors.gold,
-          fontSize: 11.5,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 2,
-        ),
+        style: AppType.label(size: 14.5, color: AppColors.gold),
       ),
     );
   }
@@ -312,7 +303,7 @@ class _SkillSummaryRow extends StatelessWidget {
         child: Row(
           children: [
             Text(
-              learned ? '✓' : '○',
+              learned ? '◆' : '·',
               style: TextStyle(
                 color: learned ? AppColors.gold : AppColors.parchmentDim,
                 fontWeight: FontWeight.w900,

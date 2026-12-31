@@ -91,7 +91,7 @@ IconData backgroundIcon(String id) {
   return Icons.blur_on;
 }
 
-/// Atmosferik sahne çerçevesi (gradyan + vinyet + varsa PNG).
+/// Atmosferik sahne görseli: kenarsız, alt kenarı sayfa zeminine erir (gradyan + vinyet + varsa PNG).
 class SceneBackdrop extends StatelessWidget {
   const SceneBackdrop({
     super.key,
@@ -99,6 +99,7 @@ class SceneBackdrop extends StatelessWidget {
     required this.assetPath,
     this.height = 190,
     this.child,
+    this.fadeInto = AppColors.obsidian,
   });
 
   final String backgroundId;
@@ -106,58 +107,51 @@ class SceneBackdrop extends StatelessWidget {
   final double height;
   final Widget? child;
 
+  /// Alt kenarın eridiği renk (sayfa zemini).
+  final Color fadeInto;
+
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: height,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: AppColors.gold, width: 2),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black87,
-            blurRadius: 12,
-            offset: Offset(0, 4),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: backgroundPalette(backgroundId),
+              ),
+            ),
           ),
+          Image.asset(
+            assetPath,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          ),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment(0, -0.3),
+                radius: 1.1,
+                colors: [Colors.transparent, Color(0x99000000)],
+              ),
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: const [0, 0.45, 1],
+                colors: [Colors.transparent, fadeInto.withValues(alpha: 0.25), fadeInto],
+              ),
+            ),
+          ),
+          ?child,
         ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(4),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: backgroundPalette(backgroundId),
-                ),
-              ),
-            ),
-            Center(
-              child: Icon(
-                backgroundIcon(backgroundId),
-                size: 84,
-                color: AppColors.parchment.withValues(alpha: 0.08),
-              ),
-            ),
-            Image.asset(
-              assetPath,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
-            ),
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  radius: 1.0,
-                  colors: [Colors.transparent, Color(0xCC000000)],
-                ),
-              ),
-            ),
-            ?child,
-          ],
-        ),
       ),
     );
   }
@@ -202,7 +196,7 @@ IconData portraitIcon(String id) {
 
 String prettyName(String id) => characterDisplayName(id);
 
-/// Gotik çerçeveli karakter portre kartı (PNG yoksa ikonik placeholder).
+/// Kemerli karakter portresi (PNG yoksa adın baş harfi). İnce pirinç kontur, kalın çerçeve yok.
 class PortraitCard extends StatelessWidget {
   const PortraitCard({
     super.key,
@@ -220,41 +214,39 @@ class PortraitCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = backgroundPalette(characterId);
+    final name = speaker ?? characterDisplayName(characterId);
+    final arch = BorderRadius.only(
+      topLeft: Radius.circular(size / 2),
+      topRight: Radius.circular(size / 2),
+      bottomLeft: const Radius.circular(2),
+      bottomRight: const Radius.circular(2),
+    );
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
           width: size,
-          height: size * 1.2,
+          height: size * 1.25,
           decoration: BoxDecoration(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(40),
-              topRight: Radius.circular(40),
-              bottomLeft: Radius.circular(6),
-              bottomRight: Radius.circular(6),
-            ),
-            border: Border.all(color: AppColors.gold, width: 2),
+            borderRadius: arch,
+            border: Border.all(color: AppColors.gold.withValues(alpha: 0.55), width: 1),
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [colors[1], colors[0]],
             ),
-            boxShadow: const [BoxShadow(color: Colors.black87, blurRadius: 8)],
+            boxShadow: const [BoxShadow(color: Colors.black, blurRadius: 14, spreadRadius: 1)],
           ),
           child: ClipRRect(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(38),
-              topRight: Radius.circular(38),
-              bottomLeft: Radius.circular(4),
-              bottomRight: Radius.circular(4),
-            ),
+            borderRadius: arch,
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Icon(
-                  portraitIcon(characterId),
-                  size: size * 0.6,
-                  color: AppColors.parchment.withValues(alpha: 0.75),
+                Center(
+                  child: Text(
+                    name.isEmpty ? '?' : name.characters.first,
+                    style: AppType.title(size: size * 0.5, color: AppColors.parchment.withValues(alpha: 0.35)),
+                  ),
                 ),
                 Image.asset(
                   assetPath,
@@ -265,19 +257,15 @@ class PortraitCard extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         SizedBox(
-          width: size + 24,
+          width: size + 30,
           child: Text(
-            speaker ?? characterDisplayName(characterId),
+            name,
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: AppColors.gold,
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-            ),
+            style: AppType.label(size: 13, color: AppColors.gold),
           ),
         ),
       ],
